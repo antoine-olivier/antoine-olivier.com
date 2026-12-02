@@ -94,9 +94,9 @@ export const RESULTS = [
     id: 'math',
     no: 'Specimen II',
     tag: 'Mathematics & Tables',
-    tagStatus: 'Brouwer 15 · Cohn 5 · Stealth 3 · 108',
+    tagStatus: 'Brouwer 15 (3 live) · Cohn 10 (1 live) · Stealth 3 · 111',
     title: 'Mathematics & Reference Tables',
-    status: '108 logged entries · independent checks',
+    status: '111 logged entries · Dec 2, 2026 live check',
     lead: 'Computational records and constructions checked by independent arithmetic verifiers, with every beaten or negative result kept on record.',
     body: `
       <article class="study-card is-primary">
@@ -107,7 +107,7 @@ export const RESULTS = [
         <div class="kpi-row">
           <div class="kpi">
             <span class="kpi-val">15 accepted</span>
-            <span class="kpi-lbl">7 still listed · 8 since beaten (Nov 22)</span>
+            <span class="kpi-lbl">3 still listed · 12 since beaten (Dec 2, 2026)</span>
           </div>
           <div class="kpi">
             <span class="kpi-val">12 / 15</span>
@@ -120,8 +120,8 @@ export const RESULTS = [
           <a href="https://doi.org/10.5281/zenodo.23570165" rel="noopener">Zenodo 23570165 ↗</a>
         </div>
         <details class="proto">
-          <summary>List of the 7 bounds still listed</summary>
-          <p class="mono-list"><code>A(26,8,11)>=2044</code> · <code>A(27,6,11)>=19344</code> · <code>A(27,8,9)>=1044</code> · <code>A(27,8,11)>=2422</code> · <code>A(28,10,14)>=817</code> · <code>A(30,10,11)>=514</code> · <code>A(32,10,9)>=307</code></p>
+          <summary>List of the 3 bounds still listed (as of Dec 2, 2026)</summary>
+          <p class="mono-list"><code>A(27,6,11)>=19344</code> · <code>A(30,10,11)>=514</code> · <code>A(32,10,9)>=307</code></p>
         </details>
       </article>
 
@@ -132,11 +132,11 @@ export const RESULTS = [
         </div>
         <div class="kpi-row">
           <div class="kpi">
-            <span class="kpi-val">5 still listed</span>
-            <span class="kpi-lbl">Dimensions 11 to 14</span>
+            <span class="kpi-val">1 still listed</span>
+            <span class="kpi-lbl">(14,76) · 9 since beaten (Dec 2, 2026)</span>
           </div>
           <div class="kpi">
-            <span class="kpi-val">10 submitted</span>
+            <span class="kpi-val">10 accepted</span>
             <span class="kpi-lbl">Dim. 11–17 · exact rational over 2<sup>52</sup></span>
           </div>
         </div>
@@ -145,8 +145,8 @@ export const RESULTS = [
           <a href="https://doi.org/10.5281/zenodo.23776897" rel="noopener">Zenodo 23776897 ↗</a>
         </div>
         <details class="proto">
-          <summary>5 codes still listed</summary>
-          <p class="mono-list"><code>(11,82)</code> · <code>(12,66)</code> · <code>(12,92)</code> · <code>(14,76)</code> · <code>(14,80)</code></p>
+          <summary>1 code still listed (as of Dec 2, 2026)</summary>
+          <p class="mono-list"><code>(14,76)</code> (max cosine &le; 0.189882980940)</p>
         </details>
       </article>
 
@@ -183,11 +183,13 @@ export const RESULTS = [
             <span class="kpi-lbl">5 terms approved · TIC 160420269</span>
           </div>
           <div class="kpi">
-            <span class="kpi-val">108 entries</span>
-            <span class="kpi-lbl">Includes unrefereed &amp; negative runs</span>
+            <span class="kpi-val">111 entries</span>
+            <span class="kpi-lbl">Includes Gaia DR4 prereg, TESS v2 erratum &amp; negatives</span>
           </div>
         </div>
         <div class="chip-links">
+          <a href="https://doi.org/10.5281/zenodo.24745092" rel="noopener">Gaia DR4 Prereg ↗</a>
+          <a href="https://doi.org/10.5281/zenodo.24745865" rel="noopener">TESS v2 Erratum ↗</a>
           <a href="https://oeis.org/A277203" rel="noopener">OEIS A277203 ↗</a>
           <a href="https://oeis.org/A321911" rel="noopener">OEIS A321911 ↗</a>
           <a href="https://github.com/eumemic/exoplanets/issues/1" rel="noopener">TIC 160420269 ↗</a>
