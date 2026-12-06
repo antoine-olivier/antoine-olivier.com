@@ -1,0 +1,21 @@
+# CITATION.cff for antoine-olivier.com (prepared 2026-12-05, not yet published).
+# repository-code points to the target name; it works only after the rename.
+# identifiers: none on purpose. No Zenodo record is proved to archive this repository
+# (see zenodo-map.md). Add `identifiers` with the concept DOI after the first release.
+# version and date-released: set when the release is cut.
+# license: MIT, decided by the author on 2026-12-05. Valid only once licenses/antoine-olivier.com.LICENSE
+# is committed as LICENSE (the repository root had no LICENSE on 2026-12-05).
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata from this file."
+type: software
+license: MIT
+title: "Source of antoine-olivier.com"
+authors:
+  - family-names: Olivier
+    given-names: Antoine
+    orcid: "https://orcid.org/0009-0009-9710-3682"
+repository-code: "https://github.com/antoine-olivier/antoine-olivier.com"
+url: "https://github.com/antoine-olivier/antoine-olivier.com"
+abstract: "Source code of the personal website antoine-olivier.com."
+keywords:
+  - website
