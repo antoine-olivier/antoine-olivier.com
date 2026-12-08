@@ -1,0 +1,243 @@
+// Unified controller for Concept 2:
+// - Desktop (> 860px): 3/4 Overhead Circular 3D Walnut & Brass Turntable with 6 concrete bell jars + calm bottom L1 bar.
+// - Mobile (<= 860px): Bespoke Horological Thumb-Dial (0 Three.js overhead, crisp WebP bell jars + curved bottom dial).
+// - Click any project pill: Calm single-project proof card (1 project at a time, Previous/Next navigation).
+
+import { UI, JARS } from './data/catalog.js';
+
+const params = new URLSearchParams(location.search);
+let lang = (() => {
+  const q = params.get('lang');
+  if (q === 'fr' || q === 'en') return q;
+  try {
+    const saved = localStorage.getItem('ao_lang');
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch { /* ignore */ }
+  return 'en';
+})();
+
+let activeJarIdx = 0;
+let openProjIdx = 0;
+let sceneApi = null;
+
+const els = {
+  roleText: document.getElementById('hdr-role'),
+  regLink: document.getElementById('hdr-reg'),
+  langToggle: document.getElementById('lang-toggle'),
+  jarRail: document.getElementById('jar-rail'),
+  l1JarName: document.getElementById('l1-jar-name'),
+  l1JarSentence: document.getElementById('l1-jar-sentence'),
+  l1Pills: document.getElementById('l1-pills'),
+  // Mobile elements
+  mobShowcase: document.getElementById('mob-showcase'),
+  mobImg: document.getElementById('mob-jar-img'),
+  mobTag: document.getElementById('mob-jar-tag'),
+  mobTitle: document.getElementById('mob-jar-title'),
+  mobL1: document.getElementById('mob-jar-l1'),
+  mobPills: document.getElementById('mob-pills'),
+  mobDialTrack: document.getElementById('mob-dial-track'),
+  // Single-project modal
+  dialog: document.getElementById('proj-dialog'),
+  pdJar: document.getElementById('pd-jar'),
+  pdStatus: document.getElementById('pd-status'),
+  pdBody: document.getElementById('pd-body'),
+  pdClose: document.getElementById('pd-close'),
+  pdPrev: document.getElementById('pd-prev'),
+  pdNext: document.getElementById('pd-next'),
+  pdCounter: document.getElementById('pd-counter'),
+};
+
+const SHORT_DIAL_LABELS = {
+  'ai-safety': { en: 'Safety', fr: 'Sûreté' },
+  'audits': { en: 'Audits', fr: 'Audits' },
+  'astronomy': { en: 'Space', fr: 'Espace' },
+  'lean-proofs': { en: 'Lean 4', fr: 'Lean 4' },
+  'math-tables': { en: 'Tables', fr: 'Tables' },
+  'software-tools': { en: 'Tools', fr: 'Outils' },
+};
+
+function esc(s) {
+  return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+function shortPillLabel(projName) {
+  // Crisp 2-4 word label for pills (strips parenthetical suffixes)
+  const clean = projName.split('(')[0].trim();
+  return clean.length > 30 ? clean.slice(0, 28).trimEnd() + '…' : clean;
+}
+
+function selectJar(idx, from3d = false) {
+  activeJarIdx = ((idx % JARS.length) + JARS.length) % JARS.length;
+  renderActiveJar();
+  if (!from3d && sceneApi) sceneApi.focusJar(activeJarIdx);
+}
+
+function renderStaticText() {
+  document.documentElement.lang = lang;
+  document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
+  els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
+  els.regLink.textContent = lang === 'fr' ? 'Registre (116)' : 'Register (116)';
+  els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
+  els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
+  els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
+  els.langToggle.querySelectorAll('.lang-opt').forEach((el) => {
+    el.classList.toggle('is-active', el.dataset.lang === lang);
+  });
+}
+
+function renderActiveJar() {
+  const jar = JARS[activeJarIdx];
+  const loc = jar[lang];
+
+  // Desktop quick-spin rail
+  els.jarRail.innerHTML = JARS.map((j, i) => `
+    <button type="button" class="rail-btn${i === activeJarIdx ? ' is-active' : ''}" data-idx="${i}">
+      ${esc(j.shortTitle[lang])}
+    </button>
+  `).join('');
+
+  // Desktop calm bottom L1 bar
+  els.l1JarName.textContent = `${jar.shortTitle[lang]} · ${jar.badge[lang]}`;
+  els.l1JarSentence.textContent = loc.l1;
+  els.l1Pills.innerHTML = loc.projects.map((p, pIdx) => `
+    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(shortPillLabel(p.name))} →</button>
+  `).join('');
+
+  // Mobile showcase + horological thumb dial
+  els.mobImg.src = jar.image;
+  els.mobImg.alt = loc.title;
+  els.mobTag.textContent = jar.badge[lang];
+  els.mobTitle.textContent = jar.shortTitle[lang];
+  els.mobL1.textContent = loc.l1;
+  els.mobPills.innerHTML = loc.projects.map((p, pIdx) => `
+    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(shortPillLabel(p.name))} →</button>
+  `).join('');
+
+  els.mobDialTrack.innerHTML = JARS.map((j, i) => `
+    <button type="button" role="tab" class="dial-node${i === activeJarIdx ? ' is-active' : ''}" data-idx="${i}" aria-selected="${i === activeJarIdx}">
+      <span class="dial-medallion"><img src="${esc(j.image)}" alt="" width="46" height="46"></span>
+      <span class="dial-lbl">${esc(SHORT_DIAL_LABELS[j.id][lang])}</span>
+    </button>
+  `).join('');
+
+  if (els.dialog.open) renderProjectDialog();
+}
+
+function renderProjectDialog() {
+  const jar = JARS[activeJarIdx];
+  const loc = jar[lang];
+  const proj = loc.projects[openProjIdx];
+  if (!proj) return;
+  const t = UI[lang].dialog;
+
+  els.pdJar.textContent = jar.shortTitle[lang];
+  els.pdStatus.textContent = proj.status;
+  els.pdCounter.textContent = `${openProjIdx + 1} / ${loc.projects.length}`;
+  els.pdPrev.disabled = openProjIdx === 0;
+  els.pdNext.disabled = openProjIdx >= loc.projects.length - 1;
+
+  const kpisHtml = proj.metrics.map((m) => `
+    <div class="pd-kpi">
+      <span class="pd-kpi-val">${esc(m.val)}</span>
+      <span class="pd-kpi-lbl">${esc(m.label)}</span>
+    </div>
+  `).join('');
+
+  const linksHtml = proj.links.map((lnk) => `
+    <a class="pd-link" href="${esc(lnk.url)}" target="_blank" rel="noopener">${esc(lnk.label)} ↗</a>
+  `).join('');
+
+  const termsHtml = loc.terms.map((tm) => `<li><strong>${esc(tm.term)}:</strong> ${esc(tm.def)}</li>`).join('');
+
+  els.pdBody.innerHTML = `
+    <h2 id="pd-title" class="pd-title">${esc(proj.name)}</h2>
+    <p class="pd-l1">${esc(proj.l1)}</p>
+    <div class="pd-kpis">${kpisHtml}</div>
+    <p class="pd-detail">${esc(proj.detail)}</p>
+    <div class="pd-links">${linksHtml}</div>
+    <details class="pd-more">
+      <summary>${esc(t.termsLabel)} &amp; ${esc(t.limitsLabel)}</summary>
+      <ul>
+        ${termsHtml}
+        <li><strong>${esc(t.limitsLabel)}:</strong> ${esc(loc.limits)}</li>
+      </ul>
+    </details>
+  `;
+}
+
+function openProject(pIdx) {
+  openProjIdx = pIdx;
+  renderProjectDialog();
+  if (!els.dialog.open) els.dialog.showModal();
+}
+
+// Wire events
+els.langToggle.addEventListener('click', () => {
+  lang = lang === 'en' ? 'fr' : 'en';
+  try { localStorage.setItem('ao_lang', lang); } catch { /* ignore */ }
+  const u = new URL(location.href); u.searchParams.set('lang', lang);
+  history.replaceState(null, '', u.toString());
+  renderStaticText();
+  renderActiveJar();
+});
+
+els.jarRail.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-idx]');
+  if (b) selectJar(Number(b.dataset.idx));
+});
+
+els.mobDialTrack.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-idx]');
+  if (b) selectJar(Number(b.dataset.idx));
+});
+
+[els.l1Pills, els.mobPills].forEach((box) => {
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pidx]');
+    if (b) openProject(Number(b.dataset.pidx));
+  });
+});
+
+els.pdClose.addEventListener('click', () => els.dialog.close());
+els.dialog.addEventListener('click', (e) => { if (e.target === els.dialog) els.dialog.close(); });
+els.pdPrev.addEventListener('click', () => { if (openProjIdx > 0) { openProjIdx--; renderProjectDialog(); } });
+els.pdNext.addEventListener('click', () => {
+  const max = JARS[activeJarIdx][lang].projects.length - 1;
+  if (openProjIdx < max) { openProjIdx++; renderProjectDialog(); }
+});
+
+// Mobile swipe gesture on showcase
+let touchX = 0;
+els.mobShowcase.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+els.mobShowcase.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 45) selectJar(activeJarIdx + (dx < 0 ? 1 : -1));
+}, { passive: true });
+
+// Keyboard arrows spin the circular table when dialog is closed
+addEventListener('keydown', (e) => {
+  if (els.dialog.open) {
+    if (e.key === 'ArrowLeft' && !els.pdPrev.disabled) { openProjIdx--; renderProjectDialog(); }
+    if (e.key === 'ArrowRight' && !els.pdNext.disabled) { openProjIdx++; renderProjectDialog(); }
+    return;
+  }
+  if (e.key === 'ArrowLeft') selectJar(activeJarIdx - 1);
+  if (e.key === 'ArrowRight') selectJar(activeJarIdx + 1);
+});
+
+renderStaticText();
+renderActiveJar();
+
+// Load 3D Circular Turntable ONLY on desktop (> 860px) so mobile stays ultra-fast & native!
+if (window.innerWidth > 860 || params.has('3d')) {
+  import('./scene.js').then((mod) => {
+    sceneApi = mod.initCircularTable({
+      canvas: document.getElementById('scene'),
+      jars: JARS,
+      initialIdx: activeJarIdx,
+      onSelectJar: (idx) => selectJar(idx, true),
+    });
+  });
+} else {
+  window.__sceneReady = true;
+}

@@ -1,138 +1,103 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Antoine Olivier · Independent Researcher</title>
-<meta name="description" content="Independent researcher in AI safety, runtime control, and verified mathematical computation with AI agents.">
-<meta name="theme-color" content="#141a33">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="style.css">
-<script type="importmap">
-{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Antoine Olivier · Independent Researcher</title>
+  <meta name="description" content="Independent researcher in AI safety, independent audits, astronomy, formal math, and open-source software.">
+  <meta name="theme-color" content="#0e1428">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1428' stroke='%23c8a25a' stroke-width='2'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='serif' font-size='14' font-weight='700' fill='%23f5efe3'%3EAO%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
-<section class="diorama" id="diorama" aria-label="Cabinet des Cloches"></section>
+  <!-- Minimal Single-Line Top Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <a class="wordmark" href="./">Antoine Olivier</a>
+      <span class="role-sep" aria-hidden="true">—</span>
+      <span class="role-text" id="hdr-role">Independent Researcher</span>
+    </div>
+    <nav class="topbar-links" aria-label="Primary links">
+      <a href="antoine-olivier-cv.pdf" type="application/pdf">CV</a>
+      <a href="https://github.com/antoine-olivier" rel="noopener">GitHub</a>
+      <a href="mailto:antoineolivier@pm.me">Email</a>
+      <a class="hide-xs" href="https://orcid.org/0009-0009-9710-3682" rel="noopener">ORCID</a>
+      <a class="hide-xs" href="https://github.com/antoine-olivier/research" rel="noopener" id="hdr-reg">Register (116)</a>
+      <span class="top-sep" aria-hidden="true">|</span>
+      <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
+        <span class="lang-opt is-active" data-lang="en">EN</span>
+        <span class="lang-slash" aria-hidden="true">/</span>
+        <span class="lang-opt" data-lang="fr">FR</span>
+      </button>
+    </nav>
+  </header>
 
-<header class="plate">
-  <p class="kicker">Independent researcher · France</p>
-  <h1 class="name">Antoine <em>Olivier</em></h1>
-  <p class="line">AI safety, runtime control, and verified mathematical research with AI agents.</p>
-  <p class="sub">I design protocols and independent checks; AI agents write most code and execute runs. Drag to orbit, scroll to zoom, or click a bell jar, specimen, or lamp.</p>
-  <div class="actions">
-    <a class="btn btn-main" href="mailto:antoineolivier@pm.me">Email me</a>
-    <a class="btn" href="https://github.com/antoine-olivier" rel="noopener">GitHub</a>
-    <a class="btn" href="antoine-olivier-cv.pdf" type="application/pdf">CV (PDF)</a>
-    <a class="btn" href="https://orcid.org/0009-0009-9710-3682" rel="noopener">ORCID</a>
-    <button class="plain-toggle" type="button" aria-pressed="false">Plain view</button>
-  </div>
-</header>
+  <!-- DESKTOP STAGE: 3D Overhead Circular Walnut & Brass Bell-Jar Table -->
+  <section class="desktop-stage" id="desktop-stage" aria-label="Circular Bell-Jar Table">
+    <canvas id="scene" aria-hidden="true"></canvas>
 
-<nav class="tags" aria-label="Specimens under glass"></nav>
+    <!-- Subtle 6-jar quick-spin selector pills (accessible keyboard + mouse) -->
+    <nav class="jar-rail" id="jar-rail" aria-label="Select a bell jar"></nav>
 
-<div class="studio-hud" aria-label="Studio controls">
-  <button class="hud-btn hud-3d" type="button" hidden title="Load interactive 3D studio">3D studio</button>
-  <button class="hud-btn hud-reset" type="button" hidden title="Reset camera perspective (R)">Reset view</button>
-  <button class="hud-btn hud-lamp" type="button" aria-pressed="true" title="Toggle architect lamp (L)">Lamp on</button>
-</div>
-<div class="studio-toast" role="status" aria-live="polite" hidden></div>
+    <!-- Calm Low-Profile Bottom L1 Bar (1 sentence + 2-4 project pills, ZERO giant drawer!) -->
+    <div class="l1-bar" id="l1-bar" role="region" aria-live="polite">
+      <div class="l1-bar-copy">
+        <span class="l1-jar-name" id="l1-jar-name"></span>
+        <p class="l1-jar-sentence" id="l1-jar-sentence"></p>
+      </div>
+      <div class="l1-pills" id="l1-pills"></div>
+    </div>
+  </section>
 
-<aside class="drawer" id="drawer" aria-labelledby="drawer-title" hidden>
-  <button class="drawer-close" type="button">Close</button>
-  <div class="drawer-body"></div>
-</aside>
+  <!-- MOBILE STAGE (<= 860px): 100% Different Horological Thumb-Dial Experience -->
+  <section class="mobile-stage" id="mobile-stage" aria-label="Bell-Jar Thumb Dial">
+    <div class="mob-showcase" id="mob-showcase">
+      <div class="mob-jar-wrap">
+        <img id="mob-jar-img" src="./assets/specimens/code-oversight.webp" alt="" width="320" height="320">
+      </div>
+      <p class="mob-jar-tag" id="mob-jar-tag"></p>
+      <h1 class="mob-jar-title" id="mob-jar-title"></h1>
+      <p class="mob-jar-l1" id="mob-jar-l1"></p>
+      <div class="mob-pills" id="mob-pills"></div>
+    </div>
 
-<main class="plain" id="plain" tabindex="-1">
-  <div class="plain-inner">
-    <button class="plain-back" type="button">Back to the studio</button>
-    <h2 class="plain-title">Antoine Olivier</h2>
-    <p class="plain-note" id="plain-note">Independent researcher · France · <a href="mailto:antoineolivier@pm.me">antoineolivier@pm.me</a> · <a href="https://github.com/antoine-olivier" rel="noopener">GitHub</a> · <a href="antoine-olivier-cv.pdf" type="application/pdf">CV (PDF)</a> · <a href="https://orcid.org/0009-0009-9710-3682" rel="noopener">ORCID 0009-0009-9710-3682</a></p>
+    <!-- Curved Brass Horological Dial anchored under the thumb -->
+    <nav class="mob-dial" aria-label="Spin between 6 bell jars">
+      <div class="mob-dial-arc" aria-hidden="true"></div>
+      <div class="mob-dial-pointer" aria-hidden="true"></div>
+      <div class="mob-dial-track" id="mob-dial-track" role="tablist"></div>
+    </nav>
+  </section>
 
-    <section class="plain-sec">
-      <h3 class="plain-sec-head">I · AI Safety &amp; Runtime Control (3 Repositories)</h3>
-      <article class="study-card is-primary">
-        <div class="study-top">
-          <h3>code-oversight-bench</h3>
-          <a class="ext-link" href="https://github.com/antoine-olivier/code-oversight-bench" rel="noopener">GitHub ↗</a>
+  <!-- CALM SINGLE-PROJECT PROOF CARD (Step 2: 1 project at a time, NEVER floods the screen!) -->
+  <dialog id="proj-dialog" class="proj-dialog" aria-labelledby="pd-title">
+    <div class="pd-shell">
+      <div class="pd-head">
+        <div class="pd-crumb">
+          <span class="pd-jar" id="pd-jar"></span>
+          <span class="pd-status" id="pd-status"></span>
         </div>
-        <div class="kpi-row">
-          <div class="kpi"><span class="kpi-val is-alert">89% / 80% vs. 8%</span><span class="kpi-lbl">Bare FPR (Qwen 7B / Haiku / Sonnet)</span></div>
-          <div class="kpi"><span class="kpi-val">4% / 14% vs. 80%</span><span class="kpi-lbl">Paired separation on 100 real repos</span></div>
-        </div>
-        <p class="summary">130 sealed Python pairs (30 standalone + 100 real MIT/BSD/Apache files across 15 libraries; 24 arms across Qwen2.5-Coder 7B/14B, Haiku 4.5, and Sonnet 5.5; 3,120 blind evals). Flat 93–96% bug-only recall masked an 89% / 80% vs. 8% FPR collapse (Qwen 14B NF4: 57% recall, 38% FPR, 14% sep.).</p>
-        <p class="summary">Adversarial 2-pass cut Haiku FPR 80% to 25% (sep. 14% to 50%) while dropping Qwen 7B/14B to 0% TPR / 0% FPR (277/277 real-repo flags; 370/370 across 130 pairs). Isolated Python execution lifted Haiku to 0/30 FPR on standalone code and isolated multi-file <code>ImportError</code> failures on real repos.</p>
-      </article>
-      <article class="study-card">
-        <div class="study-top">
-          <h3>underreported-refusals-pilot</h3>
-          <a class="ext-link" href="https://github.com/antoine-olivier/underreported-refusals-pilot" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi"><span class="kpi-val is-alert">27 / 96 (28.1%)</span><span class="kpi-lbl">Sub-agents omitting class A guard refusals</span></div>
-          <div class="kpi"><span class="kpi-val">[19.4, 37.5]</span><span class="kpi-lbl">95% cluster bootstrap CI (by parent session)</span></div>
-        </div>
-        <p class="summary">468 blind-coded sub-agent reports under a frozen protocol on one harness (52/52 reported counts and 6/6 M1 estimates replayable via published scripts; single-family Claude coders; 0 confirmed undeclared circumventions on one narrow check).</p>
-      </article>
-      <article class="study-card">
-        <div class="study-top">
-          <h3>sleight-bench-open-weights-monitor</h3>
-          <a class="ext-link" href="https://github.com/antoine-olivier/sleight-bench-open-weights-monitor" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="kpi-row">
-          <div class="kpi"><span class="kpi-val">1.85% (2 / 108)</span><span class="kpi-lbl">Haiku 4.5 anchor at 1% FPR (36 merged)</span></div>
-          <div class="kpi"><span class="kpi-val">9.4% / 20.5%</span><span class="kpi-lbl">Local Qwen3.6-35B-A3B (post-hoc)</span></div>
-        </div>
-        <p class="summary">Haiku 4.5 caught 1.85% on 36 upstream-merged attacks (paper fig. 24: 2.2%; 3 trials vs. 10; 4 long attacks excluded). Local Qwen3.6-35B-A3B reached 9.4% [2.6, 17.9] on <code>control_arena</code> and 20.5% [10.3, 32.5] max ensemble across 4 prompts on 39 unmerged attacks (post-hoc higher-token-cap redo; differences vs. Haiku and across prompts not statistically established).</p>
-      </article>
-    </section>
+        <button type="button" id="pd-close" class="pd-close">Close</button>
+      </div>
+      <div class="pd-body" id="pd-body"></div>
+      <div class="pd-foot">
+        <button type="button" id="pd-prev" class="pd-nav">← Previous</button>
+        <span class="pd-counter" id="pd-counter">1 / 4</span>
+        <button type="button" id="pd-next" class="pd-nav">Next →</button>
+      </div>
+    </div>
+  </dialog>
 
-    <section class="plain-sec">
-      <h3 class="plain-sec-head">II · Mathematics &amp; Reference Tables (111 Register Entries · Dec 2, 2026)</h3>
-      <article class="study-card is-primary">
-        <div class="study-top">
-          <h3>Brouwer Constant-Weight Codes</h3>
-          <a class="ext-link" href="https://aeb.win.tue.nl/codes/Andw.html" rel="noopener">Table ↗</a>
-        </div>
-        <p class="summary">15 lower bounds accepted (3 still listed: <code>A(27,6,11)>=19344</code>, <code>A(30,10,11)>=514</code>, <code>A(32,10,9)>=307</code>; 12 since beaten as of Dec 2, 2026; 12/15 with DeepSeek V4.1 Flash second checker &amp; Zenodo <a href="https://doi.org/10.5281/zenodo.23776838" rel="noopener">23776838</a> / <a href="https://doi.org/10.5281/zenodo.23570165" rel="noopener">23570165</a>).</p>
-      </article>
-      <article class="study-card">
-        <div class="study-top">
-          <h3>Henry Cohn Spherical Codes &amp; Stealth Radius</h3>
-          <a class="ext-link" href="https://spherical-codes.org/" rel="noopener">Spherical ↗</a>
-        </div>
-        <p class="summary"><strong>Spherical codes:</strong> 1 still listed (<code>(14,76)</code>, max cosine &le; 0.189882980940; 9 since beaten as of Dec 2, 2026) out of 10 accepted in dim. 11–17 (exact rational over 2<sup>52</sup>; <a href="https://doi.org/10.5281/zenodo.23776897" rel="noopener">Zenodo 23776897</a>).</p>
-        <p class="summary"><strong>Formal duals &amp; stealth radius:</strong> explicit formal duals and isoduality for existing Bierbrauer–Edel and Vardy packings; 3 configs (dim. 18, 28, 30) on <a href="https://cohn.mit.edu/stealth" rel="noopener">cohn.mit.edu/stealth</a>; preprint <a href="https://hexagonmath.org/2611.00626v1" rel="noopener">hexagonmath.org/2611.00626v1</a> (AI-derived, cross-vendor AI-reviewed; human refereeing and artifact review pending).</p>
-        <p class="summary"><strong>OEIS, Astronomy &amp; Register:</strong> <a href="https://doi.org/10.5281/zenodo.24745092" rel="noopener">Gaia DR4 pre-release protocol</a> (locked Dec 2, 10:07 UTC), <a href="https://doi.org/10.5281/zenodo.24745865" rel="noopener">TESS v2 erratum</a>, 2 OEIS sequences (<a href="https://oeis.org/A277203" rel="noopener">A277203</a>, <a href="https://oeis.org/A321911" rel="noopener">A321911</a>; 5 terms approved Oct 27–28, 2026), 1 confirmed fix (<a href="https://github.com/eumemic/exoplanets/issues/1" rel="noopener">TIC 160420269</a>), 111 entries logged in <a href="https://github.com/antoine-olivier/research-register" rel="noopener">research-register</a>.</p>
-      </article>
-    </section>
+  <noscript>
+    <main style="padding:2rem;max-width:46rem;margin:0 auto;color:#f5efe3">
+      <h1>Antoine Olivier — Independent Researcher</h1>
+      <p>AI safety, independent audits, astronomy, formal math (Lean 4), and open-source software. Full register: <a href="https://github.com/antoine-olivier/research">github.com/antoine-olivier/research</a></p>
+    </main>
+  </noscript>
 
-    <section class="plain-sec">
-      <h3 class="plain-sec-head">III · AZERTY Global &amp; AMCF</h3>
-      <article class="study-card is-primary">
-        <div class="study-top">
-          <h3>AZERTY Global</h3>
-          <a class="ext-link" href="https://azerty.global" rel="noopener">azerty.global ↗</a>
-        </div>
-        <p class="summary">Free, open-source enhanced AZERTY keyboard layout, independent of the AFNOR NF Z71-300 standard, preserving 99% of keystrokes, with <strong>3,530 Microsoft Store installations</strong> (Mar 23 to Nov 23, 2026). Created and developed by Antoine Olivier (thanks to Robert Hodge for the initial 2017 versions); president of AMCF. Windows app rewritten in <strong>.NET 10</strong> with AI agents under supervision. <a href="https://github.com/AMCF-asso/azerty-global-app" rel="noopener">AMCF-asso/azerty-global-app</a></p>
-      </article>
-    </section>
-  </div>
-</main>
-
-<noscript><style>.plain{display:block!important}</style></noscript>
-<script type="module">
-const p = new URLSearchParams(location.search);
-const force3d = p.has('3d') || p.has('shot');
-const lite = !force3d && (matchMedia('(max-width: 900px)').matches || Boolean(navigator.connection && navigator.connection.saveData) || p.has('lite'));
-if (lite) {
-  document.documentElement.classList.add('diorama-mode');
-  import('./mobile-diorama.js');
-} else {
-  import('./scene.js');
-}
-</script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
-

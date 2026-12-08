@@ -363,3 +363,193 @@ export function createGlassBell(radius = 0.56, height = 0.84, metalCol = 0xd4a65
   g.add(shell, rim, knob);
   return g;
 }
+
+// ---------- Specimen IV: AI & Benchmark Audits (Stacked Audit Papers + Brass Loupe) ----------
+export function createAuditsSpecimen(opts = {}) {
+  const metalCol = opts.metalCol ?? 0xd4a657;
+  const baseCol = opts.baseCol ?? 0x221510;
+  const metal = new THREE.MeshStandardMaterial({ color: metalCol, metalness: 0.94, roughness: 0.26, envMapIntensity: 1.3 });
+  const paper = new THREE.MeshStandardMaterial({ color: 0xefe6d5, roughness: 0.88, metalness: 0.02 });
+  const redInk = new THREE.MeshStandardMaterial({ color: 0xc94228, emissive: 0xc94228, emissiveIntensity: 0.25, roughness: 0.4 });
+  const lensGlass = new THREE.MeshPhysicalMaterial({
+    color: 0xdff2ff, roughness: 0.04, transparent: true, opacity: 0.42, clearcoat: 1, metalness: 0.05,
+  });
+
+  const g = new THREE.Group();
+  g.add(makePlinthDisc(0.38, 0.075, baseCol, metalCol));
+
+  // Neat stepped stack of 5 parchment audit sheets with slight organic rotation
+  const stack = new THREE.Group();
+  stack.position.y = 0.075;
+  for (let i = 0; i < 5; i++) {
+    const sheet = new THREE.Mesh(new RoundedBoxGeometry(0.54, 0.032, 0.42, 2, 0.006), paper);
+    sheet.position.set(0, 0.018 + i * 0.034, 0);
+    sheet.rotation.y = (i % 2 === 0 ? 1 : -1) * (0.04 + i * 0.012);
+    stack.add(sheet);
+  }
+  // Red verification stamp seal on top sheet
+  const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.016, 24), redInk);
+  seal.position.set(-0.14, 0.195, 0.09);
+  stack.add(seal);
+  g.add(stack);
+
+  // Tilted brass magnifying loupe resting on top of the audit stack
+  const loupe = new THREE.Group();
+  loupe.position.set(0.08, 0.36, 0.02);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.022, 16, 48), metal);
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.018, 32), lensGlass);
+  glass.rotation.x = Math.PI / 2;
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.026, 0.26, 16), metal);
+  handle.position.set(0.19, -0.19, 0);
+  handle.rotation.z = Math.PI / 4;
+  loupe.add(rim, glass, handle);
+  loupe.rotation.set(-0.55, 0.35, -0.15);
+  g.add(loupe);
+
+  let bobVel = 0, bobPos = 0;
+  function kick() { bobVel = 2.4; }
+  function update(dt, reduced = false) {
+    if (reduced) return;
+    if (Math.abs(bobPos) > 0.0005 || Math.abs(bobVel) > 0.0005) {
+      bobVel += (-bobPos * 60 - bobVel * 8) * dt;
+      bobPos += bobVel * dt;
+      loupe.position.y = 0.36 + bobPos * 0.06;
+      loupe.rotation.z = -0.15 + bobPos * 0.14;
+    }
+  }
+  return { group: cast(g), kick, update };
+}
+
+// ---------- Specimen V: Astronomy & Space Data (Illuminated Celestial Globe + Brass Meridian) ----------
+function starGlobeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 256;
+  const ctx = c.getContext('2d');
+  const grd = ctx.createLinearGradient(0, 0, 0, 256);
+  grd.addColorStop(0, '#10214a'); grd.addColorStop(0.5, '#193572'); grd.addColorStop(1, '#0e1b3d');
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, 512, 256);
+
+  // Fine golden celestial grid lines
+  ctx.strokeStyle = 'rgba(212, 166, 87, 0.28)'; ctx.lineWidth = 1;
+  for (let x = 0; x < 512; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+  for (let y = 32; y < 256; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke(); }
+
+  // Deterministic star field & constellation arcs
+  let seed = 42;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const stars = [];
+  for (let i = 0; i < 160; i++) {
+    const sx = rand() * 512, sy = 16 + rand() * 224, sr = 0.7 + rand() * 1.9;
+    stars.push([sx, sy]);
+    ctx.fillStyle = sr > 2.0 ? '#ffe5a3' : '#dce8ff';
+    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(255, 224, 150, 0.45)'; ctx.lineWidth = 1.1;
+  for (let i = 0; i < 24; i++) {
+    const a = stars[i * 3], b = stars[i * 3 + 1];
+    if (Math.hypot(a[0] - b[0], a[1] - b[1]) < 95) {
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+export function createAstronomySpecimen(opts = {}) {
+  const metalCol = opts.metalCol ?? 0xd4a657;
+  const baseCol = opts.baseCol ?? 0x221510;
+  const metal = new THREE.MeshStandardMaterial({ color: metalCol, metalness: 0.94, roughness: 0.25, envMapIntensity: 1.3 });
+
+  const g = new THREE.Group();
+  g.add(makePlinthDisc(0.29, 0.075, baseCol, metalCol));
+
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 0.22, 20), metal);
+  stem.position.y = 0.075 + 0.11;
+  g.add(stem);
+
+  const cradle = new THREE.Group();
+  cradle.position.y = 0.075 + 0.22 + 0.34;
+  cradle.rotation.z = -0.34;
+
+  const meridian = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.016, 12, 48, Math.PI * 1.15), metal);
+  meridian.rotation.z = -Math.PI * 0.58;
+  const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.78, 12), metal);
+  const globe = new THREE.Mesh(
+    new THREE.SphereGeometry(0.31, 36, 28),
+    new THREE.MeshStandardMaterial({ map: starGlobeTexture(), roughness: 0.38, metalness: 0.12, envMapIntensity: 0.9 })
+  );
+  const eqRing = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.008, 10, 64), metal);
+  eqRing.rotation.x = Math.PI / 2;
+
+  cradle.add(meridian, axis, globe, eqRing);
+  g.add(cradle);
+
+  let spinVel = 0;
+  function kick() { spinVel = Math.min(spinVel + 3.2, 6.5); }
+  function update(dt, reduced = false) {
+    if (reduced) return;
+    globe.rotation.y += dt * (0.18 + spinVel);
+    if (spinVel > 0.001) spinVel *= Math.exp(-dt * 2.2);
+    else spinVel = 0;
+  }
+  return { group: cast(g), kick, update };
+}
+
+// ---------- Specimen VI: Formal Proofs Lean 4 (Antique Brass Twin-Pan Balance Scale) ----------
+export function createLeanSpecimen(opts = {}) {
+  const metalCol = opts.metalCol ?? 0xd4a657;
+  const baseCol = opts.baseCol ?? 0x221510;
+  const metal = new THREE.MeshStandardMaterial({ color: metalCol, metalness: 0.95, roughness: 0.24, envMapIntensity: 1.35 });
+  const weightMat = new THREE.MeshStandardMaterial({ color: 0xe8c476, metalness: 0.92, roughness: 0.28 });
+
+  const g = new THREE.Group();
+  g.add(makePlinthDisc(0.32, 0.075, baseCol, metalCol));
+
+  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.036, 0.76, 20), metal);
+  pillar.position.y = 0.075 + 0.38;
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.034, 16, 12), metal);
+  finial.position.y = 0.075 + 0.78;
+  g.add(pillar, finial);
+
+  const beamGroup = new THREE.Group();
+  beamGroup.position.y = 0.075 + 0.72;
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.026, 0.026), metal);
+  beamGroup.add(beam);
+
+  const pans = [];
+  [-0.29, 0.29].forEach((x) => {
+    const panGroup = new THREE.Group();
+    panGroup.position.set(x, 0, 0);
+    // 3 fine suspension rods
+    for (let a = 0; a < 3; a++) {
+      const ang = (a / 3) * Math.PI * 2;
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.34, 8), metal);
+      rod.position.set(Math.cos(ang) * 0.055, -0.17, Math.sin(ang) * 0.055);
+      rod.rotation.z = Math.cos(ang) * 0.3;
+      rod.rotation.x = -Math.sin(ang) * 0.3;
+      panGroup.add(rod);
+    }
+    const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.085, 0.022, 28), metal);
+    dish.position.y = -0.34;
+    const weight = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.08, 20), weightMat);
+    weight.position.y = -0.29;
+    panGroup.add(dish, weight);
+    beamGroup.add(panGroup);
+    pans.push(panGroup);
+  });
+  g.add(beamGroup);
+
+  let tiltAngle = 0, tiltVel = 0;
+  function kick() { tiltVel = 1.6; }
+  function update(dt, reduced = false) {
+    if (reduced) return;
+    if (Math.abs(tiltAngle) > 0.0004 || Math.abs(tiltVel) > 0.0004) {
+      tiltVel += (-tiltAngle * 28 - tiltVel * 3.2) * dt;
+      tiltAngle += tiltVel * dt;
+      beamGroup.rotation.z = tiltAngle;
+      pans.forEach((p) => { p.rotation.z = -tiltAngle; });
+    }
+  }
+  return { group: cast(g), kick, update };
+}
