@@ -5,7 +5,7 @@
 //   L2 (dialog): bounded metrics, defined technical terms, honest scope & limits.
 //   L3 (links): primary repositories, Zenodo DOIs, PRs, reference tables.
 
-export const AS_OF = '2026-12-08';
+export const AS_OF = '2026-12-09';
 
 export const UI = {
   en: {
@@ -30,9 +30,9 @@ export const UI = {
       copied: 'Copied',
     },
     footer: {
-      roleLine: 'All 116 public entries (including negative and superseded results) in the',
+      roleLine: 'Every public result (including negative and superseded findings) lives in the',
       registerLink: 'public research register',
-      asOf: 'Verified Dec 8, 2026',
+      asOf: 'Verified Dec 9, 2026',
       legalBtn: 'Legal',
     },
     legal: {
@@ -47,7 +47,7 @@ export const UI = {
   fr: {
     skip: 'Aller au cabinet des cloches',
     name: 'Antoine Olivier',
-    subtitle: 'Chercheur indépendant · Sûreté IA, audits indépendants, preuves formelles et logiciels libres. Clique sur une cloche.',
+    subtitle: 'Chercheur indépendant · Sûreté IA, audits indépendants, preuves formelles et logiciels libres. Cliquez sur une cloche.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -66,9 +66,9 @@ export const UI = {
       copied: 'Copié',
     },
     footer: {
-      roleLine: 'Les 116 entrées publiques (y compris les résultats négatifs ou dépassés) dans le',
+      roleLine: 'Tous les résultats publics (y compris négatifs ou dépassés) figurent dans le',
       registerLink: 'registre public de recherche',
-      asOf: 'Vérifié le 8 déc. 2026',
+      asOf: 'Vérifié le 9 déc. 2026',
       legalBtn: 'Mentions',
     },
     legal: {
@@ -218,7 +218,7 @@ export const JARS = [
             { val: '91 / 91', label: 'Reproducible Lot-3 certificates exiting 0' },
           ],
           detail: 'Item-by-item audit of JVRoggeveen/HARDMath2 with 6 convention-dependent cases documented separately and reproducible scripts archived on Zenodo.',
-          links: [{ label: 'Zenodo DOI 10.5281/zenodo.24975632', url: 'https://doi.org/10.5281/zenodo.24975632' }],
+          links: [{ label: 'Zenodo DOI 10.5281/zenodo.24975631', url: 'https://doi.org/10.5281/zenodo.24975631' }],
         },
         {
           name: 'DeepMind AlphaEvolve numerical verifier fixes',
@@ -267,7 +267,7 @@ export const JARS = [
             { val: '91 / 91', label: 'Certificats reproductibles (code 0)' },
           ],
           detail: 'Audit item par item de JVRoggeveen/HARDMath2 avec 6 cas de convention séparés et scripts reproductibles archivés sur Zenodo.',
-          links: [{ label: 'Zenodo DOI 10.5281/zenodo.24975632', url: 'https://doi.org/10.5281/zenodo.24975632' }],
+          links: [{ label: 'Zenodo DOI 10.5281/zenodo.24975631', url: 'https://doi.org/10.5281/zenodo.24975631' }],
         },
         {
           name: 'Correctifs numériques DeepMind AlphaEvolve',
@@ -323,9 +323,9 @@ export const JARS = [
           ],
           detail: 'Includes an automated checker for 35 ESA known issues (8/8 tests passing) and open community scripts.',
           links: [
-            { label: 'Zenodo: Gaia DR4 note', url: 'https://doi.org/10.5281/zenodo.24832333' },
-            { label: 'Zenodo: Blind protocol', url: 'https://doi.org/10.5281/zenodo.24745092' },
-            { label: 'GitHub: gaia-dr4-community', url: 'https://github.com/discoveria-ai/gaia-dr4-community' },
+            { label: 'GitHub: gaia-dr4-wide-binaries', url: 'https://github.com/antoine-olivier/gaia-dr4-wide-binaries' },
+            { label: 'Zenodo: Blind protocol', url: 'https://doi.org/10.5281/zenodo.24745091' },
+            { label: 'Zenodo: OTS & RFC 3161 receipts', url: 'https://doi.org/10.5281/zenodo.24746016' },
           ],
         },
         {
@@ -338,7 +338,7 @@ export const JARS = [
           ],
           detail: 'Also includes 1 confirmed exoplanet pipeline fix (TIC 160420269).',
           links: [
-            { label: 'Zenodo: TESS v2 erratum', url: 'https://doi.org/10.5281/zenodo.24745865' },
+            { label: 'Zenodo: TESS v2 erratum', url: 'https://doi.org/10.5281/zenodo.23534346' },
             { label: 'GitHub: TIC 160420269 fix', url: 'https://github.com/eumemic/exoplanets/issues/1' },
           ],
         },
@@ -364,9 +364,9 @@ export const JARS = [
           ],
           detail: 'Inclut un vérificateur des 35 problèmes connus de l’ESA (8/8 tests) et des scripts communautaires ouverts.',
           links: [
-            { label: 'Zenodo : note Gaia DR4', url: 'https://doi.org/10.5281/zenodo.24832333' },
-            { label: 'Zenodo : protocole aveugle', url: 'https://doi.org/10.5281/zenodo.24745092' },
-            { label: 'GitHub : gaia-dr4-community', url: 'https://github.com/discoveria-ai/gaia-dr4-community' },
+            { label: 'GitHub : gaia-dr4-wide-binaries', url: 'https://github.com/antoine-olivier/gaia-dr4-wide-binaries' },
+            { label: 'Zenodo : protocole aveugle', url: 'https://doi.org/10.5281/zenodo.24745091' },
+            { label: 'Zenodo : reçus OTS et RFC 3161', url: 'https://doi.org/10.5281/zenodo.24746016' },
           ],
         },
         {
@@ -379,7 +379,7 @@ export const JARS = [
           ],
           detail: 'Inclut également 1 correctif exoplanète confirmé (TIC 160420269).',
           links: [
-            { label: 'Zenodo : erratum TESS v2', url: 'https://doi.org/10.5281/zenodo.24745865' },
+            { label: 'Zenodo : erratum TESS v2', url: 'https://doi.org/10.5281/zenodo.23534346' },
             { label: 'GitHub : correctif TIC 160420269', url: 'https://github.com/eumemic/exoplanets/issues/1' },
           ],
         },
@@ -482,19 +482,20 @@ export const JARS = [
           detail: 'Independent arithmetic verifiers and archived certificates on Zenodo (DOI 10.5281/zenodo.23776838).',
           links: [
             { label: 'Brouwer table', url: 'https://aeb.win.tue.nl/codes/Andw.html' },
-            { label: 'Zenodo 23776838', url: 'https://doi.org/10.5281/zenodo.23776838' },
+            { label: 'Zenodo 23570164', url: 'https://doi.org/10.5281/zenodo.23570164' },
           ],
         },
         {
-          name: 'Henry Cohn Spherical Codes & Stealth Radius',
-          status: 'Accepted in tables',
-          l1: '10 spherical codes accepted (1 still active) plus 3 formal-dual stealthy configurations in dimensions 18, 28, and 30.',
+          name: 'Formal Duals & Stealth Table (Henry Cohn)',
+          status: 'Cited in table',
+          l1: 'Explicit formal duals in dimensions 18, 28, and 30 cited four times on Henry Cohn’s stealth table (Dec 2026); ten earlier spherical codes are now superseded.',
           metrics: [
-            { val: '3 stealthy', label: 'Listed on cohn.mit.edu/stealth (dim. 18, 28, 30)' },
-            { val: '10 spherical', label: '1 active (14,76) · 9 superseded' },
+            { val: '4 citations', label: 'Cited on cohn.mit.edu/stealth (dim. 18, 28, 30)' },
+            { val: '0 / 10 active', label: 'Spherical codes (all 10 superseded by Dec 2026)' },
           ],
-          detail: 'Explicit formal duals for existing Bierbrauer–Edel and Vardy packings; preprint archived on hexagonmath.org/2611.00626v1.',
+          detail: 'Explicit formal duals for Bierbrauer-Edel packings proving formal isoduality; preprint archived on hexagonmath.org/2611.00626v1.',
           links: [
+            { label: 'Hexagon 2611.00626v1', url: 'https://hexagonmath.org/2611.00626v1' },
             { label: 'Cohn stealth table', url: 'https://cohn.mit.edu/stealth' },
             { label: 'Spherical codes table', url: 'https://spherical-codes.org/' },
           ],
@@ -506,7 +507,7 @@ export const JARS = [
           metrics: [
             { val: '2 sequences', label: 'A277203 & A321911 (5 terms approved)' },
           ],
-          detail: 'All negative and superseded mathematical results remain documented in the 116-entry public research register.',
+          detail: 'All negative and superseded mathematical results remain documented in the public research register.',
           links: [
             { label: 'OEIS A277203', url: 'https://oeis.org/A277203' },
             { label: 'OEIS A321911', url: 'https://oeis.org/A321911' },
@@ -517,7 +518,7 @@ export const JARS = [
         { term: 'Constant-weight / spherical codes', def: 'Ways to pack binary strings or points on a high-dimensional sphere as far apart as possible.' },
         { term: 'OEIS', def: 'The Online Encyclopedia of Integer Sequences, the standard reference for number sequences.' },
       ],
-      limits: '12/15 Brouwer bounds and 9/10 spherical codes have been superseded by newer records; the stealthy formal-duals preprint awaits human refereeing.',
+      limits: '12/15 Brouwer bounds and 10/10 spherical codes have been superseded by newer records (checked Dec 9, 2026); the stealthy formal-duals preprint awaits human refereeing.',
     },
     fr: {
       title: 'Records calculatoires dans des tables mathématiques',
@@ -530,22 +531,23 @@ export const JARS = [
           metrics: [
             { val: '15 acceptés', label: '3 actifs · 12 dépassés (déc. 2026)' },
           ],
-          detail: 'Vérificateurs arithmétiques indépendants et certificats archivés sur Zenodo (DOI 10.5281/zenodo.23776838).',
+          detail: 'Vérificateurs arithmétiques indépendants et certificats archivés sur Zenodo (DOI 10.5281/zenodo.23570164).',
           links: [
             { label: 'Table de Brouwer', url: 'https://aeb.win.tue.nl/codes/Andw.html' },
-            { label: 'Zenodo 23776838', url: 'https://doi.org/10.5281/zenodo.23776838' },
+            { label: 'Zenodo 23570164', url: 'https://doi.org/10.5281/zenodo.23570164' },
           ],
         },
         {
-          name: 'Codes sphériques et configurations furtives (Henry Cohn)',
-          status: 'Accepté en tables',
-          l1: '10 codes sphériques acceptés (1 encore actif) et 3 configurations furtives duales en dimensions 18, 28 et 30.',
+          name: 'Duals formels et table stealth (Henry Cohn)',
+          status: 'Cité en table',
+          l1: 'Duals formels en dimensions 18, 28 et 30 cités quatre fois sur la table stealth de Henry Cohn (déc. 2026) ; les 10 codes sphériques sont désormais dépassés.',
           metrics: [
-            { val: '3 furtives', label: 'Listées sur cohn.mit.edu/stealth (dim. 18, 28, 30)' },
-            { val: '10 sphériques', label: '1 actif (14,76) · 9 dépassés' },
+            { val: '4 citations', label: 'Cité sur cohn.mit.edu/stealth (dim. 18, 28, 30)' },
+            { val: '0 / 10 actifs', label: 'Codes sphériques (10/10 dépassés au 9 déc. 2026)' },
           ],
-          detail: 'Duals formels explicites pour des empilements de Bierbrauer–Edel et Vardy ; préprint sur hexagonmath.org/2611.00626v1.',
+          detail: 'Duals formels explicites pour des empilements de Bierbrauer-Edel ; préprint archivé sur hexagonmath.org/2611.00626v1.',
           links: [
+            { label: 'Hexagon 2611.00626v1', url: 'https://hexagonmath.org/2611.00626v1' },
             { label: 'Table Cohn (stealth)', url: 'https://cohn.mit.edu/stealth' },
             { label: 'Table codes sphériques', url: 'https://spherical-codes.org/' },
           ],
@@ -557,7 +559,7 @@ export const JARS = [
           metrics: [
             { val: '2 suites', label: 'A277203 et A321911 (5 termes approuvés)' },
           ],
-          detail: 'L’ensemble des résultats négatifs ou dépassés reste archivé dans le registre public de 116 entrées.',
+          detail: 'L’ensemble des résultats négatifs ou dépassés reste archivé dans le registre public de recherche.',
           links: [
             { label: 'OEIS A277203', url: 'https://oeis.org/A277203' },
             { label: 'OEIS A321911', url: 'https://oeis.org/A321911' },
@@ -568,7 +570,7 @@ export const JARS = [
         { term: 'Codes à poids constant / sphériques', def: 'Façons d’espacer au maximum des mots binaires ou des points sur une sphère en grande dimension.' },
         { term: 'OEIS', def: 'L’encyclopédie en ligne de référence des suites d’entiers.' },
       ],
-      limits: '12 bornes Brouwer sur 15 et 9 codes sphériques sur 10 ont été dépassés depuis ; le préprint furtivité attend une relecture humaine.',
+      limits: '12 bornes Brouwer sur 15 et 10 codes sphériques sur 10 ont été dépassés depuis (vérifié le 9 déc. 2026) ; le préprint furtivité attend une relecture humaine.',
     },
   },
   {
@@ -595,27 +597,27 @@ export const JARS = [
           ],
         },
         {
-          name: 'agent-skills, MedGemma 2 harness & DiscoverIA',
+          name: 'Verification Tools: verify-receipts & zerofloat-bench',
           status: 'Open-source',
-          l1: '14 open-source skills for reliable coding agents, a 57-test medical AI safety harness, and an open verification registry.',
+          l1: 'Zero-dependency cryptographic audit receipts (Node, Python, Lean 4) and exact integer math benchmarks built without floats.',
           metrics: [
-            { val: '14 skills', label: 'Operational coding-agent skills' },
-            { val: '57 tests', label: 'Passing checks on MedGemma 2 harness' },
-            { val: '4 PRs', label: 'Open upstream open-source contributions' },
+            { val: '80 / 80', label: 'Conformance vectors + 10,000 fuzzed mutants' },
+            { val: '10 families', label: 'Zero-float constructive math benchmarks' },
+            { val: '3 PRs', label: 'Open upstream open-source contributions' },
           ],
-          detail: 'Built to make AI-assisted research resumable, verifiable, and protected by deterministic guard hooks. DiscoverIA registry is under construction.',
+          detail: 'Built to make AI-assisted research and scientific audits mechanically checkable offline with zero external installs.',
           links: [
-            { label: 'GitHub: agent-skills', url: 'https://github.com/antoine-olivier/agent-skills' },
-            { label: 'discoveria.ai', url: 'https://discoveria.ai' },
-            { label: 'Research register (116)', url: 'https://github.com/antoine-olivier/research' },
+            { label: 'GitHub: verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
+            { label: 'GitHub: zerofloat-bench', url: 'https://github.com/antoine-olivier/zerofloat-bench' },
+            { label: 'Research register', url: 'https://github.com/antoine-olivier/research' },
           ],
         },
       ],
       terms: [
         { term: 'AMCF', def: 'Association pour la modernisation du clavier français, the nonprofit maintaining AZERTY Global.' },
-        { term: 'Safety harness', def: 'Automated tests and guardrails wrapped around an AI model to verify its behavior.' },
+        { term: 'Audit receipt', def: 'A signed cryptographic record proving a verification script ran on specific inputs.' },
       ],
-      limits: 'Store count covers March 23 to November 23, 2026 (excludes direct GitHub downloads); DiscoverIA is under construction.',
+      limits: 'Store count covers March 23 to November 23, 2026 (excludes direct GitHub downloads).',
     },
     fr: {
       title: 'Logiciels libres et outillage pour agents IA',
@@ -636,27 +638,27 @@ export const JARS = [
           ],
         },
         {
-          name: 'agent-skills, harnais MedGemma 2 et DiscoverIA',
+          name: 'Outils de vérification : verify-receipts et zerofloat-bench',
           status: 'Open-source',
-          l1: '14 compétences open-source pour fiabiliser les agents de code, un harnais MedGemma 2 et un registre de vérification ouvert.',
+          l1: 'Reçus d’audit cryptographiques sans dépendance (Node, Python, Lean 4) et benchmarks mathématiques exacts sans flottants.',
           metrics: [
-            { val: '14 skills', label: 'Compétences opérationnelles pour agents' },
-            { val: '57 tests', label: 'Tests validés sur le harnais MedGemma 2' },
-            { val: '4 PR', label: 'Contributions open-source ouvertes' },
+            { val: '80 / 80', label: 'Vecteurs de conformité et 10 000 mutants' },
+            { val: '10 familles', label: 'Benchmarks mathématiques exacts sans flottant' },
+            { val: '3 PR', label: 'Contributions open-source ouvertes en amont' },
           ],
-          detail: 'Outillage conçu pour garder la recherche assistée par IA reprenable et contrôlée par des garde-fous déterministes. DiscoverIA est en construction.',
+          detail: 'Outils conçus pour vérifier hors ligne les audits scientifiques et les résultats assistés par IA sans dépendance externe.',
           links: [
-            { label: 'GitHub : agent-skills', url: 'https://github.com/antoine-olivier/agent-skills' },
-            { label: 'discoveria.ai', url: 'https://discoveria.ai' },
-            { label: 'Registre complet (116)', url: 'https://github.com/antoine-olivier/research' },
+            { label: 'GitHub : verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
+            { label: 'GitHub : zerofloat-bench', url: 'https://github.com/antoine-olivier/zerofloat-bench' },
+            { label: 'Registre complet', url: 'https://github.com/antoine-olivier/research' },
           ],
         },
       ],
       terms: [
         { term: 'AMCF', def: 'Association pour la modernisation du clavier français, qui porte AZERTY Global.' },
-        { term: 'Harnais de sûreté', def: 'Suite de tests automatisés et de garde-fous placés autour d’une IA pour vérifier son comportement.' },
+        { term: 'Reçu d’audit', def: 'Empreinte cryptographique signée prouvant qu’un vérificateur a bien tourné sur des entrées données.' },
       ],
-      limits: 'Le chiffre de 3 530 couvre le Microsoft Store du 23 mars au 23 novembre 2026 (hors téléchargements GitHub) ; DiscoverIA est en construction.',
+      limits: 'Le chiffre de 3 530 couvre le Microsoft Store du 23 mars au 23 novembre 2026 (hors téléchargements GitHub).',
     },
   },
 ];

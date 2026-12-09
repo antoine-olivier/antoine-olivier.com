@@ -61,9 +61,16 @@ function esc(s) {
 }
 
 function shortPillLabel(projName) {
-  // Crisp 2-4 word label for pills (strips parenthetical suffixes)
+  // Crisp label for pills (strips parenthetical suffixes, never cuts mid-word)
   const clean = projName.split('(')[0].trim();
-  return clean.length > 30 ? clean.slice(0, 28).trimEnd() + '…' : clean;
+  if (clean.length <= 36) return clean;
+  const words = clean.split(/\s+/);
+  let out = '';
+  for (const w of words) {
+    if ((out ? out.length + 1 : 0) + w.length > 34) break;
+    out = out ? `${out} ${w}` : w;
+  }
+  return out || clean.slice(0, 34);
 }
 
 function selectJar(idx, from3d = false) {
@@ -76,7 +83,7 @@ function renderStaticText() {
   document.documentElement.lang = lang;
   document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
   els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
-  els.regLink.textContent = lang === 'fr' ? 'Registre (116)' : 'Register (116)';
+  els.regLink.textContent = lang === 'fr' ? 'Registre' : 'Register';
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
   els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
   els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
@@ -172,8 +179,10 @@ function openProject(pIdx) {
 }
 
 // Wire events
-els.langToggle.addEventListener('click', () => {
-  lang = lang === 'en' ? 'fr' : 'en';
+els.langToggle.addEventListener('click', (e) => {
+  const clicked = e.target.closest('[data-lang]')?.dataset.lang;
+  const next = (clicked === 'en' || clicked === 'fr') ? clicked : (lang === 'en' ? 'fr' : 'en');
+  lang = next === lang ? (lang === 'en' ? 'fr' : 'en') : next;
   try { localStorage.setItem('ao_lang', lang); } catch { /* ignore */ }
   const u = new URL(location.href); u.searchParams.set('lang', lang);
   history.replaceState(null, '', u.toString());

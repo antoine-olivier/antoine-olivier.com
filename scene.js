@@ -271,6 +271,7 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   }
   window.addEventListener('resize', resize);
   resize();
+  renderer.render(scene, camera);
 
   const clock = new THREE.Clock();
   function loop() {
