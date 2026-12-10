@@ -204,8 +204,8 @@ a:hover { color: var(--ink); }
   }
   .mob-jar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  .mob-jar-tag { margin: 0; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
-  .mob-jar-title { margin: 0.2rem 0 0.4rem; font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .mob-jar-tag { margin: 0 0 0.45rem; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
+  .mob-jar-title { margin: 0 0 0.2rem; font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
   .mob-jar-l1 { margin: 0 0 0.9rem; font-size: 0.94rem; line-height: 1.45; color: var(--ink-muted); max-width: 34ch; }
 
   .mob-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; max-width: 350px; }
