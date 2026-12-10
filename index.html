@@ -66,7 +66,15 @@
          The 3D table is framed in the space left of the panel, so nothing covers it. -->
     <aside class="side-panel" id="side-panel" aria-label="Research areas">
       <p class="panel-intro" id="panel-intro"></p>
-      <nav class="jar-index" id="jar-rail" aria-label="Select a bell jar"></nav>
+      <!-- Static baseline (read by search engines, screen readers and browsers without JavaScript); app.js replaces it with the interactive index -->
+      <nav class="jar-index" id="jar-rail" aria-label="Select a bell jar">
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">01</span><span class="idx-title">AI Agent Safety</span><span class="idx-sub">Tests showing where the tools that watch AI agents fail: secret data leaks, code review and hidden refusals.</span></div>
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">02</span><span class="idx-title">Checking AI Tests &amp; Tools</span><span class="idx-sub">I check public AI tests, DeepMind code and a Google biology model, then fix the silent errors I find.</span></div>
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">03</span><span class="idx-title">Astronomy &amp; Space Data</span><span class="idx-sub">Testing Europe’s Gaia star catalog with rules fixed in advance, reporting 15 NASA catalog errors, and correcting my own star study.</span></div>
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">04</span><span class="idx-title">Computer-Checked Proofs</span><span class="idx-sub">Math proofs checked line by line by a computer, with no skipped step, then by a second independent checker.</span></div>
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">05</span><span class="idx-title">Math Reference Tables</span><span class="idx-sub">Results found by computer and accepted in three public math record tables, with every record since beaten tracked honestly.</span></div>
+        <div class="rail-btn"><span class="idx-num" aria-hidden="true">06</span><span class="idx-title">Open-Source &amp; Tools</span><span class="idx-sub">Free software used by thousands, and open tools to verify computed results.</span></div>
+      </nav>
       <div class="l1-bar" id="l1-bar">
         <div class="l1-bar-copy">
           <span class="l1-jar-name" id="l1-jar-name"></span>
@@ -133,10 +141,10 @@
   </dialog>
 
   <noscript>
-    <main style="padding:2rem;max-width:46rem;margin:0 auto;color:#f5efe3">
+    <div style="padding:2rem;max-width:46rem;margin:0 auto;color:#f5efe3">
       <h1>Antoine Olivier — Independent Researcher</h1>
       <p>AI safety, independent audits, astronomy, formal math (Lean 4), and open-source software. Full register: <a href="https://github.com/antoine-olivier/research">github.com/antoine-olivier/research</a></p>
-    </main>
+    </div>
   </noscript>
 
   <script type="module" src="./app.js"></script>

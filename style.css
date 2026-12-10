@@ -113,6 +113,7 @@ a:hover { color: var(--ink); }
   color: var(--ink-muted); cursor: pointer;
   transition: color 140ms var(--ease), border-color 140ms var(--ease);
 }
+.rail-btn .idx-sub { grid-column: 2; margin-top: 0.2em; font-size: max(13px, 0.85em); font-weight: 400; line-height: 1.4; color: var(--ink-dim); }
 .rail-btn:last-child { border-bottom: 1px solid var(--brass-line); }
 .rail-btn .idx-num { font-size: max(13px, 0.85em); color: var(--ink-dim); }
 .rail-btn:hover { color: var(--ink); }
