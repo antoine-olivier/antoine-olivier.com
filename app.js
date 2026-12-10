@@ -60,19 +60,6 @@ function esc(s) {
   return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 }
 
-function shortPillLabel(projName) {
-  // Crisp label for pills (strips parenthetical suffixes, never cuts mid-word)
-  const clean = projName.split('(')[0].trim();
-  if (clean.length <= 36) return clean;
-  const words = clean.split(/\s+/);
-  let out = '';
-  for (const w of words) {
-    if ((out ? out.length + 1 : 0) + w.length > 34) break;
-    out = out ? `${out} ${w}` : w;
-  }
-  return out || clean.slice(0, 34);
-}
-
 function selectJar(idx, from3d = false) {
   activeJarIdx = ((idx % JARS.length) + JARS.length) % JARS.length;
   renderActiveJar();
@@ -94,6 +81,10 @@ function renderStaticText() {
   if (footAsOf) footAsOf.textContent = f.asOf;
   const footLegal = document.getElementById('foot-legal');
   if (footLegal) footLegal.textContent = f.legalBtn;
+  const mobAsOf = document.getElementById('mob-asof');
+  if (mobAsOf) mobAsOf.textContent = f.asOf;
+  const mobLegal = document.getElementById('mob-legal');
+  if (mobLegal) mobLegal.textContent = f.legalBtn;
   const legalTitle = document.getElementById('legal-title');
   if (legalTitle) legalTitle.textContent = UI[lang].legal.title;
   const legalBody = document.getElementById('legal-body');
@@ -142,7 +133,7 @@ function renderActiveJar() {
   els.mobTitle.textContent = jar.shortTitle[lang];
   els.mobL1.textContent = loc.l1;
   els.mobPills.innerHTML = loc.projects.map((p, pIdx) => `
-    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(shortPillLabel(p.name))} →</button>
+    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(p.row || p.name.split('(')[0].trim())} →</button>
   `).join('');
 
   if (els.mobDialTrack.dataset.lang !== lang) {
@@ -241,7 +232,7 @@ els.mobDialTrack.addEventListener('click', (e) => {
 });
 
 const legalDialog = document.getElementById('legal-dialog');
-document.getElementById('foot-legal')?.addEventListener('click', () => legalDialog.showModal());
+['foot-legal', 'mob-legal'].forEach((id) => document.getElementById(id)?.addEventListener('click', () => legalDialog.showModal()));
 document.getElementById('legal-close')?.addEventListener('click', () => legalDialog.close());
 legalDialog?.addEventListener('click', (e) => { if (e.target === legalDialog) legalDialog.close(); });
 els.pdClose.addEventListener('click', () => els.dialog.close());
