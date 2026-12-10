@@ -332,3 +332,4 @@ a:hover { color: var(--ink); }
 
 /* ---------- NO-JAVASCRIPT FALLBACK */
 .noscript-box { padding: 2rem; max-width: 46rem; margin: 0 auto; color: #f5efe3; }
+.noscript-title { font-family: var(--font-serif); font-size: 1.6rem; margin: 0 0 1rem; }

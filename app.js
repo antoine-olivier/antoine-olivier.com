@@ -93,11 +93,8 @@ function renderStaticText() {
   if (legalBody) legalBody.innerHTML = UI[lang].legal.body.map((t) => `<p>${esc(t)}</p>`).join('');
   const legalClose = document.getElementById('legal-close');
   if (legalClose) legalClose.textContent = UI[lang].dialog.close;
-  const deskH1 = document.getElementById('desk-h1');
-  const h1Text = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
-  if (deskH1) deskH1.textContent = h1Text;
-  const mobH1 = document.getElementById('mob-h1');
-  if (mobH1) mobH1.textContent = h1Text;
+  const pageH1 = document.getElementById('page-h1');
+  if (pageH1) pageH1.textContent = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
   els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
   els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
