@@ -203,7 +203,17 @@ function openProject(pIdx) {
   openProjIdx = pIdx;
   renderProjectDialog();
   if (!els.dialog.open) els.dialog.showModal();
+  els.pdBody.scrollTop = 0;
+  updateScrollCue();
 }
+
+// Shadow above the dialog footer while more text sits below the fold
+function updateScrollCue() {
+  const b = els.pdBody;
+  b.parentElement.classList.toggle('has-more', b.scrollTop + b.clientHeight < b.scrollHeight - 4);
+}
+els.pdBody.addEventListener('scroll', updateScrollCue, { passive: true });
+window.addEventListener('resize', () => { if (els.dialog.open) updateScrollCue(); });
 
 // Wire events
 els.langToggle.addEventListener('click', (e) => {
