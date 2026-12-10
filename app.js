@@ -187,7 +187,7 @@ function renderProjectDialog() {
     <p class="pd-detail">${esc(proj.detail)}</p>
     <div class="pd-links">${linksHtml}</div>
     <details class="pd-more">
-      <summary>${esc(t.termsLabel)} &amp; ${esc(t.limitsLabel)}</summary>
+      <summary>${esc(t.moreLabel)}</summary>
       <ul>
         ${termsHtml}
         <li><strong>${esc(t.limitsLabel)}:</strong> ${esc(loc.limits)}</li>
