@@ -92,12 +92,20 @@ a:hover { color: var(--ink); }
   display: flex; align-items: center; gap: 0.42rem;
   padding: 0.32rem; border-radius: 999px;
   background: rgba(12, 17, 34, 0.78); border: 1px solid var(--brass-line);
+  /* Narrow desktop widths: scroll sideways instead of overflowing the screen */
+  max-width: calc(100vw - 1.5rem); overflow-x: auto; scrollbar-width: none;
+}
+.jar-rail::-webkit-scrollbar { display: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
 .rail-btn {
   appearance: none; background: transparent; border: 1px solid transparent; border-radius: 999px;
   padding: 0.36rem 0.82rem; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
-  color: var(--ink-muted); cursor: pointer; white-space: nowrap;
+  color: var(--ink-muted); cursor: pointer; white-space: nowrap; flex-shrink: 0;
   transition: color 140ms var(--ease), border-color 140ms var(--ease), background-color 140ms var(--ease);
 }
 .rail-btn:hover { color: var(--ink); border-color: var(--brass-line); }
@@ -107,7 +115,8 @@ a:hover { color: var(--ink); }
 .l1-bar {
   position: fixed; left: clamp(1rem, 3vw, 2.2rem); right: clamp(1rem, 3vw, 2.2rem); bottom: 1.15rem; z-index: 6;
   max-width: 1180px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  /* Two rows: sentence on top, project pills wrap underneath (never squeezes the copy) */
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem;
   padding: 0.9rem 1.25rem; border-radius: 10px;
   background: var(--panel); border: 1px solid var(--brass-line);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
@@ -115,14 +124,14 @@ a:hover { color: var(--ink); }
 
 .l1-bar-copy { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .l1-jar-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
-.l1-jar-sentence { margin: 0; font-size: 0.97rem; color: var(--ink); line-height: 1.4; max-width: 62ch; }
+.l1-jar-sentence { margin: 0; font-size: 0.97rem; color: var(--ink); line-height: 1.4; max-width: 72ch; }
 
-.l1-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; flex-shrink: 0; }
+.l1-pills { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.45rem; min-width: 0; max-width: 100%; }
 .proj-pill {
   appearance: none; background: var(--brass-tint); color: var(--ink);
-  border: 1px solid var(--brass-line); border-radius: 6px;
+  border: 1px solid var(--brass-line); border-radius: 6px; max-width: 100%;
   padding: 0.45rem 0.85rem; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600;
-  cursor: pointer; white-space: nowrap;
+  cursor: pointer; text-align: left;
   transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
 }
 .proj-pill:hover { border-color: var(--brass-bright); background: var(--brass); color: var(--bg-deep); }

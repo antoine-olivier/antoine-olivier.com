@@ -1,13 +1,9 @@
-# DESIGN.md — antoine-olivier.com (v7 · Direction A: Galerie de Spécimens)
+# DESIGN.md — antoine-olivier.com (v9 · Circular bell-jar table)
 
-- **Regime**: B — Showcase / Experience (`Experience`), **comp-led** (locked from `comp_a_galerie_1796769891060.jpg`, approved by Antoine on 2026-12-08)
-- **Visual Posture**: **Drenched Museum Gallery** — deep architectural midnight navy `#0B101D`, matte obsidian specimen cards `#111827` / `#131B2E`, fine warm brushed-brass hairlines `#C8A25A` (`rgba(200, 162, 90, 0.34)` resting, `#C8A25A` hover/active), crisp ivory ink `#F5F3EE`, muted slate `#9AA6BA`.
-- **Fonts (<= 2 self-hosted families)**:
-  - Display wordmark & specimen headings: `Source Serif 4` (`fonts/sserif-400.ttf`, `sserif-600.ttf`, `sserif-700.ttf`)
-  - UI controls, L1/L2 prose & tabular badges: `Hanken Grotesk` (`assets/fonts/HankenGrotesk-VF.woff2`)
-  - Note: Zero 3rd font family needed — `Hanken Grotesk` with `font-variant-numeric: tabular-nums` handles all badges and numbers cleanly.
-- **Anti-Text-Bloat Rule**:
-  - **Above the fold**: single-line header (`Antoine Olivier`, 5 domain filter pills, compact utility links + `EN / FR`) + 4-column specimen gallery grid.
-  - **Zero paragraphs visible before click**: each specimen card displays ONLY (1) bespoke studio-lit sculptural object plate on dark pedestal, (2) short 2–4 word title, (3) one brass-bordered key proof badge.
-  - **Progressive Disclosure on Click**: native `<dialog>` reveals L1 (1-sentence plain summary) → L2 (measured numbers, plain definitions, scope & limits) → L3 (GitHub, Zenodo DOI, PRs, reference tables).
-- **Motion**: Zero load animation; subtle border/elevation hover from user gesture only; `prefers-reduced-motion: reduce` disables all transitions.
+- **Regime**: Showcase / Experience. Desktop (> 860 px): top-down 3D walnut-and-brass turntable with 6 glass bell jars (Three.js, loaded after first paint). Mobile (<= 860 px): thumb dial with static WebP jars, zero 3D.
+- **Palette**: midnight navy `#0e1428`, panels `rgba(16, 22, 42, 0.92)`, brass hairlines `#c8a25a` (`rgba(200, 162, 90, 0.36)` at rest), ivory ink `#f5efe3`, muted slate `#aeb7cb`.
+- **Fonts (2 self-hosted families)**: `Source Serif 4` (`fonts/sserif-400.ttf`, `sserif-600.ttf`) for the wordmark and headings; `Hanken Grotesk` (`assets/fonts/HankenGrotesk-VF.woff2`) for UI and prose.
+- **Disclosure in 3 levels**: (1) bottom bar, desktop: one sentence on top, project pills wrapping underneath (never side by side with the sentence); (2) single-project proof card in a native `<dialog>`; (3) links to repositories, Zenodo DOIs and pull requests.
+- **Accessibility**: a visually hidden `h1` on desktop; the jar rail keeps its buttons across selections (focus stays) and exposes `aria-pressed`; the rail scrolls sideways below ~1000 px instead of overflowing.
+- **Motion**: `prefers-reduced-motion: reduce` disables transitions and 3D easing.
+- **Share and search**: canonical, Open Graph and Twitter tags, `assets/og-image.png` (1200 × 630), `robots.txt`, `sitemap.xml`, `404.html`, `favicon.ico`.

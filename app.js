@@ -84,6 +84,8 @@ function renderStaticText() {
   document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
   els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
   els.regLink.textContent = lang === 'fr' ? 'Registre' : 'Register';
+  const deskH1 = document.getElementById('desk-h1');
+  if (deskH1) deskH1.textContent = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
   els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
   els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
@@ -96,12 +98,18 @@ function renderActiveJar() {
   const jar = JARS[activeJarIdx];
   const loc = jar[lang];
 
-  // Desktop quick-spin rail
-  els.jarRail.innerHTML = JARS.map((j, i) => `
-    <button type="button" class="rail-btn${i === activeJarIdx ? ' is-active' : ''}" data-idx="${i}">
-      ${esc(j.shortTitle[lang])}
-    </button>
-  `).join('');
+  // Desktop quick-spin rail: built once per language, then only toggled in place (keeps keyboard focus)
+  if (els.jarRail.dataset.lang !== lang) {
+    els.jarRail.dataset.lang = lang;
+    els.jarRail.innerHTML = JARS.map((j, i) => `
+      <button type="button" class="rail-btn" data-idx="${i}" aria-pressed="false">${esc(j.shortTitle[lang])}</button>
+    `).join('');
+  }
+  els.jarRail.querySelectorAll('.rail-btn').forEach((b, i) => {
+    const on = i === activeJarIdx;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
 
   // Desktop calm bottom L1 bar
   els.l1JarName.textContent = `${jar.shortTitle[lang]} · ${jar.badge[lang]}`;
@@ -120,12 +128,20 @@ function renderActiveJar() {
     <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(shortPillLabel(p.name))} →</button>
   `).join('');
 
-  els.mobDialTrack.innerHTML = JARS.map((j, i) => `
-    <button type="button" role="tab" class="dial-node${i === activeJarIdx ? ' is-active' : ''}" data-idx="${i}" aria-selected="${i === activeJarIdx}">
-      <span class="dial-medallion"><img src="${esc(j.image)}" alt="" width="46" height="46"></span>
-      <span class="dial-lbl">${esc(SHORT_DIAL_LABELS[j.id][lang])}</span>
-    </button>
-  `).join('');
+  if (els.mobDialTrack.dataset.lang !== lang) {
+    els.mobDialTrack.dataset.lang = lang;
+    els.mobDialTrack.innerHTML = JARS.map((j, i) => `
+      <button type="button" role="tab" class="dial-node" data-idx="${i}" aria-selected="false">
+        <span class="dial-medallion"><img src="${esc(j.image)}" alt="" width="46" height="46"></span>
+        <span class="dial-lbl">${esc(SHORT_DIAL_LABELS[j.id][lang])}</span>
+      </button>
+    `).join('');
+  }
+  els.mobDialTrack.querySelectorAll('.dial-node').forEach((b, i) => {
+    const on = i === activeJarIdx;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
 
   if (els.dialog.open) renderProjectDialog();
 }
@@ -238,7 +254,11 @@ renderStaticText();
 renderActiveJar();
 
 // Load 3D Circular Turntable ONLY on desktop (> 860px) so mobile stays ultra-fast & native!
-if (window.innerWidth > 860 || params.has('3d')) {
+// Also loads later if a narrow window (tablet rotation, window resize) becomes wide.
+let sceneLoading = false;
+function loadScene() {
+  if (sceneLoading) return;
+  sceneLoading = true;
   import('./scene.js').then((mod) => {
     sceneApi = mod.initCircularTable({
       canvas: document.getElementById('scene'),
@@ -246,7 +266,13 @@ if (window.innerWidth > 860 || params.has('3d')) {
       initialIdx: activeJarIdx,
       onSelectJar: (idx) => selectJar(idx, true),
     });
-  });
+  }).catch(() => { sceneLoading = false; });
+}
+
+if (window.innerWidth > 860 || params.has('3d')) {
+  loadScene();
 } else {
   window.__sceneReady = true;
+  const wide = matchMedia('(min-width: 861px)');
+  wide.addEventListener('change', (e) => { if (e.matches) loadScene(); });
 }
