@@ -11,7 +11,7 @@ export const UI = {
   en: {
     skip: 'Skip to bell-jar cabinet',
     name: 'Antoine Olivier',
-    subtitle: 'I check and correct published results in AI, space and math, and I also do my own research.',
+    subtitle: 'I check and correct published results in AI, space and math, and I produce my own research and free software.',
     hint: 'Drag the table to turn it, click a bell jar.',
     actions: {
       email: 'Email',
@@ -49,7 +49,7 @@ export const UI = {
   fr: {
     skip: 'Aller au cabinet des cloches',
     name: 'Antoine Olivier',
-    subtitle: 'Je vérifie et corrige des résultats publiés en IA, astronomie et mathématiques, et je mène aussi mes propres recherches.',
+    subtitle: 'Je vérifie et corrige des résultats publiés en IA, astronomie et maths, et je produis mes recherches et logiciels libres.',
     hint: 'Faites tourner la table, cliquez sur une cloche.',
     actions: {
       email: 'Email',
