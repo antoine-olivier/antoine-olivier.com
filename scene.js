@@ -301,7 +301,8 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
       n.spec.update(dt, reduced);
       const isFront = n.idx === activeIdx;
       const isHover = n.idx === hoverIdx && !isFront && !drag.active && !reduced;
-      const goalLift = isFront ? 0.34 : (isHover ? 0.10 : 0);
+      // Front bell clears its specimen entirely (bell bottom above the object's top); hover gives a visible hint.
+      const goalLift = isFront ? 0.82 : (isHover ? 0.22 : 0);
       n.lift += (goalLift - n.lift) * k;
       n.bell.position.y = n.baseY + n.lift;
     });
