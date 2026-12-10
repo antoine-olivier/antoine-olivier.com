@@ -59,9 +59,22 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0d1326, 14, 34);
   const camera = new THREE.PerspectiveCamera(31, window.innerWidth / window.innerHeight, 0.1, 80);
-  // Dramatic 3/4 overhead framing (~48 deg looking down) with generous breathing room around all 6 bell jars
-  camera.position.set(0, 8.2, 9.5);
-  camera.lookAt(0, -0.45, 0.2);
+  // Dramatic 3/4 overhead framing (~48 deg looking down) with generous breathing room around all 6 bell jars.
+  // layoutCamera() (called from resize) re-centres the table in the area left of the right side panel and below the top bar.
+  const CAM_TARGET = new THREE.Vector3(0, -0.45, 0.2);
+  const CAM_BASE = new THREE.Vector3(0, 8.2, 9.5);
+  const TOPBAR_H = 58;
+  function layoutCamera() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const panel = document.getElementById('side-panel');
+    const panelW = panel && getComputedStyle(panel).display !== 'none' ? panel.getBoundingClientRect().width : 0;
+    // At k = 1 the table spans ~81 % of the full width; back the camera off when the free area is narrower than that.
+    const k = Math.max(1, (0.81 * w) / Math.max(1, w - panelW));
+    camera.position.copy(CAM_TARGET).addScaledVector(CAM_BASE.clone().sub(CAM_TARGET), k);
+    camera.lookAt(CAM_TARGET);
+    camera.setViewOffset(w, h, panelW / 2, -TOPBAR_H / 2, w, h);
+  }
+  layoutCamera();
 
   const loader = new THREE.TextureLoader();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
@@ -267,7 +280,8 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   function resize() {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
+    layoutCamera(); // also updates the projection matrix (setViewOffset)
+    renderer.render(scene, camera);
   }
   window.addEventListener('resize', resize);
   resize();

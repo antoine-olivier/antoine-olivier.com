@@ -626,7 +626,7 @@ export const JARS = [
   {
     id: 'software-tools',
     image: './assets/specimens/azerty-global.webp',
-    badge: { en: '3,530 users', fr: '3 530 installs' },
+    badge: { en: '3,530 installs', fr: '3 530 installs' },
     shortTitle: { en: 'Open-Source & Tools', fr: 'Logiciels & Outils' },
     en: {
       title: 'Shipped Open-Source Software & Agent Infrastructure',

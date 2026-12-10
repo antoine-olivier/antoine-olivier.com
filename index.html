@@ -62,17 +62,19 @@
     <h1 class="sr-only" id="desk-h1">Antoine Olivier — Independent Researcher</h1>
     <canvas id="scene" aria-hidden="true"></canvas>
 
-    <!-- Subtle 6-jar quick-spin selector pills (accessible keyboard + mouse) -->
-    <nav class="jar-rail" id="jar-rail" aria-label="Select a bell jar"></nav>
-
-    <!-- Calm Low-Profile Bottom L1 Bar (1 sentence + 2-4 project pills, ZERO giant drawer!) -->
-    <div class="l1-bar" id="l1-bar" role="region" aria-live="polite">
-      <div class="l1-bar-copy">
-        <span class="l1-jar-name" id="l1-jar-name"></span>
-        <p class="l1-jar-sentence" id="l1-jar-sentence"></p>
+    <!-- Right side panel (16:9 desktop): numbered index of the 6 jars, then the active jar's sentence and projects.
+         The 3D table is framed in the space left of the panel, so nothing covers it. -->
+    <aside class="side-panel" id="side-panel" aria-label="Research areas">
+      <p class="panel-intro" id="panel-intro"></p>
+      <nav class="jar-index" id="jar-rail" aria-label="Select a bell jar"></nav>
+      <div class="l1-bar" id="l1-bar">
+        <div class="l1-bar-copy">
+          <span class="l1-jar-name" id="l1-jar-name"></span>
+          <p class="l1-jar-sentence" id="l1-jar-sentence" aria-live="polite"></p>
+        </div>
+        <div class="l1-pills" id="l1-pills"></div>
       </div>
-      <div class="l1-pills" id="l1-pills"></div>
-    </div>
+    </aside>
   </section>
 
   <!-- MOBILE STAGE (<= 860px): 100% Different Horological Thumb-Dial Experience -->

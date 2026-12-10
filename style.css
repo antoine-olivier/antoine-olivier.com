@@ -86,16 +86,19 @@ a:hover { color: var(--ink); }
 }
 #scene.is-dragging { cursor: grabbing; }
 
-/* Subtle top-center 6-jar quick-spin rail */
-.jar-rail {
-  position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 6;
-  display: flex; align-items: center; gap: 0.42rem;
-  padding: 0.32rem; border-radius: 999px;
-  background: rgba(12, 17, 34, 0.78); border: 1px solid var(--brass-line);
-  /* Narrow desktop widths: scroll sideways instead of overflowing the screen */
-  max-width: calc(100vw - 1.5rem); overflow-x: auto; scrollbar-width: none;
+/* Right side panel: fixed column under the top bar. Width is read by scene.js to frame the table beside it. */
+.side-panel {
+  position: fixed; top: 58px; right: 0; bottom: 0; z-index: 6;
+  width: clamp(300px, 25vw, 480px);
+  font-size: clamp(15px, calc(0.85vw + 2px), 19px); /* scales with the 16:9 screen; children use em */
+  display: flex; flex-direction: column;
+  padding: 1.1rem 1.4rem 1.4rem; overflow-y: auto; scrollbar-width: thin;
+  background: var(--panel-solid); border-left: 1px solid var(--brass-line);
 }
-.jar-rail::-webkit-scrollbar { display: none; }
+
+/* One plain sentence first (who, what, how to use the table), then the numbered index of the 6 jars */
+.panel-intro { margin: 0 0 1.1rem; font-family: var(--font-serif); font-size: 1.08em; line-height: 1.5; color: var(--ink-muted); }
+.jar-index { display: flex; flex-direction: column; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
@@ -103,30 +106,44 @@ a:hover { color: var(--ink); }
 }
 
 .rail-btn {
-  appearance: none; background: transparent; border: 1px solid transparent; border-radius: 999px;
-  padding: 0.36rem 0.82rem; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 500;
-  color: var(--ink-muted); cursor: pointer; white-space: nowrap; flex-shrink: 0;
-  transition: color 140ms var(--ease), border-color 140ms var(--ease), background-color 140ms var(--ease);
+  appearance: none; background: transparent; border: 0; border-top: 1px solid var(--brass-line);
+  border-left: 2px solid transparent; border-radius: 0;
+  display: grid; grid-template-columns: 2.1rem 1fr; align-items: baseline; text-align: left;
+  padding: 0.62em 0.2em 0.62em 0.7em; font-family: var(--font-sans); font-size: 1em; font-weight: 500;
+  color: var(--ink-muted); cursor: pointer;
+  transition: color 140ms var(--ease), border-color 140ms var(--ease);
 }
-.rail-btn:hover { color: var(--ink); border-color: var(--brass-line); }
-.rail-btn.is-active { color: var(--brass-bright); border-color: var(--brass); background: var(--brass-tint); }
+.rail-btn:last-child { border-bottom: 1px solid var(--brass-line); }
+.rail-btn .idx-num { font-size: max(13px, 0.85em); color: var(--ink-dim); }
+.rail-btn:hover { color: var(--ink); }
+.rail-btn.is-active { color: var(--ink); border-left-color: var(--brass-bright); font-weight: 600; }
+.rail-btn.is-active .idx-num { color: var(--brass-bright); }
 
-/* Calm Low-Profile Bottom L1 Bar (1 sentence + 2-4 project pills) */
-.l1-bar {
-  position: fixed; left: clamp(1rem, 3vw, 2.2rem); right: clamp(1rem, 3vw, 2.2rem); bottom: 1.15rem; z-index: 6;
-  max-width: 1180px; margin: 0 auto;
-  /* Two rows: sentence on top, project pills wrap underneath (never squeezes the copy) */
-  display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem;
-  padding: 0.9rem 1.25rem; border-radius: 10px;
-  background: var(--panel); border: 1px solid var(--brass-line);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+/* Active jar block inside the side panel: sentence, then one project per row */
+.l1-bar { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.5rem; }
+
+.l1-bar-copy { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+.l1-jar-name { font-size: max(13px, 0.78em); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
+.l1-jar-sentence { margin: 0; font-family: var(--font-serif); font-size: 1.2em; color: var(--ink); line-height: 1.45; }
+
+.l1-pills { display: flex; flex-direction: column; min-width: 0; }
+.side-panel .proj-pill {
+  background: transparent; border: 0; border-top: 1px solid var(--brass-line); border-radius: 0;
+  display: flex; justify-content: space-between; gap: 0.8rem; width: 100%;
+  padding: 0.62em 0.2em; font-weight: 500; font-size: 0.97em; line-height: 1.35;
+}
+.side-panel .proj-pill:last-child { border-bottom: 1px solid var(--brass-line); }
+.side-panel .proj-pill:hover { background: var(--brass-tint); color: var(--brass-bright); border-color: var(--brass-line); }
+
+/* Short 16:9 screens (1366x768, 1440x810): tighter rows so all 5 projects fit without scrolling */
+@media (min-width: 861px) and (max-height: 830px) {
+  .side-panel { padding-top: 0.9rem; }
+  .panel-intro { margin-bottom: 0.7rem; }
+  .rail-btn { padding-top: 0.38em; padding-bottom: 0.38em; }
+  .l1-bar { margin-top: 1rem; gap: 0.6rem; }
+  .side-panel .proj-pill { padding-top: 0.4em; padding-bottom: 0.4em; }
 }
 
-.l1-bar-copy { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-.l1-jar-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brass-bright); }
-.l1-jar-sentence { margin: 0; font-size: 0.97rem; color: var(--ink); line-height: 1.4; max-width: 72ch; }
-
-.l1-pills { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.45rem; min-width: 0; max-width: 100%; }
 .proj-pill {
   appearance: none; background: var(--brass-tint); color: var(--ink);
   border: 1px solid var(--brass-line); border-radius: 6px; max-width: 100%;
@@ -249,7 +266,7 @@ a:hover { color: var(--ink); }
 .pd-title { margin: 0 0 0.8rem; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
 .pd-l1 {
   margin: 0 0 1.1rem; padding: 0.75rem 0.95rem; background: var(--inset);
-  border-left: 3px solid var(--brass); border-radius: 0 6px 6px 0;
+  border: 1px solid var(--brass-line); border-radius: 6px;
   font-size: 1rem; line-height: 1.48; color: var(--ink);
 }
 .pd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }

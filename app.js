@@ -1,5 +1,5 @@
 // Unified controller for Concept 2:
-// - Desktop (> 860px): 3/4 Overhead Circular 3D Walnut & Brass Turntable with 6 concrete bell jars + calm bottom L1 bar.
+// - Desktop (> 860px, tuned for 16:9): 3/4 Overhead Circular 3D Walnut & Brass Turntable with 6 concrete bell jars + right side panel.
 // - Mobile (<= 860px): Bespoke Horological Thumb-Dial (0 Three.js overhead, crisp WebP bell jars + curved bottom dial).
 // - Click any project pill: Calm single-project proof card (1 project at a time, Previous/Next navigation).
 
@@ -83,7 +83,9 @@ function renderStaticText() {
   document.documentElement.lang = lang;
   document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
   els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
-  els.regLink.textContent = lang === 'fr' ? 'Registre' : 'Register';
+  els.regLink.textContent = lang === 'fr' ? 'Registre de recherche' : 'Research register';
+  const intro = document.getElementById('panel-intro');
+  if (intro) intro.textContent = UI[lang].subtitle;
   const deskH1 = document.getElementById('desk-h1');
   if (deskH1) deskH1.textContent = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
@@ -102,7 +104,7 @@ function renderActiveJar() {
   if (els.jarRail.dataset.lang !== lang) {
     els.jarRail.dataset.lang = lang;
     els.jarRail.innerHTML = JARS.map((j, i) => `
-      <button type="button" class="rail-btn" data-idx="${i}" aria-pressed="false">${esc(j.shortTitle[lang])}</button>
+      <button type="button" class="rail-btn" data-idx="${i}" aria-pressed="false"><span class="idx-num" aria-hidden="true">0${i + 1}</span><span class="idx-title">${esc(j.shortTitle[lang])}</span></button>
     `).join('');
   }
   els.jarRail.querySelectorAll('.rail-btn').forEach((b, i) => {
@@ -112,10 +114,11 @@ function renderActiveJar() {
   });
 
   // Desktop calm bottom L1 bar
-  els.l1JarName.textContent = `${jar.shortTitle[lang]} · ${jar.badge[lang]}`;
+  els.l1JarName.textContent = jar.badge[lang]; // the jar name is already highlighted in the index above
   els.l1JarSentence.textContent = loc.l1;
+  // Desktop rows wrap on two lines: full name minus the parenthetical, never truncated
   els.l1Pills.innerHTML = loc.projects.map((p, pIdx) => `
-    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(shortPillLabel(p.name))} →</button>
+    <button type="button" class="proj-pill" data-pidx="${pIdx}"><span>${esc(p.name.split('(')[0].trim())}</span><span aria-hidden="true">→</span></button>
   `).join('');
 
   // Mobile showcase + horological thumb dial
