@@ -118,7 +118,7 @@ function renderActiveJar() {
   els.l1JarSentence.textContent = loc.l1;
   // Desktop rows wrap on two lines: full name minus the parenthetical, never truncated
   els.l1Pills.innerHTML = loc.projects.map((p, pIdx) => `
-    <button type="button" class="proj-pill" data-pidx="${pIdx}"><span>${esc(p.name.split('(')[0].trim())}</span><span aria-hidden="true">→</span></button>
+    <button type="button" class="proj-pill" data-pidx="${pIdx}"><span>${esc(p.row || p.name.split('(')[0].trim())}</span><span aria-hidden="true">→</span></button>
   `).join('');
 
   // Mobile showcase + horological thumb dial

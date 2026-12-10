@@ -90,10 +90,11 @@ export const JARS = [
     shortTitle: { en: 'AI Agent Safety', fr: 'Sûreté des agents IA' },
     en: {
       title: 'AI Safety & Agent Control',
-      l1: 'Empirical tests showing where AI safety monitors fail on secret leaks, code review, and hidden agent refusals.',
+      l1: 'Tests showing where the tools that watch AI agents fail: secret data leaks, code review and hidden refusals.',
       projects: [
         {
           name: 'Stopping covert data leaks (smuggle-graph + Inspect/ControlArena)',
+          row: 'Stopping covert data leaks',
           status: 'Public study',
           l1: 'A fast rule-based firewall blocked 60 out of 60 covert data leaks where an AI reviewer missed every single one.',
           metrics: [
@@ -109,6 +110,7 @@ export const JARS = [
         },
         {
           name: 'UK AISI ControlArena checker timeout fix',
+          row: 'Freeze fix for UK AI Security Institute tests',
           status: 'Open PR #1024',
           l1: 'Fixed unguarded sandbox commands in four UK AISI evaluation checkers so stalled processes cannot hang an entire test run.',
           metrics: [
@@ -142,6 +144,7 @@ export const JARS = [
         },
         {
           name: 'SLEIGHT-Bench monitor re-run',
+          row: 'Re-testing a fast hidden-attack detector',
           status: 'Public study',
           l1: 'At a strict 1% false-alarm cap, a fast commercial monitor caught only 2 out of 108 hidden attack trials.',
           metrics: [
@@ -159,10 +162,11 @@ export const JARS = [
     },
     fr: {
       title: 'Sûreté IA et contrôle d’agents',
-      l1: 'Tests empiriques montrant où les garde-fous IA échouent face aux fuites de données, à la revue de code et aux refus cachés.',
+      l1: 'Des tests montrant où échouent les outils qui surveillent les agents IA : fuites de données, relecture de code et refus cachés.',
       projects: [
         {
           name: 'Bloquer les fuites cachées (smuggle-graph + Inspect/ControlArena)',
+          row: 'Bloquer les fuites de données cachées',
           status: 'Étude publique',
           l1: 'Un pare-feu fondé sur l’origine des données a bloqué 60 fuites sur 60 là où un juge IA n’en a détecté aucune.',
           metrics: [
@@ -178,6 +182,7 @@ export const JARS = [
         },
         {
           name: 'Correctif de délai UK AISI ControlArena',
+          row: 'Correctif des tests du UK AI Security Institute',
           status: 'PR #1024 ouverte',
           l1: 'Correction de commandes sans délai limite dans quatre vérificateurs UK AISI afin qu’un programme bloqué ne fige plus une évaluation.',
           metrics: [
@@ -211,6 +216,7 @@ export const JARS = [
         },
         {
           name: 'Reprise de SLEIGHT-Bench',
+          row: 'Nouveau test d’un détecteur d’attaques cachées',
           status: 'Étude publique',
           l1: 'Avec un plafond strict de 1 % de fausses alertes, un moniteur rapide n’a repéré que 2 attaques cachées sur 108 essais.',
           metrics: [
@@ -231,13 +237,14 @@ export const JARS = [
     id: 'audits',
     image: './assets/specimens/hardmath2.webp',
     badge: { en: '3 audits', fr: '3 audits' },
-    shortTitle: { en: 'AI & Benchmark Audits', fr: 'Audits IA & Benchmarks' },
+    shortTitle: { en: 'Checking AI Tests & Tools', fr: 'Contrôle de tests et d’outils IA' },
     en: {
       title: 'Independent Audits of AI Models & Benchmarks',
-      l1: 'Auditing major public AI benchmarks, DeepMind verifiers, and Google biology models to find and patch silent errors.',
+      l1: 'I check public AI tests, DeepMind code and a Google biology model, then fix the silent errors I find.',
       projects: [
         {
           name: 'NeurIPS 2025 HARDMath2 full audit',
+          row: 'Full check of a hard-math AI test (NeurIPS 2025)',
           status: 'Zenodo archive',
           l1: 'Checked all 211 problems in an applied-math AI benchmark and confirmed errors in 16.9% of judged official answers.',
           metrics: [
@@ -250,6 +257,7 @@ export const JARS = [
         },
         {
           name: 'DeepMind AlphaEvolve numerical verifier fixes',
+          row: 'Number-checking fixes in DeepMind’s AlphaEvolve',
           status: 'Open PR #39',
           l1: 'Found and patched 5 numerical soundness defects across 6 notebooks in DeepMind’s public AlphaEvolve repository.',
           metrics: [
@@ -261,6 +269,7 @@ export const JARS = [
         },
         {
           name: 'Google CellGemma sign-inversion audit (cellgemma-xray)',
+          row: 'Sign error in Google’s CellGemma biology model',
           status: 'Disclosed (HF)',
           l1: 'All 13 gene-expression decoders in Google’s CellGemma model invert the sign of top-ranked gene tokens; disclosed with two open patches.',
           metrics: [
@@ -283,10 +292,11 @@ export const JARS = [
     },
     fr: {
       title: 'Audits indépendants de modèles et benchmarks IA',
-      l1: 'Contrôle de grands benchmarks publics, des vérificateurs DeepMind et du modèle biologique CellGemma pour corriger les erreurs silencieuses.',
+      l1: 'Je vérifie des tests IA publics, du code de DeepMind et un modèle de biologie de Google, puis je corrige les erreurs silencieuses.',
       projects: [
         {
           name: 'Audit intégral de NeurIPS 2025 HARDMath2',
+          row: 'Contrôle complet d’un test IA de maths difficiles (NeurIPS 2025)',
           status: 'Archive Zenodo',
           l1: 'Vérification des 211 problèmes d’un benchmark de maths appliquées : 16,9 % des réponses officielles jugées sont erronées.',
           metrics: [
@@ -299,6 +309,7 @@ export const JARS = [
         },
         {
           name: 'Correctifs numériques DeepMind AlphaEvolve',
+          row: 'Correctifs de calcul dans AlphaEvolve de DeepMind',
           status: 'PR #39 ouverte',
           l1: 'Identification et correction de 5 défauts numériques dans 6 notebooks du dépôt public AlphaEvolve de Google DeepMind.',
           metrics: [
@@ -310,6 +321,7 @@ export const JARS = [
         },
         {
           name: 'Audit mécaniste de Google CellGemma (cellgemma-xray)',
+          row: 'Erreur de signe dans le modèle de biologie CellGemma de Google',
           status: 'Signalé (HF)',
           l1: 'Les 13 décodeurs d’expression génique du modèle CellGemma inversent le signe en queue de liste ; signalé avec deux correctifs ouverts.',
           metrics: [
@@ -338,10 +350,11 @@ export const JARS = [
     shortTitle: { en: 'Astronomy & Space Data', fr: 'Astronomie & Espace' },
     en: {
       title: 'Astronomy, Pre-Registered Protocols & Space Errata',
-      l1: 'Testing Europe’s Gaia star catalog under a blind protocol, reporting 15 NASA catalog errors, and correcting my own star study.',
+      l1: 'Testing Europe’s Gaia star catalog with rules fixed in advance, reporting 15 NASA catalog errors, and correcting my own star study.',
       projects: [
         {
           name: 'ESA Gaia DR4 v2 blind replication & refutations',
+          row: 'Gaia star catalog: blind test and rebuttals',
           status: 'Pre-registered',
           l1: 'Locked a gravity test 52 minutes before Europe’s star catalog opened, replicated every number bit-for-bit, and refuted 7 false AI claims.',
           metrics: [
@@ -358,6 +371,7 @@ export const JARS = [
         },
         {
           name: 'NASA Exoplanet Archive & TESS variable-star erratum',
+          row: 'NASA planet archive errors and my own correction',
           status: 'Acknowledged',
           l1: 'NASA acknowledged 15 catalog errors I reported, and I published a transparent correction lowering my own variable-star score from 81% to 30%.',
           metrics: [
@@ -379,10 +393,11 @@ export const JARS = [
     },
     fr: {
       title: 'Astronomie, protocoles aveugles et errata spatiaux',
-      l1: 'Test du catalogue Gaia de l’ESA sous protocole aveugle, 15 erreurs signalées à la NASA et correction transparente de ma propre étude.',
+      l1: 'Test du catalogue d’étoiles Gaia de l’ESA avec des règles fixées à l’avance, 15 erreurs signalées à la NASA et correction transparente de ma propre étude.',
       projects: [
         {
           name: 'ESA Gaia DR4 v2 : réplication aveugle et réfutations',
+          row: 'Catalogue d’étoiles Gaia : test aveugle et réfutations',
           status: 'Pré-enregistré',
           l1: 'Protocole verrouillé 52 minutes avant l’ouverture des données européennes, répliqué bit à bit, avec 7 fausses découvertes d’agents IA réfutées.',
           metrics: [
@@ -399,6 +414,7 @@ export const JARS = [
         },
         {
           name: 'Archive exoplanètes NASA et erratum TESS',
+          row: 'Erreurs de l’archive de planètes NASA et ma propre correction',
           status: 'Reconnu (NASA)',
           l1: 'La NASA a accusé réception de 15 erreurs de catalogue signalées, et j’ai publié un erratum abaissant mon propre score de 81 % à 30 %.',
           metrics: [
@@ -423,13 +439,14 @@ export const JARS = [
     id: 'lean-proofs',
     image: './assets/specimens/ckz-lean4.webp',
     badge: { en: '5,570 lines', fr: '5 570 lignes' },
-    shortTitle: { en: 'Formal Proofs (Lean 4)', fr: 'Preuves formelles (Lean 4)' },
+    shortTitle: { en: 'Computer-Checked Proofs', fr: 'Preuves vérifiées par ordinateur' },
     en: {
       title: 'Computer-Verified Mathematical Proofs in Lean 4',
-      l1: 'Machine-checked proofs with zero skipped steps verified by the Lean 4 kernel and independent checkers.',
+      l1: 'Math proofs checked line by line by a computer, with no skipped step, then by a second independent checker.',
       projects: [
         {
           name: 'Strict Chen-Kitaev-Zhang Conjectures 1–3',
+          row: 'Proof of three conjectures on permutation patterns',
           status: 'Pending review',
           l1: 'Wrote a 5,570-line computer-checked proof with zero skipped steps for three open conjectures on permutation patterns.',
           metrics: [
@@ -441,6 +458,7 @@ export const JARS = [
         },
         {
           name: 'DeepMind Formal Conjectures specification fix',
+          row: 'Loophole fixed in a DeepMind math statement',
           status: 'Open PR #9986',
           l1: 'Closed a loophole in a Lean 4 formalization of Erdős Problem 429 where zero could enter a set meant to hold only positive integers.',
           metrics: [
@@ -452,6 +470,7 @@ export const JARS = [
         },
         {
           name: 'Riemann-zeta finite bounds (Comparator + nanoda)',
+          row: 'Two zeta-function bound proofs, double-checked',
           status: 'Gate accepted',
           l1: 'Two formal proofs of classical zeta-zero bounds passed both the Lean 4 kernel and an independent second verifier.',
           metrics: [
@@ -470,10 +489,11 @@ export const JARS = [
     },
     fr: {
       title: 'Preuves mathématiques vérifiées par ordinateur (Lean 4)',
-      l1: 'Démonstrations formelles sans aucune étape sautée, contrôlées par le noyau Lean 4 et un second vérificateur indépendant.',
+      l1: 'Des preuves de maths vérifiées ligne à ligne par ordinateur, sans étape sautée, puis par un second vérificateur indépendant.',
       projects: [
         {
           name: 'Conjectures strictes Chen-Kitaev-Zhang 1–3',
+          row: 'Preuve de trois conjectures sur les motifs de permutations',
           status: 'Relecture en attente',
           l1: 'Rédaction d’une preuve formelle de 5 570 lignes sans aucune étape sautée pour trois conjectures sur les permutations.',
           metrics: [
@@ -485,6 +505,7 @@ export const JARS = [
         },
         {
           name: 'Correctif de spécification DeepMind Formal Conjectures',
+          row: 'Faille corrigée dans un énoncé de maths de DeepMind',
           status: 'PR #9986 ouverte',
           l1: 'Fermeture d’une faille dans l’énoncé Lean 4 du problème d’Erdős 429 où zéro pouvait entrer dans un ensemble censé ne contenir que des entiers positifs.',
           metrics: [
@@ -496,6 +517,7 @@ export const JARS = [
         },
         {
           name: 'Bornes finies de la fonction zêta (Comparator + nanoda)',
+          row: 'Deux preuves de bornes sur la fonction zêta, double contrôle',
           status: 'Validé (Comparator)',
           l1: 'Deux preuves formelles de bornes classiques ont passé le noyau Lean 4 et un second vérificateur indépendant.',
           metrics: [
@@ -516,14 +538,15 @@ export const JARS = [
   {
     id: 'math-tables',
     image: './assets/specimens/reference-tables.webp',
-    badge: { en: '15 + 10 + 3', fr: '15 + 10 + 3' },
+    badge: { en: '3 public tables', fr: '3 tables publiques' },
     shortTitle: { en: 'Math Reference Tables', fr: 'Tables de référence' },
     en: {
       title: 'Computational Records in International Math Tables',
-      l1: 'Computational constructions accepted in Brouwer, Cohn, and OEIS tables, with every beaten record honestly tracked.',
+      l1: 'Results found by computer and accepted in three public math record tables, with every record since beaten tracked honestly.',
       projects: [
         {
           name: 'Brouwer Constant-Weight Codes',
+          row: 'Error-correcting code records (Brouwer table)',
           status: '3 active / 15 accepted',
           l1: '15 lower bounds accepted in Andries Brouwer’s reference table (3 still listed as active, 12 since beaten).',
           metrics: [
@@ -537,6 +560,7 @@ export const JARS = [
         },
         {
           name: 'Formal Duals & Stealth Table (Henry Cohn)',
+          row: 'Entries cited in Henry Cohn’s math table',
           status: 'Cited in table',
           l1: 'Explicit formal duals in dimensions 18, 28, and 30 cited four times on Henry Cohn’s stealth table (Dec 2026); ten earlier spherical codes are now superseded.',
           metrics: [
@@ -552,6 +576,7 @@ export const JARS = [
         },
         {
           name: 'OEIS Integer Sequences',
+          row: 'Number sequences added to the OEIS',
           status: 'Approved',
           l1: 'Two integer sequences (A277203 and A321911) extended with 5 approved certified terms.',
           metrics: [
@@ -572,10 +597,11 @@ export const JARS = [
     },
     fr: {
       title: 'Records calculatoires dans des tables mathématiques',
-      l1: 'Constructions acceptées dans les tables de Brouwer, Cohn et l’OEIS, avec suivi transparent des records dépassés depuis.',
+      l1: 'Résultats trouvés par calcul et acceptés dans trois tables publiques de records de maths, avec suivi honnête des records dépassés depuis.',
       projects: [
         {
           name: 'Codes à poids constant (table de Brouwer)',
+          row: 'Records de codes correcteurs (table de Brouwer)',
           status: '3 actifs / 15 acceptés',
           l1: '15 bornes inférieures acceptées dans la table d’Andries Brouwer (3 encore actives, 12 dépassées depuis).',
           metrics: [
@@ -589,6 +615,7 @@ export const JARS = [
         },
         {
           name: 'Duals formels et table stealth (Henry Cohn)',
+          row: 'Entrées citées dans la table de maths de Henry Cohn',
           status: 'Cité en table',
           l1: 'Duals formels en dimensions 18, 28 et 30 cités quatre fois sur la table stealth de Henry Cohn (déc. 2026) ; les 10 codes sphériques sont désormais dépassés.',
           metrics: [
@@ -604,6 +631,7 @@ export const JARS = [
         },
         {
           name: 'Suites d’entiers OEIS',
+          row: 'Suites de nombres ajoutées à l’OEIS',
           status: 'Approuvé',
           l1: 'Deux suites d’entiers (A277203 et A321911) enrichies de 5 termes certifiés et approuvés.',
           metrics: [
@@ -630,7 +658,7 @@ export const JARS = [
     shortTitle: { en: 'Open-Source & Tools', fr: 'Logiciels & Outils' },
     en: {
       title: 'Shipped Open-Source Software & Agent Infrastructure',
-      l1: 'Practical free software used by thousands, reusable coding-agent skills, and open verification infrastructure.',
+      l1: 'Free software used by thousands, and open tools to verify computed results.',
       projects: [
         {
           name: 'AZERTY Global & AMCF',
@@ -648,6 +676,7 @@ export const JARS = [
         },
         {
           name: 'Verification Tools: verify-receipts & zerofloat-bench',
+          row: 'Open tools to verify computed results',
           status: 'Open-source',
           l1: 'Zero-dependency cryptographic audit receipts (Node, Python, Lean 4) and exact integer math benchmarks built without floats.',
           metrics: [
@@ -671,7 +700,7 @@ export const JARS = [
     },
     fr: {
       title: 'Logiciels libres et outillage pour agents IA',
-      l1: 'Un clavier français enrichi gratuit installé plus de 3 500 fois, 14 compétences pour agents de code et une infrastructure de vérification.',
+      l1: 'Un clavier français enrichi gratuit installé plus de 3 500 fois, et des outils ouverts pour vérifier des résultats de calcul.',
       projects: [
         {
           name: 'AZERTY Global & AMCF',
@@ -689,6 +718,7 @@ export const JARS = [
         },
         {
           name: 'Outils de vérification : verify-receipts et zerofloat-bench',
+          row: 'Outils ouverts pour vérifier des résultats de calcul',
           status: 'Open-source',
           l1: 'Reçus d’audit cryptographiques sans dépendance (Node, Python, Lean 4) et benchmarks mathématiques exacts sans flottants.',
           metrics: [
