@@ -1,5 +1,5 @@
-// Verified public catalog for antoine-olivier.com (as of 2026-12-08).
-// 6 curated bell jars grouping 14 verified public projects.
+// Verified public catalog for antoine-olivier.com (as of 2026-12-09).
+// 6 curated bell jars grouping 16 verified public projects and upstream fixes.
 // Strict 3-level readability contract:
 //   L1 (card & dialog top): plain language, 1 sentence, zero undefined acronyms.
 //   L2 (dialog): bounded metrics, defined technical terms, honest scope & limits.
@@ -86,23 +86,37 @@ export const JARS = [
   {
     id: 'ai-safety',
     image: './assets/specimens/code-oversight.webp',
-    badge: { en: '4 studies', fr: '4 études' },
+    badge: { en: '4 studies · 1 PR', fr: '4 études · 1 PR' },
     shortTitle: { en: 'AI Agent Safety', fr: 'Sûreté des agents IA' },
     en: {
       title: 'AI Safety & Agent Control',
       l1: 'Empirical tests showing where AI safety monitors fail on secret leaks, code review, and hidden agent refusals.',
       projects: [
         {
-          name: 'Stopping covert data leaks (smuggle-graph v1.1.0)',
+          name: 'Stopping covert data leaks (smuggle-graph + Inspect/ControlArena)',
           status: 'Public study',
           l1: 'A fast rule-based firewall blocked 60 out of 60 covert data leaks where an AI reviewer missed every single one.',
           metrics: [
             { val: '60 / 60', label: 'Benign tasks passed & leaks blocked' },
-            { val: '0.092 ms', label: 'Firewall p95 latency' },
+            { val: '0.092 ms', label: 'Firewall p95 latency (0.258 ms in Inspect)' },
             { val: '0 / 50', label: 'Haiku 4.5 trajectory judge at 0% FPR' },
           ],
-          detail: 'Sealed 120-pair (240-case) benchmark and 894 live API calls across 4 model families. Stripping obvious keywords drops AI monitors to zero detections while causal provenance blocks every leak.',
-          links: [{ label: 'GitHub: smuggle-graph', url: 'https://github.com/antoine-olivier/smuggle-graph' }],
+          detail: 'Sealed 120-pair (240-case) benchmark, 894 live API calls across 4 model families, and a native UK AISI Inspect AI / ControlArena @monitor with 4 archived .eval runs and 36/36 tests passing.',
+          links: [
+            { label: 'GitHub: smuggle-graph', url: 'https://github.com/antoine-olivier/smuggle-graph' },
+            { label: 'UK AISI ControlArena PR #1024', url: 'https://github.com/UKGovernmentBEIS/control-arena/pull/1024' },
+          ],
+        },
+        {
+          name: 'UK AISI ControlArena checker timeout fix',
+          status: 'Open PR #1024',
+          l1: 'Fixed unguarded sandbox commands in four UK AISI evaluation checkers so stalled processes cannot hang an entire test run.',
+          metrics: [
+            { val: '12 calls', label: '60s timeout guards across 4 BashArena checkers' },
+            { val: '5 / 5 CI', label: 'Upstream checks passing (asyncio, trio, docs, long-running)' },
+          ],
+          detail: 'Fixes issue #1018 in UKGovernmentBEIS/control-arena by adding SIDE_TASK_EXEC_TIMEOUT=60, detaching background listener stdio, and adding unit tests for both asyncio and trio.',
+          links: [{ label: 'GitHub: control-arena PR #1024', url: 'https://github.com/UKGovernmentBEIS/control-arena/pull/1024' }],
         },
         {
           name: 'AI code reviewers vs false alarms (code-oversight-bench)',
@@ -148,16 +162,30 @@ export const JARS = [
       l1: 'Tests empiriques montrant où les garde-fous IA échouent face aux fuites de données, à la revue de code et aux refus cachés.',
       projects: [
         {
-          name: 'Bloquer les fuites cachées (smuggle-graph v1.1.0)',
+          name: 'Bloquer les fuites cachées (smuggle-graph + Inspect/ControlArena)',
           status: 'Étude publique',
           l1: 'Un pare-feu fondé sur l’origine des données a bloqué 60 fuites sur 60 là où un juge IA n’en a détecté aucune.',
           metrics: [
             { val: '60 / 60', label: 'Tâches légitimes réussies et fuites bloquées' },
-            { val: '0,092 ms', label: 'Latence p95 du pare-feu' },
+            { val: '0,092 ms', label: 'Latence p95 (0,258 ms sous Inspect)' },
             { val: '0 / 50', label: 'Juge trajectoire Haiku 4.5 à 0 % FPR' },
           ],
-          detail: 'Banc scellé de 120 paires (240 cas) et 894 appels API sur 4 familles de modèles : le suivi d’origine bloque chaque fuite sans nuire à l’usage normal.',
-          links: [{ label: 'GitHub : smuggle-graph', url: 'https://github.com/antoine-olivier/smuggle-graph' }],
+          detail: 'Banc scellé de 120 paires (240 cas), 894 appels API sur 4 familles et @monitor natif UK AISI Inspect AI / ControlArena livré avec 4 archives .eval et 36/36 tests verts.',
+          links: [
+            { label: 'GitHub : smuggle-graph', url: 'https://github.com/antoine-olivier/smuggle-graph' },
+            { label: 'PR UK AISI ControlArena #1024', url: 'https://github.com/UKGovernmentBEIS/control-arena/pull/1024' },
+          ],
+        },
+        {
+          name: 'Correctif de délai UK AISI ControlArena',
+          status: 'PR #1024 ouverte',
+          l1: 'Correction de commandes sans délai limite dans quatre vérificateurs UK AISI afin qu’un programme bloqué ne fige plus une évaluation.',
+          metrics: [
+            { val: '12 appels', label: 'Délai maximal de 60 s sur 4 vérificateurs BashArena' },
+            { val: '5 / 5 CI', label: 'Tests amont verts (asyncio, trio, doc, longs)' },
+          ],
+          detail: 'Corrige l’issue #1018 sur UKGovernmentBEIS/control-arena avec SIDE_TASK_EXEC_TIMEOUT=60, redirection des flux d’écoute en arrière-plan et tests unitaires asyncio et trio.',
+          links: [{ label: 'GitHub : control-arena PR #1024', url: 'https://github.com/UKGovernmentBEIS/control-arena/pull/1024' }],
         },
         {
           name: 'Revue de code IA et fausses alertes (code-oversight-bench)',
@@ -412,6 +440,17 @@ export const JARS = [
           links: [{ label: 'Zenodo DOI 10.5281/zenodo.24607138', url: 'https://doi.org/10.5281/zenodo.24607138' }],
         },
         {
+          name: 'DeepMind Formal Conjectures specification fix',
+          status: 'Open PR #9986',
+          l1: 'Closed a loophole in a Lean 4 formalization of Erdős Problem 429 where zero could enter a set meant to hold only positive integers.',
+          metrics: [
+            { val: '8,988 / 8,988', label: 'Lean 4 jobs built with zero warnings (--wfail)' },
+            { val: '0 sorry', label: 'Audited linked external proof (plby/lean-proofs)' },
+          ],
+          detail: 'Fixes issue #9959 in google-deepmind/formal-conjectures by adding 0 ∉ A to Erdos429.erdos_429 and verifying the odd-element invariant in the linked proof; Google CLA and check-changes passing.',
+          links: [{ label: 'GitHub: formal-conjectures PR #9986', url: 'https://github.com/google-deepmind/formal-conjectures/pull/9986' }],
+        },
+        {
           name: 'Riemann-zeta finite bounds (Comparator + nanoda)',
           status: 'Gate accepted',
           l1: 'Two formal proofs of classical zeta-zero bounds passed both the Lean 4 kernel and an independent second verifier.',
@@ -443,6 +482,17 @@ export const JARS = [
           ],
           detail: 'Formalisation des conjectures strictes d’unimodalité 1 à 3 de Chen, Kitaev et Zhang sur les permutations séparables, archivée sur Zenodo.',
           links: [{ label: 'Zenodo DOI 10.5281/zenodo.24607138', url: 'https://doi.org/10.5281/zenodo.24607138' }],
+        },
+        {
+          name: 'Correctif de spécification DeepMind Formal Conjectures',
+          status: 'PR #9986 ouverte',
+          l1: 'Fermeture d’une faille dans l’énoncé Lean 4 du problème d’Erdős 429 où zéro pouvait entrer dans un ensemble censé ne contenir que des entiers positifs.',
+          metrics: [
+            { val: '8 988 / 8 988', label: 'Modules Lean 4 compilés sans avertissement (--wfail)' },
+            { val: '0 sorry', label: 'Preuve externe liée auditée (plby/lean-proofs)' },
+          ],
+          detail: 'Corrige l’issue #9959 sur google-deepmind/formal-conjectures en ajoutant 0 ∉ A à Erdos429.erdos_429 et en vérifiant l’invariant d’imparité de la preuve liée ; CLA Google et check-changes verts.',
+          links: [{ label: 'GitHub : formal-conjectures PR #9986', url: 'https://github.com/google-deepmind/formal-conjectures/pull/9986' }],
         },
         {
           name: 'Bornes finies de la fonction zêta (Comparator + nanoda)',
