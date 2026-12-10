@@ -346,13 +346,38 @@ export function createGlassBell(radius = 0.56, height = 0.84, metalCol = 0xd4a65
   }
   const glassGeo = new THREE.LatheGeometry(pts, 64);
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.13,
-    envMapIntensity: 1.3, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.FrontSide, depthWrite: false,
+    color: 0xf4efe6, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.2,
+    envMapIntensity: 1.7, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.FrontSide, depthWrite: false,
   });
   const shell = new THREE.Mesh(glassGeo, glassMat);
   shell.castShadow = false;
   shell.receiveShadow = false;
   shell.renderOrder = 4;
+
+  // Fresnel edge: real glass reads by its bright silhouette, not its face. Grazing angles glow, the centre stays clear.
+  const edgeMat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(0xfff1d6) }, uStrength: { value: 0.75 } },
+    vertexShader: /* glsl */`
+      varying vec3 vN; varying vec3 vV;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalize(normalMatrix * normal);
+        vV = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 uColor; uniform float uStrength;
+      varying vec3 vN; varying vec3 vV;
+      void main() {
+        float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.6);
+        gl_FragColor = vec4(uColor, f * uStrength);
+      }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+  });
+  const edge = new THREE.Mesh(glassGeo, edgeMat);
+  edge.renderOrder = 5;
+  edge.castShadow = false;
+  shell.add(edge);
 
   const metal = new THREE.MeshStandardMaterial({ color: metalCol, metalness: 0.94, roughness: 0.25, envMapIntensity: 1.35 });
   const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.013, 12, 64), metal);
@@ -361,6 +386,12 @@ export function createGlassBell(radius = 0.56, height = 0.84, metalCol = 0xd4a65
   knob.position.y = height + radius + 0.028; knob.castShadow = false;
 
   g.add(shell, rim, knob);
+  // t = 0 resting, 1 fully lifted: a lifted bell crosses the central medallion on screen, so its glass softens.
+  g.userData.setLiftFade = (t) => {
+    const k = 1 - 0.5 * Math.min(1, Math.max(0, t));
+    glassMat.opacity = 0.2 * k;
+    edgeMat.uniforms.uStrength.value = 0.75 * k;
+  };
   return g;
 }
 

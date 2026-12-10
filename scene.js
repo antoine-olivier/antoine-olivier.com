@@ -133,6 +133,8 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   };
 
   const R = 2.28;
+  const FRONT_LIFT = 0.82; // bell bottom clears the tallest specimen
+  const HOVER_LIFT = 0.22;
   const jarNodes = [];
   const pickables = [];
 
@@ -302,9 +304,10 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
       const isFront = n.idx === activeIdx;
       const isHover = n.idx === hoverIdx && !isFront && !drag.active && !reduced;
       // Front bell clears its specimen entirely (bell bottom above the object's top); hover gives a visible hint.
-      const goalLift = isFront ? 0.82 : (isHover ? 0.22 : 0);
+      const goalLift = isFront ? FRONT_LIFT : (isHover ? HOVER_LIFT : 0);
       n.lift += (goalLift - n.lift) * k;
       n.bell.position.y = n.baseY + n.lift;
+      n.bell.userData.setLiftFade?.(n.lift / FRONT_LIFT);
     });
 
     renderer.render(scene, camera);
