@@ -86,6 +86,20 @@ function renderStaticText() {
   els.regLink.textContent = lang === 'fr' ? 'Registre de recherche' : 'Research register';
   const intro = document.getElementById('panel-intro');
   if (intro) intro.textContent = UI[lang].subtitle;
+  // Panel footer: where the full register lives, check date, legal notice
+  const f = UI[lang].footer;
+  const footLine = document.getElementById('foot-line');
+  if (footLine) footLine.innerHTML = `${esc(f.roleLine)} <a href="https://github.com/antoine-olivier/research" rel="noopener">${esc(f.registerLink)}</a>.`;
+  const footAsOf = document.getElementById('foot-asof');
+  if (footAsOf) footAsOf.textContent = f.asOf;
+  const footLegal = document.getElementById('foot-legal');
+  if (footLegal) footLegal.textContent = f.legalBtn;
+  const legalTitle = document.getElementById('legal-title');
+  if (legalTitle) legalTitle.textContent = UI[lang].legal.title;
+  const legalBody = document.getElementById('legal-body');
+  if (legalBody) legalBody.innerHTML = UI[lang].legal.body.map((t) => `<p>${esc(t)}</p>`).join('');
+  const legalClose = document.getElementById('legal-close');
+  if (legalClose) legalClose.textContent = UI[lang].dialog.close;
   const deskH1 = document.getElementById('desk-h1');
   if (deskH1) deskH1.textContent = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
@@ -226,6 +240,10 @@ els.mobDialTrack.addEventListener('click', (e) => {
   });
 });
 
+const legalDialog = document.getElementById('legal-dialog');
+document.getElementById('foot-legal')?.addEventListener('click', () => legalDialog.showModal());
+document.getElementById('legal-close')?.addEventListener('click', () => legalDialog.close());
+legalDialog?.addEventListener('click', (e) => { if (e.target === legalDialog) legalDialog.close(); });
 els.pdClose.addEventListener('click', () => els.dialog.close());
 els.dialog.addEventListener('click', (e) => { if (e.target === els.dialog) els.dialog.close(); });
 els.pdPrev.addEventListener('click', () => { if (openProjIdx > 0) { openProjIdx--; renderProjectDialog(); } });

@@ -74,6 +74,10 @@
         </div>
         <div class="l1-pills" id="l1-pills"></div>
       </div>
+      <footer class="panel-foot" id="panel-foot">
+        <p class="foot-line" id="foot-line"></p>
+        <p class="foot-meta"><span id="foot-asof"></span><span aria-hidden="true"> · </span><button type="button" class="foot-legal" id="foot-legal"></button></p>
+      </footer>
     </aside>
   </section>
 
@@ -113,6 +117,17 @@
         <span class="pd-counter" id="pd-counter">1 / 4</span>
         <button type="button" id="pd-next" class="pd-nav">Next →</button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Legal notice: opened from the panel footer -->
+  <dialog id="legal-dialog" class="proj-dialog legal-dialog" aria-labelledby="legal-title">
+    <div class="pd-shell">
+      <div class="pd-head">
+        <h2 class="legal-title" id="legal-title"></h2>
+        <button type="button" id="legal-close" class="pd-close">Close</button>
+      </div>
+      <div class="pd-body legal-body" id="legal-body"></div>
     </div>
   </dialog>
 
