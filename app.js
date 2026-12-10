@@ -189,6 +189,7 @@ function renderProjectDialog() {
 
   els.pdBody.innerHTML = `
     <h2 id="pd-title" class="pd-title">${esc(proj.name)}</h2>
+    ${proj.gloss ? `<p class="pd-gloss">${esc(t.statusLabel)} ${esc(proj.gloss)}</p>` : ''}
     <p class="pd-l1">${esc(proj.l1)}</p>
     <div class="pd-kpis">${kpisHtml}</div>
     <p class="pd-detail">${esc(proj.detail)}</p>

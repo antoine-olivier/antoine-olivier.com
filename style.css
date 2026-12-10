@@ -286,6 +286,7 @@ a:hover { color: var(--ink); }
 
 .pd-body { padding: 1.35rem 1.4rem; overflow-y: auto; }
 .pd-title { margin: 0 0 0.8rem; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; line-height: 1.25; }
+.pd-gloss { margin: 0 0 0.7rem; font-size: 0.9rem; line-height: 1.4; color: var(--ink-muted); }
 .pd-l1 {
   margin: 0 0 1.1rem; padding: 0.75rem 0.95rem; background: var(--inset);
   border: 1px solid var(--brass-line); border-radius: 6px;

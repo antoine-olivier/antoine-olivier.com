@@ -24,6 +24,7 @@ export const UI = {
     dialog: {
       close: 'Close',
       l1Label: 'In plain words',
+      statusLabel: 'Status:',
       projectsLabel: 'Verified work inside this jar',
       moreLabel: 'Terms and limits',
       termsLabel: 'Key terms defined',
@@ -62,6 +63,7 @@ export const UI = {
     dialog: {
       close: 'Fermer',
       l1Label: 'En clair',
+      statusLabel: 'État :',
       projectsLabel: 'Travaux vérifiés dans cette cloche',
       moreLabel: 'Termes et limites',
       termsLabel: 'Termes expliqués',
@@ -116,6 +118,7 @@ export const JARS = [
           name: 'UK AISI ControlArena checker timeout fix',
           row: 'Freeze fix for UK AI Security Institute tests',
           status: 'Open PR #1024',
+          gloss: 'Fix proposed to the project’s owners, not yet merged.',
           l1: 'Fixed unguarded sandbox commands in four UK AISI evaluation checkers so stalled processes cannot hang an entire test run.',
           metrics: [
             { val: '12 calls', label: '60s timeout guards across 4 BashArena checkers' },
@@ -188,6 +191,7 @@ export const JARS = [
           name: 'Correctif de délai UK AISI ControlArena',
           row: 'Correctif des tests du UK AI Security Institute',
           status: 'PR #1024 ouverte',
+          gloss: 'Correctif proposé aux responsables du projet, pas encore fusionné.',
           l1: 'Correction de commandes sans délai limite dans quatre vérificateurs UK AISI afin qu’un programme bloqué ne fige plus une évaluation.',
           metrics: [
             { val: '12 appels', label: 'Délai maximal de 60 s sur 4 vérificateurs BashArena' },
@@ -263,6 +267,7 @@ export const JARS = [
           name: 'DeepMind AlphaEvolve numerical verifier fixes',
           row: 'Number-checking fixes in DeepMind’s AlphaEvolve',
           status: 'Open PR #39',
+          gloss: 'Fix proposed to the project’s owners, not yet merged.',
           l1: 'Found and patched 5 numerical soundness defects across 6 notebooks in DeepMind’s public AlphaEvolve repository.',
           metrics: [
             { val: '5 defects', label: 'Numerical bugs fixed across 6 notebooks' },
@@ -275,6 +280,7 @@ export const JARS = [
           name: 'Google CellGemma sign-inversion audit (cellgemma-xray)',
           row: 'Sign error in Google’s CellGemma biology model',
           status: 'Disclosed (HF)',
+          gloss: 'Reported publicly on Hugging Face, with two patches offered.',
           l1: 'All 13 gene-expression decoders in Google’s CellGemma model invert the sign of top-ranked gene tokens; disclosed with two open patches.',
           metrics: [
             { val: '13 / 13', label: 'Decoders inverting +GENE tail sign' },
@@ -315,6 +321,7 @@ export const JARS = [
           name: 'Correctifs numériques DeepMind AlphaEvolve',
           row: 'Correctifs de calcul dans AlphaEvolve de DeepMind',
           status: 'PR #39 ouverte',
+          gloss: 'Correctif proposé aux responsables du projet, pas encore fusionné.',
           l1: 'Identification et correction de 5 défauts numériques dans 6 notebooks du dépôt public AlphaEvolve de Google DeepMind.',
           metrics: [
             { val: '5 défauts', label: 'Bugs numériques corrigés sur 6 notebooks' },
@@ -327,6 +334,7 @@ export const JARS = [
           name: 'Audit mécaniste de Google CellGemma (cellgemma-xray)',
           row: 'Erreur de signe dans le modèle de biologie CellGemma de Google',
           status: 'Signalé (HF)',
+          gloss: 'Signalé publiquement sur Hugging Face, avec deux correctifs proposés.',
           l1: 'Les 13 décodeurs d’expression génique du modèle CellGemma inversent le signe en queue de liste ; signalé avec deux correctifs ouverts.',
           metrics: [
             { val: '13 / 13', label: 'Décodeurs inversant le signe +GENE' },
@@ -377,6 +385,7 @@ export const JARS = [
           name: 'NASA Exoplanet Archive & TESS variable-star erratum',
           row: 'NASA planet archive errors and my own correction',
           status: 'Acknowledged',
+          gloss: 'NASA confirmed receipt of the errors I reported.',
           l1: 'NASA acknowledged 15 catalog errors I reported, and I published a transparent correction lowering my own variable-star score from 81% to 30%.',
           metrics: [
             { val: '15 errata', label: 'Acknowledged by NASA (ticket EASD-3420)' },
@@ -420,6 +429,7 @@ export const JARS = [
           name: 'Archive exoplanètes NASA et erratum TESS',
           row: 'Erreurs de l’archive de planètes NASA et ma propre correction',
           status: 'Reconnu (NASA)',
+          gloss: 'La NASA a confirmé avoir reçu les erreurs signalées.',
           l1: 'La NASA a accusé réception de 15 erreurs de catalogue signalées, et j’ai publié un erratum abaissant mon propre score de 81 % à 30 %.',
           metrics: [
             { val: '15 errata', label: 'Accusés réception NASA (ticket EASD-3420)' },
@@ -452,6 +462,7 @@ export const JARS = [
           name: 'Strict Chen-Kitaev-Zhang Conjectures 1–3',
           row: 'Proof of three conjectures on permutation patterns',
           status: 'Pending review',
+          gloss: 'Waiting for outside review.',
           l1: 'Wrote a 5,570-line computer-checked proof with zero skipped steps for three open conjectures on permutation patterns.',
           metrics: [
             { val: '5,570 lines', label: 'Lean 4 formal proof code' },
@@ -464,6 +475,7 @@ export const JARS = [
           name: 'DeepMind Formal Conjectures specification fix',
           row: 'Loophole fixed in a DeepMind math statement',
           status: 'Open PR #9986',
+          gloss: 'Fix proposed to the project’s owners, not yet merged.',
           l1: 'Closed a loophole in a Lean 4 formalization of Erdős Problem 429 where zero could enter a set meant to hold only positive integers.',
           metrics: [
             { val: '8,988 / 8,988', label: 'Lean 4 jobs built with zero warnings (--wfail)' },
@@ -476,6 +488,7 @@ export const JARS = [
           name: 'Riemann-zeta finite bounds (Comparator + nanoda)',
           row: 'Two zeta-function bound proofs, double-checked',
           status: 'Gate accepted',
+          gloss: 'Accepted by two independent proof checkers.',
           l1: 'Two formal proofs of classical zeta-zero bounds passed both the Lean 4 kernel and an independent second verifier.',
           metrics: [
             { val: '2 proofs', label: 'RH_up_to_14 & RH_up_to_15 accepted' },
@@ -499,6 +512,7 @@ export const JARS = [
           name: 'Conjectures strictes Chen-Kitaev-Zhang 1–3',
           row: 'Preuve de trois conjectures sur les motifs de permutations',
           status: 'Relecture en attente',
+          gloss: 'En attente d’une relecture extérieure.',
           l1: 'Rédaction d’une preuve formelle de 5 570 lignes sans aucune étape sautée pour trois conjectures sur les permutations.',
           metrics: [
             { val: '5 570 lignes', label: 'Code de preuve formelle Lean 4' },
@@ -511,6 +525,7 @@ export const JARS = [
           name: 'Correctif de spécification DeepMind Formal Conjectures',
           row: 'Faille corrigée dans un énoncé de maths de DeepMind',
           status: 'PR #9986 ouverte',
+          gloss: 'Correctif proposé aux responsables du projet, pas encore fusionné.',
           l1: 'Fermeture d’une faille dans l’énoncé Lean 4 du problème d’Erdős 429 où zéro pouvait entrer dans un ensemble censé ne contenir que des entiers positifs.',
           metrics: [
             { val: '8 988 / 8 988', label: 'Modules Lean 4 compilés sans avertissement (--wfail)' },
@@ -523,6 +538,7 @@ export const JARS = [
           name: 'Bornes finies de la fonction zêta (Comparator + nanoda)',
           row: 'Deux preuves de bornes sur la fonction zêta, double contrôle',
           status: 'Validé (Comparator)',
+          gloss: 'Accepté par deux vérificateurs de preuves indépendants.',
           l1: 'Deux preuves formelles de bornes classiques ont passé le noyau Lean 4 et un second vérificateur indépendant.',
           metrics: [
             { val: '2 preuves', label: 'RH_up_to_14 et RH_up_to_15 acceptées' },
@@ -552,6 +568,7 @@ export const JARS = [
           name: 'Brouwer Constant-Weight Codes',
           row: 'Error-correcting code records (Brouwer table)',
           status: '3 active / 15 accepted',
+          gloss: '15 records accepted, 3 still current, 12 since beaten.',
           l1: '15 lower bounds accepted in Andries Brouwer’s reference table (3 still listed as active, 12 since beaten).',
           metrics: [
             { val: '15 accepted', label: '3 active · 12 superseded (Dec 2026)' },
@@ -566,6 +583,7 @@ export const JARS = [
           name: 'Formal Duals & Stealth Table (Henry Cohn)',
           row: 'Entries cited in Henry Cohn’s math table',
           status: 'Cited in table',
+          gloss: 'Cited in Henry Cohn’s public table.',
           l1: 'Explicit formal duals in dimensions 18, 28, and 30 cited four times on Henry Cohn’s stealth table (Dec 2026); ten earlier spherical codes are now superseded.',
           metrics: [
             { val: '4 citations', label: 'Cited on cohn.mit.edu/stealth (dim. 18, 28, 30)' },
@@ -582,6 +600,7 @@ export const JARS = [
           name: 'OEIS Integer Sequences',
           row: 'Number sequences added to the OEIS',
           status: 'Approved',
+          gloss: 'Terms approved in the OEIS.',
           l1: 'Two integer sequences (A277203 and A321911) extended with 5 approved certified terms.',
           metrics: [
             { val: '2 sequences', label: 'A277203 & A321911 (5 terms approved)' },
@@ -607,6 +626,7 @@ export const JARS = [
           name: 'Codes à poids constant (table de Brouwer)',
           row: 'Records de codes correcteurs (table de Brouwer)',
           status: '3 actifs / 15 acceptés',
+          gloss: '15 records acceptés, 3 toujours actuels, 12 depuis battus.',
           l1: '15 bornes inférieures acceptées dans la table d’Andries Brouwer (3 encore actives, 12 dépassées depuis).',
           metrics: [
             { val: '15 acceptés', label: '3 actifs · 12 dépassés (déc. 2026)' },
@@ -621,6 +641,7 @@ export const JARS = [
           name: 'Duals formels et table stealth (Henry Cohn)',
           row: 'Entrées citées dans la table de maths de Henry Cohn',
           status: 'Cité en table',
+          gloss: 'Cité dans la table publique de Henry Cohn.',
           l1: 'Duals formels en dimensions 18, 28 et 30 cités quatre fois sur la table stealth de Henry Cohn (déc. 2026) ; les 10 codes sphériques sont désormais dépassés.',
           metrics: [
             { val: '4 citations', label: 'Cité sur cohn.mit.edu/stealth (dim. 18, 28, 30)' },
@@ -637,6 +658,7 @@ export const JARS = [
           name: 'Suites d’entiers OEIS',
           row: 'Suites de nombres ajoutées à l’OEIS',
           status: 'Approuvé',
+          gloss: 'Termes approuvés dans l’OEIS.',
           l1: 'Deux suites d’entiers (A277203 et A321911) enrichies de 5 termes certifiés et approuvés.',
           metrics: [
             { val: '2 suites', label: 'A277203 et A321911 (5 termes approuvés)' },
