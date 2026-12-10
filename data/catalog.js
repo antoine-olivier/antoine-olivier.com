@@ -573,7 +573,7 @@ export const JARS = [
           metrics: [
             { val: '15 accepted', label: '3 active · 12 superseded (Dec 2026)' },
           ],
-          detail: 'Independent arithmetic verifiers and archived certificates on Zenodo (DOI 10.5281/zenodo.23776838).',
+          detail: 'Independent arithmetic verifiers and archived certificates on Zenodo (DOI 10.5281/zenodo.23570164).',
           links: [
             { label: 'Brouwer table', url: 'https://aeb.win.tue.nl/codes/Andw.html' },
             { label: 'Zenodo 23570164', url: 'https://doi.org/10.5281/zenodo.23570164' },

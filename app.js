@@ -22,7 +22,6 @@ let sceneApi = null;
 
 const els = {
   roleText: document.getElementById('hdr-role'),
-  regLink: document.getElementById('hdr-reg'),
   langToggle: document.getElementById('lang-toggle'),
   jarRail: document.getElementById('jar-rail'),
   l1JarName: document.getElementById('l1-jar-name'),
@@ -70,7 +69,6 @@ function renderStaticText() {
   document.documentElement.lang = lang;
   document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
   els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
-  els.regLink.textContent = lang === 'fr' ? 'Registre de recherche' : 'Research register';
   const intro = document.getElementById('panel-intro');
   if (intro) intro.textContent = UI[lang].subtitle;
   const hint = document.getElementById('panel-hint');
@@ -140,7 +138,7 @@ function renderActiveJar() {
   els.mobTitle.textContent = jar.shortTitle[lang];
   els.mobL1.textContent = loc.l1;
   els.mobPills.innerHTML = loc.projects.map((p, pIdx) => `
-    <button type="button" class="proj-pill" data-pidx="${pIdx}">${esc(p.row || p.name.split('(')[0].trim())} →</button>
+    <button type="button" class="proj-pill" data-pidx="${pIdx}"><span>${esc(p.row || p.name.split('(')[0].trim())}</span><span aria-hidden="true">→</span></button>
   `).join('');
 
   if (els.mobDialTrack.dataset.lang !== lang) {
