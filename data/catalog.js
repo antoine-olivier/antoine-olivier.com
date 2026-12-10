@@ -11,7 +11,8 @@ export const UI = {
   en: {
     skip: 'Skip to bell-jar cabinet',
     name: 'Antoine Olivier',
-    subtitle: 'Independent researcher · AI safety, independent audits, formal math & open-source tools. Click any bell jar.',
+    subtitle: 'I check and correct published results in AI, space and math, and I also do my own research.',
+    hint: 'Click a bell jar to open its projects.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -48,7 +49,8 @@ export const UI = {
   fr: {
     skip: 'Aller au cabinet des cloches',
     name: 'Antoine Olivier',
-    subtitle: 'Chercheur indépendant · Sûreté IA, audits indépendants, preuves formelles et logiciels libres. Cliquez sur une cloche.',
+    subtitle: 'Je vérifie et corrige des résultats publiés en IA, astronomie et mathématiques, et je mène aussi mes propres recherches.',
+    hint: 'Cliquez sur une cloche pour ouvrir ses projets.',
     actions: {
       email: 'Email',
       cv: 'CV',

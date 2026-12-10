@@ -73,6 +73,10 @@ function renderStaticText() {
   els.regLink.textContent = lang === 'fr' ? 'Registre de recherche' : 'Research register';
   const intro = document.getElementById('panel-intro');
   if (intro) intro.textContent = UI[lang].subtitle;
+  const hint = document.getElementById('panel-hint');
+  if (hint) hint.textContent = UI[lang].hint;
+  const mobIntro = document.getElementById('mob-intro');
+  if (mobIntro) mobIntro.textContent = UI[lang].subtitle;
   // Panel footer: where the full register lives, check date, legal notice
   const f = UI[lang].footer;
   const footLine = document.getElementById('foot-line');
