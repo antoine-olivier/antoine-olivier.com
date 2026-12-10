@@ -66,7 +66,7 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   const loader = new THREE.TextureLoader();
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   function loadWood(name, srgb) {
-    const t = loader.load(`./assets/tex/dark_wood_${name}_1k.jpg`);
+    const t = loader.load(`./assets/tex/dark_wood_${name}.jpg`);
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 2.5); t.anisotropy = maxAniso;
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -174,7 +174,7 @@ export function initCircularTable({ canvas, jars, initialIdx = 0, onSelectJar })
   scene.add(frontSpot, frontSpot.target);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envReady = new HDRLoader().loadAsync('./assets/hdr/museum_of_ethnography_1k.hdr').then((hdr) => {
+  const envReady = new HDRLoader().loadAsync('./assets/hdr/museum_of_ethnography.hdr').then((hdr) => {
     scene.environment = pmrem.fromEquirectangular(hdr).texture;
     scene.environmentIntensity = 0.42;
     hdr.dispose();
