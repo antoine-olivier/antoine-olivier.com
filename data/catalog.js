@@ -12,7 +12,7 @@ export const UI = {
     skip: 'Skip to bell-jar cabinet',
     name: 'Antoine Olivier',
     subtitle: 'I check and correct published results in AI, space and math, and I also do my own research.',
-    hint: 'Click a bell jar to open its projects.',
+    hint: 'Drag the table to turn it, click a bell jar.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -50,7 +50,7 @@ export const UI = {
     skip: 'Aller au cabinet des cloches',
     name: 'Antoine Olivier',
     subtitle: 'Je vérifie et corrige des résultats publiés en IA, astronomie et mathématiques, et je mène aussi mes propres recherches.',
-    hint: 'Cliquez sur une cloche pour ouvrir ses projets.',
+    hint: 'Faites tourner la table, cliquez sur une cloche.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -90,7 +90,7 @@ export const JARS = [
   {
     id: 'ai-safety',
     image: './assets/specimens/code-oversight.webp',
-    badge: { en: '4 studies · 1 PR', fr: '4 études · 1 PR' },
+    badge: { en: '4 studies · 1 fix proposed', fr: '4 études · 1 correctif proposé' },
     shortTitle: { en: 'AI Agent Safety', fr: 'Sûreté des agents IA' },
     en: {
       title: 'AI Safety & Agent Control',
@@ -442,7 +442,7 @@ export const JARS = [
   {
     id: 'lean-proofs',
     image: './assets/specimens/ckz-lean4.webp',
-    badge: { en: '5,570 lines', fr: '5 570 lignes' },
+    badge: { en: '3 proof projects', fr: '3 projets de preuves' },
     shortTitle: { en: 'Computer-Checked Proofs', fr: 'Preuves vérifiées par ordinateur' },
     en: {
       title: 'Computer-Verified Mathematical Proofs in Lean 4',
@@ -658,7 +658,7 @@ export const JARS = [
   {
     id: 'software-tools',
     image: './assets/specimens/azerty-global.webp',
-    badge: { en: '3,530 installs', fr: '3 530 installs' },
+    badge: { en: '3,530 installs', fr: '3 530 installations' },
     shortTitle: { en: 'Open-Source & Tools', fr: 'Logiciels & Outils' },
     en: {
       title: 'Shipped Open-Source Software & Agent Infrastructure',

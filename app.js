@@ -51,7 +51,7 @@ const SHORT_DIAL_LABELS = {
   'ai-safety': { en: 'Safety', fr: 'Sûreté' },
   'audits': { en: 'Audits', fr: 'Audits' },
   'astronomy': { en: 'Space', fr: 'Espace' },
-  'lean-proofs': { en: 'Lean 4', fr: 'Lean 4' },
+  'lean-proofs': { en: 'Proofs', fr: 'Preuves' },
   'math-tables': { en: 'Tables', fr: 'Tables' },
   'software-tools': { en: 'Tools', fr: 'Outils' },
 };
@@ -96,7 +96,10 @@ function renderStaticText() {
   const legalClose = document.getElementById('legal-close');
   if (legalClose) legalClose.textContent = UI[lang].dialog.close;
   const deskH1 = document.getElementById('desk-h1');
-  if (deskH1) deskH1.textContent = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
+  const h1Text = lang === 'fr' ? 'Antoine Olivier — Chercheur indépendant' : 'Antoine Olivier — Independent Researcher';
+  if (deskH1) deskH1.textContent = h1Text;
+  const mobH1 = document.getElementById('mob-h1');
+  if (mobH1) mobH1.textContent = h1Text;
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
   els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
   els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
