@@ -1,5 +1,5 @@
 // Verified public catalog for antoine-olivier.com (as of 2026-12-13).
-// 6 curated bell jars grouping 17 verified public projects and upstream fixes.
+// 6 curated bell jars grouping 20 verified public projects and upstream fixes.
 // Strict 3-level readability contract:
 //   L1 (card & dialog top): plain language, 1 sentence, zero undefined acronyms.
 //   L2 (dialog): bounded metrics, defined technical terms, honest scope & limits.
@@ -246,12 +246,32 @@ export const JARS = [
   {
     id: 'audits',
     image: './assets/specimens/hardmath2.webp',
-    badge: { en: '3 audits', fr: '3 audits' },
+    badge: { en: '4 audits · 3 open PRs', fr: '4 audits · 3 PR ouvertes' },
     shortTitle: { en: 'Checking AI Tests & Tools', fr: 'Contrôle de tests et d’outils IA' },
     en: {
       title: 'Independent Audits of AI Models & Benchmarks',
-      l1: 'I check public AI tests, DeepMind code and a Google biology model, then fix the silent errors I find.',
+      l1: 'I check public AI math proofs, benchmarks and models from OpenAI, DeepMind, Google and Berkeley, then submit fixes for the silent errors I find.',
       projects: [
+        {
+          name: 'Counterproof: Lean 4 AI specification audit (v1.0.0)',
+          row: 'Auditing AI math proofs & specs (OpenAI, DeepMind, Berkeley)',
+          status: 'Zenodo · 2 open PRs',
+          gloss: '19-page preprint published on Zenodo; two upstream fix PRs and an Inspect AI submission are under review.',
+          l1: 'Audited eight 2026 Lean 4 AI repositories: every locally compiled proof passed two independent checkers, while specification bugs surfaced in public benchmarks.',
+          metrics: [
+            { val: '39 / 39', label: 'OpenAI Lean + Rust NanoDa replays (up to 199,697 lines, 70/70 neg. ctrl)' },
+            { val: '168 / 168', label: 'Offline witnesses replayed across 163 DeepMind papers (67.9 s)' },
+            { val: '2 PRs + #3023', label: 'Fix PRs verina#30 & PutnamBench#379 + 52-case UK AISI Inspect eval' },
+          ],
+          detail: 'Scanned 211,642 files (38.07M lines) in openai/math with a zero-dependency SARIF linter (0 escapes in OAI/), certified 5+1 verina and 4 PutnamBench specification bugs under pure-kernel Lean 4.34.1, and benchmarked local open-weight models on 52 balanced Inspect AI samples (24/24 lint checks).',
+          links: [
+            { label: 'GitHub: counterproof', url: 'https://github.com/antoine-olivier/counterproof' },
+            { label: 'Zenodo DOI 10.5281/zenodo.25158694', url: 'https://doi.org/10.5281/zenodo.25158694' },
+            { label: 'verina PR #30', url: 'https://github.com/sunblaze-ucb/verina/pull/30' },
+            { label: 'PutnamBench PR #379', url: 'https://github.com/trishullab/PutnamBench/pull/379' },
+            { label: 'UK AISI Inspect #3023', url: 'https://github.com/UKGovernmentBEIS/inspect_evals/issues/3023' },
+          ],
+        },
         {
           name: 'NeurIPS 2025 HARDMath2 full audit',
           row: 'Full check of a hard-math AI test (NeurIPS 2025)',
@@ -297,15 +317,36 @@ export const JARS = [
         },
       ],
       terms: [
+        { term: 'Statement fidelity', def: 'Whether a formal Lean 4 statement accurately encodes the mathematical problem advertised, beyond internal proof validity.' },
         { term: 'Reference-key error', def: 'A mistake in a benchmark’s official answer key that penalizes correct solutions.' },
         { term: 'Numerical soundness defect', def: 'A floating-point or checking bug where a verifier could accept an invalid result.' },
       ],
-      limits: 'PR #39, HARDMath2 author adjudication, and CellGemma maintainer responses are currently pending upstream review.',
+      limits: 'Counterproof semantic scope labels use cross-family model adjudication without a human gold set; verina#30, PutnamBench#379, Inspect #3023, AlphaEvolve PR #39, HARDMath2 author adjudication, and CellGemma responses are currently pending upstream review.',
     },
     fr: {
       title: 'Audits indépendants de modèles et benchmarks IA',
-      l1: 'Je vérifie des tests IA publics, du code de DeepMind et un modèle de biologie de Google, puis je corrige les erreurs silencieuses.',
+      l1: 'Je vérifie des preuves IA, benchmarks et modèles d’OpenAI, DeepMind, Google et Berkeley, puis je propose des correctifs pour les erreurs silencieuses.',
       projects: [
+        {
+          name: 'Counterproof : audit de spécifications Lean 4 (v1.0.0)',
+          row: 'Audit des preuves et énoncés IA (OpenAI, DeepMind, Berkeley)',
+          status: 'Zenodo · 2 PR ouvertes',
+          gloss: 'Préprint de 19 pages publié sur Zenodo ; deux PR correctives amont et une soumission Inspect AI sont en relecture.',
+          l1: 'Audit de huit dépôts publics Lean 4 de 2026 : chaque preuve compilée localement passe deux noyaux indépendants, tandis que des bugs d’énoncés apparaissent dans les benchmarks.',
+          metrics: [
+            { val: '39 / 39', label: 'Preuves OpenAI rejouées sur Lean + Rust NanoDa (jusqu’à 199 697 lignes, contrôle 70/70)' },
+            { val: '168 / 168', label: 'Témoins rejoués hors ligne sur 163 articles DeepMind (67,9 s)' },
+            { val: '2 PR + #3023', label: 'Correctifs verina#30 et PutnamBench#379 + éval Inspect AI (52 cas)' },
+          ],
+          detail: 'Scan de 211 642 fichiers (38,07 M lignes) sur openai/math via un linter statique SARIF sans dépendance (0 contournement dans OAI/), certification noyau pur Lean 4.34.1 de 5+1 bugs VERINA et 4 bugs PutnamBench, et évaluation locale de modèles ouverts sur 52 cas Inspect AI (24/24 contrôles lint).',
+          links: [
+            { label: 'GitHub : counterproof', url: 'https://github.com/antoine-olivier/counterproof' },
+            { label: 'Zenodo DOI 10.5281/zenodo.25158694', url: 'https://doi.org/10.5281/zenodo.25158694' },
+            { label: 'PR verina #30', url: 'https://github.com/sunblaze-ucb/verina/pull/30' },
+            { label: 'PR PutnamBench #379', url: 'https://github.com/trishullab/PutnamBench/pull/379' },
+            { label: 'Registre UK AISI Inspect #3023', url: 'https://github.com/UKGovernmentBEIS/inspect_evals/issues/3023' },
+          ],
+        },
         {
           name: 'Audit intégral de NeurIPS 2025 HARDMath2',
           row: 'Contrôle complet d’un test IA de maths difficiles (NeurIPS 2025)',
@@ -351,10 +392,11 @@ export const JARS = [
         },
       ],
       terms: [
+        { term: 'Fidélité d’énoncé', def: 'Fait qu’un énoncé formel Lean 4 traduise fidèlement le problème mathématique annoncé, au-delà de la seule validité interne de la preuve.' },
         { term: 'Erreur de clé de référence', def: 'Faute dans le corrigé officiel d’un benchmark qui note faux un modèle pourtant juste.' },
         { term: 'Défaut de justesse numérique', def: 'Erreur d’arrondi ou de contrôle permettant à un vérificateur d’accepter une fausse solution.' },
       ],
-      limits: 'La PR #39, la validation par les auteurs de HARDMath2 et la réponse amont sur CellGemma sont en attente de relecture.',
+      limits: 'Les étiquettes sémantiques de Counterproof reposent sur des modèles croisés sans étalon humain ; verina#30, PutnamBench#379, Inspect #3023, la PR #39, la validation HARDMath2 et la réponse CellGemma sont en attente de relecture amont.',
     },
   },
   {
