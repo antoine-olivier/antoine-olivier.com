@@ -19,8 +19,17 @@ let lang = (() => {
 let activeJarIdx = 0;
 let openProjIdx = 0;
 let sceneApi = null;
+let fallbackMode = false;
 
 const els = {
+  scene: document.getElementById('scene'),
+  stageFallback: document.getElementById('stage-fallback'),
+  fbImg: document.getElementById('fb-jar-img'),
+  fbBadge: document.getElementById('fb-jar-badge'),
+  fbTitle: document.getElementById('fb-jar-title'),
+  fbPrev: document.getElementById('fb-prev'),
+  fbNext: document.getElementById('fb-next'),
+  fbCounter: document.getElementById('fb-counter'),
   roleText: document.getElementById('hdr-role'),
   langToggle: document.getElementById('lang-toggle'),
   jarRail: document.getElementById('jar-rail'),
@@ -72,7 +81,7 @@ function renderStaticText() {
   const intro = document.getElementById('panel-intro');
   if (intro) intro.textContent = UI[lang].subtitle;
   const hint = document.getElementById('panel-hint');
-  if (hint) hint.textContent = UI[lang].hint;
+  if (hint) hint.textContent = fallbackMode ? UI[lang].hintFallback : UI[lang].hint;
   const mobIntro = document.getElementById('mob-intro');
   if (mobIntro) mobIntro.textContent = UI[lang].subtitle;
   // Panel footer: where the full register lives, check date, legal notice
@@ -98,6 +107,8 @@ function renderStaticText() {
   els.pdClose.textContent = lang === 'fr' ? 'Fermer' : 'Close';
   els.pdPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
   els.pdNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
+  if (els.fbPrev) els.fbPrev.textContent = lang === 'fr' ? '← Précédent' : '← Previous';
+  if (els.fbNext) els.fbNext.textContent = lang === 'fr' ? 'Suivant →' : 'Next →';
   els.langToggle.querySelectorAll('.lang-opt').forEach((el) => {
     el.classList.toggle('is-active', el.dataset.lang === lang);
   });
@@ -127,6 +138,12 @@ function renderActiveJar() {
   els.l1Pills.innerHTML = loc.projects.map((p, pIdx) => `
     <button type="button" class="proj-pill" data-pidx="${pIdx}"><span>${esc(p.row || p.name.split('(')[0].trim())}</span><span aria-hidden="true">→</span></button>
   `).join('');
+
+  // Desktop 2D fallback showcase (synced when WebGL is unavailable)
+  if (els.fbImg) { els.fbImg.src = jar.image; els.fbImg.alt = loc.title; }
+  if (els.fbBadge) els.fbBadge.textContent = jar.badge[lang];
+  if (els.fbTitle) els.fbTitle.textContent = loc.title;
+  if (els.fbCounter) els.fbCounter.textContent = `${activeJarIdx + 1} / ${JARS.length}`;
 
   // Mobile showcase + horological thumb dial
   els.mobImg.src = jar.image;
@@ -255,6 +272,8 @@ els.pdNext.addEventListener('click', () => {
   const max = JARS[activeJarIdx][lang].projects.length - 1;
   if (openProjIdx < max) { openProjIdx++; renderProjectDialog(); }
 });
+els.fbPrev?.addEventListener('click', () => selectJar(activeJarIdx - 1));
+els.fbNext?.addEventListener('click', () => selectJar(activeJarIdx + 1));
 
 // Mobile swipe gesture on showcase
 let touchX = 0;
@@ -281,17 +300,39 @@ renderActiveJar();
 // Load 3D Circular Turntable ONLY on desktop (> 860px) so mobile stays ultra-fast & native!
 // Also loads later if a narrow window (tablet rotation, window resize) becomes wide.
 let sceneLoading = false;
+function activateFallback() {
+  fallbackMode = true;
+  if (els.scene) els.scene.hidden = true;
+  if (els.stageFallback) els.stageFallback.hidden = false;
+  renderStaticText();
+  renderActiveJar();
+  window.__sceneReady = true;
+}
+
 function loadScene() {
-  if (sceneLoading) return;
+  if (sceneLoading || fallbackMode) return;
+  if (params.has('nowebgl')) {
+    activateFallback();
+    return;
+  }
   sceneLoading = true;
+  const canvas = els.scene;
+  canvas?.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    activateFallback();
+  }, { once: true });
   import('./scene.js').then((mod) => {
     sceneApi = mod.initCircularTable({
-      canvas: document.getElementById('scene'),
+      canvas,
       jars: JARS,
       initialIdx: activeJarIdx,
       onSelectJar: (idx) => selectJar(idx, true),
     });
-  }).catch(() => { sceneLoading = false; });
+    if (!sceneApi) activateFallback();
+  }).catch(() => {
+    sceneLoading = false;
+    activateFallback();
+  });
 }
 
 if (window.innerWidth > 860 || params.has('3d')) {

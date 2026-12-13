@@ -1,11 +1,11 @@
-// Verified public catalog for antoine-olivier.com (as of 2026-12-09).
-// 6 curated bell jars grouping 16 verified public projects and upstream fixes.
+// Verified public catalog for antoine-olivier.com (as of 2026-12-13).
+// 6 curated bell jars grouping 17 verified public projects and upstream fixes.
 // Strict 3-level readability contract:
 //   L1 (card & dialog top): plain language, 1 sentence, zero undefined acronyms.
 //   L2 (dialog): bounded metrics, defined technical terms, honest scope & limits.
 //   L3 (links): primary repositories, Zenodo DOIs, PRs, reference tables.
 
-export const AS_OF = '2026-12-09';
+export const AS_OF = '2026-12-13';
 
 export const UI = {
   en: {
@@ -13,6 +13,7 @@ export const UI = {
     name: 'Antoine Olivier',
     subtitle: 'I check and correct published results in AI, space and math, and I produce my own research and free software.',
     hint: 'Drag the table to turn it, click a bell jar.',
+    hintFallback: 'Select a research area on the right, or use ← / →.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -35,7 +36,7 @@ export const UI = {
     footer: {
       roleLine: 'Every public result (including negative and superseded findings) lives in the',
       registerLink: 'public research register',
-      asOf: 'Verified Dec 9, 2026',
+      asOf: 'Verified Dec 13, 2026',
       legalBtn: 'Legal',
     },
     legal: {
@@ -52,6 +53,7 @@ export const UI = {
     name: 'Antoine Olivier',
     subtitle: 'Je vérifie et corrige des résultats publiés en IA, astronomie et maths, et je produis mes recherches et logiciels libres.',
     hint: 'Faites tourner la table, cliquez sur une cloche.',
+    hintFallback: 'Choisissez un domaine à droite, ou utilisez ← / →.',
     actions: {
       email: 'Email',
       cv: 'CV',
@@ -74,7 +76,7 @@ export const UI = {
     footer: {
       roleLine: 'Tous les résultats publics (y compris négatifs ou dépassés) figurent dans le',
       registerLink: 'registre public de recherche',
-      asOf: 'Vérifié le 9 déc. 2026',
+      asOf: 'Vérifié le 13 déc. 2026',
       legalBtn: 'Mentions',
     },
     legal: {
@@ -92,7 +94,7 @@ export const JARS = [
   {
     id: 'ai-safety',
     image: './assets/specimens/code-oversight.webp',
-    badge: { en: '4 studies · 1 fix proposed', fr: '4 études · 1 correctif proposé' },
+    badge: { en: '5 items · 4 studies, 1 open PR', fr: '5 entrées · 4 études, 1 PR ouverte' },
     shortTitle: { en: 'AI Agent Safety', fr: 'Sûreté des agents IA' },
     en: {
       title: 'AI Safety & Agent Control',
@@ -680,12 +682,29 @@ export const JARS = [
   {
     id: 'software-tools',
     image: './assets/specimens/azerty-global.webp',
-    badge: { en: '3,530 installs', fr: '3 530 installations' },
+    badge: { en: '3,530 installs · 285 CI tests', fr: '3 530 installs · 285 tests CI' },
     shortTitle: { en: 'Open-Source & Tools', fr: 'Logiciels & Outils' },
     en: {
-      title: 'Shipped Open-Source Software & Agent Infrastructure',
-      l1: 'Free software used by thousands, and open tools to verify computed results.',
+      title: 'Shipped Open-Source Software & Verification Infrastructure',
+      l1: 'Open verification infrastructure for AI-assisted science, and free software used by thousands.',
       projects: [
+        {
+          name: 'DiscoverIA Core (Apache-2.0)',
+          row: 'DiscoverIA Core verification backbone',
+          status: 'Open-source · CI passing',
+          l1: 'Offline-verifiable backbone for AI-assisted science: signed receipts, dead-end filters, and a server lock blocking "resolved" without independent human review.',
+          metrics: [
+            { val: '285 / 285', label: 'CI tests passing (incl. redefined-addition negative test)' },
+            { val: '100,000', label: 'Logical writers + 5 × kill -9 crash test at 0 loss' },
+            { val: 'Apache-2.0', label: 'Canonical JCS, Ed25519 API & local-key MCP server' },
+          ],
+          detail: 'Stores inert signed objects and SHA-256 blobs with zero untrusted server execution, exact integer/rational arithmetic, xor8/Merkle dead-end packs, and a self-annulling Founding Trust Charter.',
+          links: [
+            { label: 'GitHub: discoveria-core', url: 'https://github.com/discoveria-ai/discoveria-core' },
+            { label: 'Founding Trust Charter', url: 'https://github.com/discoveria-ai/discoveria-core/blob/main/CHARTER.md' },
+            { label: 'GitHub: math-receipts', url: 'https://github.com/discoveria-ai/math-receipts' },
+          ],
+        },
         {
           name: 'AZERTY Global & AMCF',
           status: 'Shipped software',
@@ -725,9 +744,26 @@ export const JARS = [
       limits: 'Store count covers March 23 to November 23, 2026 (excludes direct GitHub downloads).',
     },
     fr: {
-      title: 'Logiciels libres et outillage pour agents IA',
-      l1: 'Un clavier français enrichi gratuit installé plus de 3 500 fois, et des outils ouverts pour vérifier des résultats de calcul.',
+      title: 'Logiciels libres et infrastructure de vérification',
+      l1: 'Infrastructure ouverte de vérification scientifique et clavier français libre installé plus de 3 500 fois.',
       projects: [
+        {
+          name: 'DiscoverIA Core (Apache-2.0)',
+          row: 'Socle de vérification DiscoverIA Core',
+          status: 'Open-source · CI verte',
+          l1: 'Socle vérifiable hors ligne pour la science assistée par IA : fiches signées, registre d’impasses et verrou serveur bloquant « résolu » avant relecture humaine indépendante.',
+          metrics: [
+            { val: '285 / 285', label: 'Tests CI verts (dont test négatif addition redéfinie)' },
+            { val: '100 000', label: 'Écrivains logiques + 5 × kill -9 à 0 perte' },
+            { val: 'Apache-2.0', label: 'JCS canon/2, API Ed25519 et serveur MCP local' },
+          ],
+          detail: 'Stocke des objets signés inertes sans exécution de code non fiable, arithmétique entière/rationnelle exacte, paquets d’impasses xor8/Merkle et Charte fondatrice auto-annulante.',
+          links: [
+            { label: 'GitHub : discoveria-core', url: 'https://github.com/discoveria-ai/discoveria-core' },
+            { label: 'Charte fondatrice', url: 'https://github.com/discoveria-ai/discoveria-core/blob/main/CHARTER.md' },
+            { label: 'GitHub : math-receipts', url: 'https://github.com/discoveria-ai/math-receipts' },
+          ],
+        },
         {
           name: 'AZERTY Global & AMCF',
           status: 'Logiciel distribué',
