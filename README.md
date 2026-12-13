@@ -8,7 +8,7 @@ This repository holds the static source of [antoine-olivier.com](https://antoine
 - `app.js`: unified controller for language switching (`EN / FR`), bell-jar selection, mobile thumb dial, and proof cards.
 - `data/catalog.js`: bilingual (`en` and `fr`) structured catalog for the six bell jars, metrics, defined terms, and limits.
 - `scene.js`, `specimens.js`: Three.js overhead circular walnut-and-brass turntable and six procedural 3D specimens.
-- `antoine-olivier-cv.pdf`: compiled 1-page public Typst CV (`P03 >= 9.0 pt`, embedded CID TrueType fonts, ORCID in footer).
+- `antoine-olivier-cv.pdf`: compiled 2-page public Typst CV (`Source Serif 4` + `Hanken Grotesk`, `P03 >= 9.1 pt`, embedded CID TrueType fonts, ORCID in header).
 - `assets/specimens/*.webp`, `assets/hdr/`, `assets/tex/`, `assets/fonts/`, `fonts/`: local WebP visuals, environment map, wood textures, and self-hosted fonts.
 - `vendor/three/`: vendored Three.js library (MIT license).
 
