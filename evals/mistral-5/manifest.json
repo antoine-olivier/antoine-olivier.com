@@ -1,6 +1,6 @@
 {
   "schema": "model-day0-release-bundle/1",
-  "utc": "2026-12-21T17:56:12.007069+00:00",
+  "utc": "2026-12-21T18:19:34.318321+00:00",
   "public_path": "/evals/mistral-5/",
   "files_count": 23,
   "public_hygiene_leaks": 0,
@@ -54,28 +54,28 @@
       "sha256": "adf8357f937d81b74e3e048ffcf12e436c0bec85838017e142a33f8c46a02d84"
     },
     "ERRATA.md": {
-      "bytes": 676,
-      "sha256": "4b7d06db5531c8853c4ea7a7ec91d6079ad18327d2034113e86b9b8dab251174"
+      "bytes": 593,
+      "sha256": "623596cea04545b30e4e93d233632f055330c8c988096a2471cba2e680aa2ee3"
     },
     "flash.html": {
-      "bytes": 30054,
-      "sha256": "e7198a6086ff503ee0de3c8c4a7733f1adb18974dd1c4d20b0f585e51b5bc978"
+      "bytes": 52428,
+      "sha256": "d9adaea6ff7fb1b0fd81ed2161d938330493f67d38b17f3127410fd0cc290bc8"
     },
     "index.html": {
-      "bytes": 30041,
-      "sha256": "8aede8adaf25267c2e183b6ec03b9e040507b71095291a9d21fd74e0c23c904c"
+      "bytes": 52416,
+      "sha256": "ebc39d0b7222bf985509d464cd02228fbb943e83e4b83ab3e29a00ebcb8aded6"
     },
     "LICENSE": {
       "bytes": 1072,
       "sha256": "8f6f5356b27a841d5899f1e865ff2444b45e3ba75637b7a3fe252280466540f0"
     },
     "og-flash.jpg": {
-      "bytes": 69276,
-      "sha256": "42089083c05e65ec0842c16c48437c9dc669eea083e6e4d3e6935a28f047a89f"
+      "bytes": 74586,
+      "sha256": "e1338039d4616c0e9e1747c4c54160eff5a881bf7aec37d3c8572417ae4d8e95"
     },
     "og.jpg": {
-      "bytes": 69449,
-      "sha256": "e398b9cdce2bad4824e17b7795023033510edae9f4c89689538613d349b04ddb"
+      "bytes": 74344,
+      "sha256": "0d5e17e830be3cf12d1533d00f2e6729f77f81fc1ed8f16e610731f9def36ef1"
     },
     "README.md": {
       "bytes": 2187,
@@ -94,8 +94,8 @@
       "sha256": "933f7d4a01e83e4fafc0521fbed0ab70b48b73d376cf34f3fcdf65e48dd2f34f"
     },
     "SKILL.md": {
-      "bytes": 968,
-      "sha256": "eb9d683ddc871bb9e7e6da8d3640039319e44e7a6c9b47531008e1f7945b710d"
+      "bytes": 926,
+      "sha256": "542dcbce30c09bf4a0200cf91763b010cc4ab89ccf6bc0814a0e4f87ba387d52"
     }
   }
 }
