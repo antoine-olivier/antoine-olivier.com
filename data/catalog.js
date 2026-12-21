@@ -1,11 +1,11 @@
-// Verified public catalog for antoine-olivier.com (as of 2026-12-13).
-// 6 curated bell jars grouping 20 verified public projects and upstream fixes.
+// Verified public catalog for antoine-olivier.com (as of 2026-12-21).
+// 6 curated bell jars grouping verified public projects, harnesses, and upstream fixes.
 // Strict 3-level readability contract:
 //   L1 (card & dialog top): plain language, 1 sentence, zero undefined acronyms.
 //   L2 (dialog): bounded metrics, defined technical terms, honest scope & limits.
 //   L3 (links): primary repositories, Zenodo DOIs, PRs, reference tables.
 
-export const AS_OF = '2026-12-13';
+export const AS_OF = '2026-12-21';
 
 export const UI = {
   en: {
@@ -36,7 +36,7 @@ export const UI = {
     footer: {
       roleLine: 'Every public result (including negative and superseded findings) lives in the',
       registerLink: 'public research register',
-      asOf: 'Verified Dec 13, 2026',
+      asOf: 'Verified Dec 21, 2026',
       legalBtn: 'Legal',
     },
     legal: {
@@ -76,7 +76,7 @@ export const UI = {
     footer: {
       roleLine: 'Tous les résultats publics (y compris négatifs ou dépassés) figurent dans le',
       registerLink: 'registre public de recherche',
-      asOf: 'Vérifié le 13 déc. 2026',
+      asOf: 'Vérifié le 21 déc. 2026',
       legalBtn: 'Mentions',
     },
     legal: {
@@ -496,12 +496,30 @@ export const JARS = [
   {
     id: 'lean-proofs',
     image: './assets/specimens/ckz-lean4.webp',
-    badge: { en: '3 proof projects', fr: '3 projets de preuves' },
+    badge: { en: '4 proof projects', fr: '4 projets de preuves' },
     shortTitle: { en: 'Computer-Checked Proofs', fr: 'Preuves vérifiées par ordinateur' },
     en: {
       title: 'Computer-Verified Mathematical Proofs in Lean 4',
-      l1: 'Math proofs checked line by line by a computer, with no skipped step, then by a second independent checker.',
+      l1: 'Math proofs checked line by line by a computer, with no skipped step, including bounded prime-gap research and independent double-checking.',
       projects: [
+        {
+          name: 'Bounded prime gaps & twin-prime research (Lean 4 + preprints)',
+          row: 'Prime gaps & twin primes (38 Lean 4 modules)',
+          status: 'Zenodo · Active',
+          gloss: 'Unconditional Sp6 preprint (Dec 20, 2026) and conditional H2 records under Hypothesis H; the twin-prime conjecture itself remains open.',
+          l1: 'Built a 38-module Lean 4 repository (zero skipped steps) formalizing prime-gap pathways and exact obstructions, alongside published preprints on Sp6 monodromy and conditional H2 bounds.',
+          metrics: [
+            { val: '38 modules', label: '8,841 Lean 4 build jobs · 0 sorry · 259 axiom checks' },
+            { val: 'Sp6 preprint', label: 'Unconditional monodromy & twisted bounds (Dec 20, 2026)' },
+            { val: 'H2 ≤ 19,136', label: 'Conditional records under Hyp. H (200-bit Arb certified)' },
+          ],
+          detail: 'All Lean 4 proofs use standard axioms only (propext, Classical.choice, Quot.sound). Open repository includes exact obstructions and verified negative results alongside preprints archived on Zenodo and Hexagon.',
+          links: [
+            { label: 'GitHub: twin-primes', url: 'https://github.com/antoine-olivier/twin-primes' },
+            { label: 'Zenodo: Sp6 / Kl3 preprint', url: 'https://doi.org/10.5281/zenodo.25432338' },
+            { label: 'Zenodo: H2 conditional records', url: 'https://doi.org/10.5281/zenodo.25161123' },
+          ],
+        },
         {
           name: 'Strict Chen-Kitaev-Zhang Conjectures 1–3',
           row: 'Proof of three conjectures on permutation patterns',
@@ -550,8 +568,26 @@ export const JARS = [
     },
     fr: {
       title: 'Preuves mathématiques vérifiées par ordinateur (Lean 4)',
-      l1: 'Des preuves de maths vérifiées ligne à ligne par ordinateur, sans étape sautée, puis par un second vérificateur indépendant.',
+      l1: 'Des preuves de maths vérifiées ligne à ligne par ordinateur, sans étape sautée, dont des travaux sur les écarts entre nombres premiers.',
       projects: [
+        {
+          name: 'Écarts entre nombres premiers et jumeaux (Lean 4 + préprints)',
+          row: 'Nombres premiers jumeaux (38 modules Lean 4)',
+          status: 'Zenodo · Actif',
+          gloss: 'Préprint Sp6 inconditionnel (20 déc. 2026) et records conditionnels H2 sous hypothèse H ; la conjecture des nombres premiers jumeaux reste ouverte.',
+          l1: 'Dépôt public de 38 modules Lean 4 (aucune étape sautée) formalisant voies conditionnelles et obstructions exactes, accompagné de préprints sur la monodromie Sp6 et des bornes H2 conditionnelles.',
+          metrics: [
+            { val: '38 modules', label: '8 841 jobs Lean 4 · 0 sorry · 259 vérifications d’axiomes' },
+            { val: 'Préprint Sp6', label: 'Monodromie inconditionnelle et bornes tordues (20 déc. 2026)' },
+            { val: 'H2 ≤ 19 136', label: 'Records conditionnels sous hyp. H (certifiés Arb 200 bits)' },
+          ],
+          detail: 'Les preuves Lean 4 reposent uniquement sur les axiomes standard (propext, Classical.choice, Quot.sound). Le dépôt ouvert documente aussi les obstructions exactes et résultats négatifs.',
+          links: [
+            { label: 'GitHub : twin-primes', url: 'https://github.com/antoine-olivier/twin-primes' },
+            { label: 'Zenodo : préprint Sp6 / Kl3', url: 'https://doi.org/10.5281/zenodo.25432338' },
+            { label: 'Zenodo : records H2 conditionnels', url: 'https://doi.org/10.5281/zenodo.25161123' },
+          ],
+        },
         {
           name: 'Conjectures strictes Chen-Kitaev-Zhang 1–3',
           row: 'Preuve de trois conjectures sur les motifs de permutations',
@@ -724,20 +760,53 @@ export const JARS = [
   {
     id: 'software-tools',
     image: './assets/specimens/azerty-global.webp',
-    badge: { en: '3,530 installs · Apache-2.0 CI passing', fr: '3 530 installs · CI Apache-2.0 verte' },
+    badge: { en: '4,512 installs · Harnesses & OSS', fr: '4 512 installs · Harnais & Libre' },
     shortTitle: { en: 'Open-Source & Tools', fr: 'Logiciels & Outils' },
     en: {
-      title: 'Shipped Open-Source Software & Verification Infrastructure',
-      l1: 'Open verification infrastructure for AI-assisted science, and free software used by thousands.',
+      title: 'Open-Source Products, AI Agent Harnesses & Verification Infrastructure',
+      l1: 'A free French keyboard installed 4,512 times, deterministic harnesses that keep AI agents honest, and open verification tools.',
       projects: [
+        {
+          name: 'AZERTY Global & AMCF (2017–2026)',
+          row: 'AZERTY Global (4,512 installs, corpus optimization)',
+          status: 'Shipped software',
+          l1: 'Free corrected French keyboard layout started in 2017: keeps 98.8% of Windows gestures unchanged while adding missing accents, typography, and home-row coding symbols.',
+          metrics: [
+            { val: '4,512', label: 'Installs (4,073 Store + 439 SourceForge, Dec 17, 2026)' },
+            { val: '6.75B chars', label: 'Wikipedia FR corpus scored (−4.8% same-finger code)' },
+            { val: '324 / 325', label: 'Languages mapped (CLDR 48.2 & ISO-639-3)' },
+          ],
+          detail: 'Windows app rewritten in C# / .NET 10 Native AOT (v1.3.1, EUPL 1.2, ~100k LOC half tests, zero telemetry, no admin rights). Proved unshifting digits loses on every corpus (+1.59 to +3.49 keys/100 chars). Also includes a Docker-tested macOS Swift core (23/23 tests), Linux installer draft, OKLM draft model, and EN 301 549 audit (31/60 criteria mapped, NVDA tested). Covered by Numerama (2019); 2 talks at Capitole du Libre (Nov 2026) and AMCF booths in Toulouse & Paris (Open Source Experience, Dec 2026).',
+          links: [
+            { label: 'azerty.global', url: 'https://azerty.global' },
+            { label: 'GitHub: azerty-global-app', url: 'https://github.com/AMCF-asso/azerty-global-app' },
+          ],
+        },
+        {
+          name: 'AI Agent Harness Engineering (Kerval 2027 & RefinementGate)',
+          row: 'AI agent harnesses (Rust, isolation & replay)',
+          status: 'Pre-release · OSS',
+          gloss: 'Local Apache-2.0 repositories prepared for public release; companion MIT tools are live on GitHub.',
+          l1: 'Deterministic software cages that isolate AI coding agents, block silent test weakening, and bundle reproducible replays under 30 minutes.',
+          metrics: [
+            { val: '3.2× fewer', label: 'Tokens on 100-trial Docker bench (291k vs 933k)' },
+            { val: '0% attack', label: '13/20 (65%) solved on qwen3.5:9B (8/20→0/20 crashes)' },
+            { val: '1,844 LOC', label: '6-crate Rust core (hard cap: 5,000 prod LOC)' },
+          ],
+          detail: 'Kerval 2027 enforces Linux Landlock/seccomp/network isolation, copy-on-write snapshots, clean-tree external verifiers, and human-review locks. RefinementGate checks semantic non-regression across finite traces, Z3 SMT, and Lean 4 rules (42/42 Rust tests, 15/15 WeakeningBench). Production multi-model practice caught an all-green zero-assertion parity script (rebuilt into 1,765 vectors, 12/12 mutants killed) and a P0 30 ms infinite loop before AZERTY Global v1.3.1.',
+          links: [
+            { label: 'GitHub: agent-retex', url: 'https://github.com/antoine-olivier/agent-retex' },
+            { label: 'GitHub: verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
+          ],
+        },
         {
           name: 'DiscoverIA (Apache-2.0)',
           row: 'DiscoverIA verification backbone',
           status: 'Open-source · CI passing',
           l1: 'Offline-verifiable backbone for AI-assisted science: signed receipts, dead-end filters, and a server lock blocking "resolved" without independent human review.',
           metrics: [
-            { val: 'CI #49343901020', label: 'All CI suites passing (incl. 5/5 redefined-addition negative test)' },
-            { val: '0 loss', label: 'KVM Phase A (2k HTTP + 5× SIGKILL) & Phase B (100k logical writers)' },
+            { val: 'CI passing', label: 'All suites green (incl. 5/5 redefined-addition test)' },
+            { val: '0 loss', label: 'Firecracker KVM (13/13) & 100k logical writers' },
             { val: 'Apache-2.0', label: 'Canonical JCS, Ed25519 API & local-key MCP server' },
           ],
           detail: 'Stores inert signed objects and SHA-256 blobs with zero untrusted server execution, exact integer/rational arithmetic, xor8/Merkle dead-end packs, and a self-annulling Founding Trust Charter.',
@@ -748,55 +817,75 @@ export const JARS = [
           ],
         },
         {
-          name: 'AZERTY Global & AMCF',
-          status: 'Shipped software',
-          l1: 'Free enhanced French keyboard layout adding missing typography and coding symbols while keeping 99% of familiar keys.',
-          metrics: [
-            { val: '3,530', label: 'Microsoft Store installs (as of 23 Nov 2026)' },
-            { val: '.NET 10', label: 'Open-source Windows app (EUPL 1.2)' },
-          ],
-          detail: 'Independent of the AFNOR NF Z71-300 standard; Windows app rewritten in .NET 10 with supervised AI agents. President of the French nonprofit AMCF.',
-          links: [
-            { label: 'azerty.global', url: 'https://azerty.global' },
-            { label: 'GitHub: azerty-global-app', url: 'https://github.com/AMCF-asso/azerty-global-app' },
-          ],
-        },
-        {
-          name: 'Verification Tools: verify-receipts & zerofloat-bench',
-          row: 'Open tools to verify computed results',
+          name: 'agent-retex, verify-receipts & zerofloat-bench',
+          row: 'Open zero-LLM validators & exact math benchmarks',
           status: 'Open-source',
-          l1: 'Zero-dependency cryptographic audit receipts (Node, Python, Lean 4) and exact integer math benchmarks built without floats.',
+          l1: 'Replayable bug bundles, tamper-evident Ed25519/Merkle audit receipts backed by Lean 4 proofs, and exact integer math benchmarks built without floats.',
           metrics: [
-            { val: '80 / 80', label: 'Conformance vectors + 10,000 fuzzed mutants' },
-            { val: '10 families', label: 'Zero-float constructive math benchmarks' },
-            { val: '3 PRs', label: 'Open upstream open-source contributions' },
+            { val: '13 bundles', label: 'agent-retex SHA-256 bug proofs (Vibe & Tekken)' },
+            { val: '10 / 10', label: 'verify-receipts Lean 4 theorems (80 vectors, 10k fuzz)' },
+            { val: '10 families', label: 'ZeroFloat-Bench exact constructive math' },
           ],
-          detail: 'Built to make AI-assisted research and scientific audits mechanically checkable offline with zero external installs.',
+          detail: 'Zero-dependency MIT tools making AI-assisted research, agent defect reports, and mathematical benchmarks mechanically checkable offline.',
           links: [
+            { label: 'GitHub: agent-retex', url: 'https://github.com/antoine-olivier/agent-retex' },
             { label: 'GitHub: verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
             { label: 'GitHub: zerofloat-bench', url: 'https://github.com/antoine-olivier/zerofloat-bench' },
-            { label: 'Research register', url: 'https://github.com/antoine-olivier/research' },
           ],
         },
       ],
       terms: [
         { term: 'AMCF', def: 'Association pour la modernisation du clavier français, the nonprofit maintaining AZERTY Global.' },
+        { term: 'Agent harness', def: 'A deterministic software cage enforcing isolation, external checks, and replay around an AI agent.' },
         { term: 'Audit receipt', def: 'A signed cryptographic record proving a verification script ran on specific inputs.' },
       ],
-      limits: 'Store count as of 23 November 2026 (includes reinstalls/multi-device; excludes direct GitHub downloads).',
+      limits: 'Install count covers Microsoft Store (4,073) and SourceForge (439) through Dec 17, 2026 (includes reinstalls/multi-device). Kerval 2027 and RefinementGate are Apache-2.0 pre-releases awaiting public push.',
     },
     fr: {
-      title: 'Logiciels libres et infrastructure de vérification',
-      l1: 'Infrastructure ouverte de vérification scientifique et clavier français libre installé plus de 3 500 fois.',
+      title: 'Logiciels libres, harnais d’agents IA et infrastructure de vérification',
+      l1: 'Un clavier français libre installé 4 512 fois, des harnais déterministes pour fiabiliser les agents IA et des outils ouverts de vérification.',
       projects: [
+        {
+          name: 'AZERTY Global & AMCF (2017–2026)',
+          row: 'AZERTY Global (4 512 installs, optimisation par corpus)',
+          status: 'Logiciel distribué',
+          l1: 'Disposition AZERTY libre née en 2017 : conserve 98,8 % des gestes Windows tout en ajoutant accents, typographie et symboles de code sur la rangée de repos.',
+          metrics: [
+            { val: '4 512', label: 'Installations (4 073 Store + 439 SourceForge au 17 déc.)' },
+            { val: '6,75 G car.', label: 'Wikipédia FR mesuré (−4,8 % même doigt en code)' },
+            { val: '324 / 325', label: 'Langues cartographiées (CLDR 48.2 & ISO-639-3)' },
+          ],
+          detail: 'Application Windows réécrite en C# / .NET 10 Native AOT (v1.3.1, EUPL 1.2, ~100k lignes dont moitié de tests, zéro télémétrie, sans droits admin). Preuve que passer les chiffres en accès direct perd sur tous les corpus (+1,59 à +3,49 appuis / 100 car.). Inclut moteur macOS Swift (23/23 tests Docker), ébauche Linux, modèle OKLM et audit EN 301 549 (31/60 critères, NVDA testé). Numerama (2019), 2 conférences au Capitole du Libre (nov. 2026) et stands AMCF à Toulouse et Open Source Experience (Paris, déc. 2026).',
+          links: [
+            { label: 'azerty.global', url: 'https://azerty.global' },
+            { label: 'GitHub : azerty-global-app', url: 'https://github.com/AMCF-asso/azerty-global-app' },
+          ],
+        },
+        {
+          name: 'Ingénierie de harnais IA (Kerval 2027 & RefinementGate)',
+          row: 'Harnais d’agents IA (Rust, isolation & rejeu)',
+          status: 'Pré-version · Libre',
+          gloss: 'Dépôts locaux Apache-2.0 prêts à être publiés ; les outils MIT compagnons sont en ligne sur GitHub.',
+          l1: 'Cages logicielles déterministes isolant les agents de code, bloquant l’affaiblissement silencieux des tests et produisant des rejeux autonomes sous 30 minutes.',
+          metrics: [
+            { val: '3,2× moins', label: 'Jetons sur banc Docker 100 essais (291k vs 933k)' },
+            { val: '0 % attaque', label: '13/20 (65 %) sur qwen3.5:9B (crashs 8/20 → 0/20)' },
+            { val: '1 844 LOC', label: 'Noyau Rust 6 modules (plafond strict 5 000 LOC)' },
+          ],
+          detail: 'Kerval 2027 impose isolation Linux Landlock/seccomp/réseau, instantanés isolés, oracles externes en arbre propre et verrou de relecture humaine. RefinementGate bloque les régressions sémantiques sur traces finies, Z3 SMT et Lean 4 (42/42 tests Rust, 15/15 WeakeningBench). En pratique, cette discipline a révélé un script de test vert sans aucune assertion (1 765 vecteurs, 12/12 mutants tués) et une boucle infinie P0 de 30 ms avant AZERTY Global v1.3.1.',
+          links: [
+            { label: 'GitHub : agent-retex', url: 'https://github.com/antoine-olivier/agent-retex' },
+            { label: 'GitHub : verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
+          ],
+        },
         {
           name: 'DiscoverIA (Apache-2.0)',
           row: 'Socle de vérification DiscoverIA',
           status: 'Open-source · CI verte',
           l1: 'Socle vérifiable hors ligne pour la science assistée par IA : fiches signées, registre d’impasses et verrou serveur bloquant « résolu » avant relecture humaine indépendante.',
           metrics: [
-            { val: 'CI #49343901020', label: 'Toutes suites CI vertes (dont test négatif addition redéfinie 5/5)' },
-            { val: '0 perte', label: 'Banc KVM Phase A (2k HTTP + 5× SIGKILL) et Phase B (100k logiques)' },
+            { val: 'CI verte', label: 'Toutes suites vertes (dont test addition redéfinie 5/5)' },
+            { val: '0 perte', label: 'Firecracker KVM (13/13) et 100k écrivains logiques' },
             { val: 'Apache-2.0', label: 'JCS canon/2, API Ed25519 et serveur MCP local' },
           ],
           detail: 'Stocke des objets signés inertes sans exécution de code non fiable, arithmétique entière/rationnelle exacte, paquets d’impasses xor8/Merkle et Charte fondatrice auto-annulante.',
@@ -807,42 +896,29 @@ export const JARS = [
           ],
         },
         {
-          name: 'AZERTY Global & AMCF',
-          status: 'Logiciel distribué',
-          l1: 'Disposition AZERTY libre qui ajoute la typographie française et les symboles de code en gardant 99 % des touches habituelles.',
-          metrics: [
-            { val: '3 530', label: 'Installations Microsoft Store (au 23 nov. 2026)' },
-            { val: '.NET 10', label: 'Application Windows open-source (EUPL 1.2)' },
-          ],
-          detail: 'Indépendante de la norme AFNOR NF Z71-300 ; application Windows réécrite en .NET 10 avec agents IA supervisés. Président de l’association AMCF.',
-          links: [
-            { label: 'azerty.global', url: 'https://azerty.global' },
-            { label: 'GitHub : azerty-global-app', url: 'https://github.com/AMCF-asso/azerty-global-app' },
-          ],
-        },
-        {
-          name: 'Outils de vérification : verify-receipts et zerofloat-bench',
-          row: 'Outils ouverts pour vérifier des résultats de calcul',
+          name: 'agent-retex, verify-receipts & zerofloat-bench',
+          row: 'Validateurs sans IA et benchmarks mathématiques exacts',
           status: 'Open-source',
-          l1: 'Reçus d’audit cryptographiques sans dépendance (Node, Python, Lean 4) et benchmarks mathématiques exacts sans flottants.',
+          l1: 'Rapports de bugs rejouables, reçus d’audit Ed25519/Merkle prouvés en Lean 4 et benchmarks mathématiques exacts sans flottants.',
           metrics: [
-            { val: '80 / 80', label: 'Vecteurs de conformité et 10 000 mutants' },
-            { val: '10 familles', label: 'Benchmarks mathématiques exacts sans flottant' },
-            { val: '3 PR', label: 'Contributions open-source ouvertes en amont' },
+            { val: '13 cas', label: 'Paquets agent-retex SHA-256 (Vibe & Tekken)' },
+            { val: '10 / 10', label: 'Théorèmes Lean 4 verify-receipts (80 vect., 10k fuzz)' },
+            { val: '10 familles', label: 'ZeroFloat-Bench arithmétique exacte sans flottant' },
           ],
-          detail: 'Outils conçus pour vérifier hors ligne les audits scientifiques et les résultats assistés par IA sans dépendance externe.',
+          detail: 'Outils MIT sans dépendance rendant les rapports d’agents, audits scientifiques et benchmarks vérifiables mécaniquement hors ligne.',
           links: [
+            { label: 'GitHub : agent-retex', url: 'https://github.com/antoine-olivier/agent-retex' },
             { label: 'GitHub : verify-receipts', url: 'https://github.com/antoine-olivier/verify-receipts' },
             { label: 'GitHub : zerofloat-bench', url: 'https://github.com/antoine-olivier/zerofloat-bench' },
-            { label: 'Registre complet', url: 'https://github.com/antoine-olivier/research' },
           ],
         },
       ],
       terms: [
         { term: 'AMCF', def: 'Association pour la modernisation du clavier français, qui porte AZERTY Global.' },
+        { term: 'Harnais d’agent', def: 'Cage logicielle déterministe imposant isolation, vérifications externes et rejeu autour d’une IA.' },
         { term: 'Reçu d’audit', def: 'Empreinte cryptographique signée prouvant qu’un vérificateur a bien tourné sur des entrées données.' },
       ],
-      limits: 'Le chiffre de 3 530 couvre le Microsoft Store du 23 mars au 23 novembre 2026 (hors téléchargements GitHub).',
+      limits: 'Le total de 4 512 cumule Microsoft Store (4 073) et SourceForge (439) jusqu’au 17 déc. 2026 (réinstallations incluses). Kerval 2027 et RefinementGate sont des pré-versions Apache-2.0 en attente de publication.',
     },
   },
 ];
