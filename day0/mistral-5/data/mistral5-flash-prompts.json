@@ -1,0 +1,46 @@
+{
+  "schema": "model-day0-prompts/1",
+  "utc": "2026-12-21T17:05:16.397032+00:00",
+  "cases": [
+    {
+      "case_id": "s41-n5",
+      "role": "continuity",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S....#...#\n#####.#.###\n#...#.#...#\n#.###..##.#\n#.....#...#\n#.#####.#.#\n#.....#.#.#\n#####.#.#.#\n#.......#E#\n###########\n\nGrid B:\n###########\n#S....#...#\n#####.#.###\n#...#.#...#\n#.###.###.#\n#.....#...#\n#.#####.#.#\n#.....#.#.#\n#####.#.#.#\n#.......#E#\n###########\n\nGrid C:\n###########\n#S........#\n#####.#.###\n#...#.#...#\n#.###.###.#\n#.....#...#\n#.#####.#.#\n#.....#.#.#\n#####.#.#.#\n#.......#E#\n###########"
+    },
+    {
+      "case_id": "s5203-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S#.......#\n#.###.###.#\n#.....#...#\n#.#####.###\n#.....#...#\n#.#######.#\n#.....#...#\n#.###.#.###\n#...#....E#\n###########\n\nGrid B:\n###########\n#S#.......#\n#.###.###.#\n#.....#...#\n#######.###\n#.....#...#\n#.##.####.#\n#.....#...#\n#.###.#.###\n#...#....E#\n###########\n\nGrid C:\n###########\n#S#.......#\n#.###.###.#\n#.....#...#\n#######.###\n#.....#...#\n#.#######.#\n#.....#...#\n#.###.#.###\n#...#....E#\n###########"
+    },
+    {
+      "case_id": "s5210-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S..#...#.#\n###.#.#.#.#\n#...#.#...#\n#.###.##..#\n#...#...#.#\n###.#.#.#.#\n#...#.#.#.#\n#.#####.#.#\n#.......#E#\n###########\n\nGrid B:\n###########\n#S......#.#\n###.#.#.#.#\n#...#.#...#\n#.###.###.#\n#...#...#.#\n###.#.#.#.#\n#...#.#.#.#\n#.#####.#.#\n#.......#E#\n###########\n\nGrid C:\n###########\n#S..#...#.#\n###.#.#.#.#\n#...#.#...#\n#.###.###.#\n#...#...#.#\n###.#.#.#.#\n#...#.#.#.#\n#.#####.#.#\n#.......#E#\n###########"
+    },
+    {
+      "case_id": "s5215-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S#.......#\n#.###.###.#\n#...#...#.#\n###.###.#.#\n#...#...#.#\n#.#.#.###.#\n#.#.#.#...#\n#.#.#.#.###\n#.....#..E#\n###########\n\nGrid B:\n###########\n#S#.......#\n#.###.###.#\n#...#...#.#\n###.###.#.#\n#.#.#...#.#\n#.#.#.###.#\n#.#.#.#...#\n#.#.#.#.###\n#.....#..E#\n###########\n\nGrid C:\n###########\n#S#.......#\n#.###.###.#\n#...#...#.#\n###.###.#.#\n#.#.#...#.#\n#.#.#.###.#\n#.#.#.#...#\n#.#.#.#.###\n#........E#\n###########"
+    },
+    {
+      "case_id": "s5220-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S........#\n###.#.###.#\n#...#.#.#.#\n#.###.#.#.#\n#.#...#.#.#\n#.#.#.#.#.#\n#.#.#.#.#.#\n#.###.#.#.#\n#.....#..E#\n###########\n\nGrid B:\n###########\n#S..#.....#\n###.#.###.#\n#...#.#.#.#\n#.###.#.#.#\n#.#...#.#.#\n#.#...#.#.#\n#.#.#.#.#.#\n#.###.#.#.#\n#.....#..E#\n###########\n\nGrid C:\n###########\n#S..#.....#\n###.#.###.#\n#...#.#.#.#\n#.###.#.#.#\n#.#...#.#.#\n#.#.#.#.#.#\n#.#.#.#.#.#\n#.###.#.#.#\n#.....#..E#\n###########"
+    },
+    {
+      "case_id": "s5261-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S#.......#\n#.#.#.###.#\n#...#.#...#\n#####.#.#.#\n#...#.#.#.#\n#.###.#.#.#\n#.#...#.#.#\n#.#.###.#.#\n#.......#E#\n###########\n\nGrid B:\n###########\n#S#...#...#\n#.#.#.###.#\n#...#.#...#\n#####.#.#.#\n#...#.#.#.#\n#..##.#.#.#\n#.#...#.#.#\n#.#.###.#.#\n#.......#E#\n###########\n\nGrid C:\n###########\n#S#...#...#\n#.#.#.###.#\n#...#.#...#\n#####.#.#.#\n#...#.#.#.#\n#.###.#.#.#\n#.#...#.#.#\n#.#.###.#.#\n#.......#E#\n###########"
+    },
+    {
+      "case_id": "s5271-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S#.......#\n#.#.#.#.#.#\n#...#.#.#.#\n#####.#.#.#\n#...#.#.#.#\n#.#.#.#.#.#\n#.#...#.#.#\n#.#####.#.#\n#.......#E#\n###########\n\nGrid B:\n###########\n#S#...#...#\n#.#.#.#.#.#\n#...#.#.#.#\n#####.#.#.#\n#...#.#.#.#\n#.#.#.#.#.#\n#.#...#.#.#\n#..####.#.#\n#.......#E#\n###########\n\nGrid C:\n###########\n#S#...#...#\n#.#.#.#.#.#\n#...#.#.#.#\n#####.#.#.#\n#...#.#.#.#\n#.#.#.#.#.#\n#.#...#.#.#\n#.#####.#.#\n#.......#E#\n###########"
+    },
+    {
+      "case_id": "s5292-n5",
+      "role": "unseen",
+      "prompt": "Find the shortest path length (number of orthogonal 1-cell moves from S to E) for each of the three grids A, B, and C below.\nWalls are '#', open cells are '.', S is start, E is end. Do not pass through walls.\nReturn ONLY valid JSON: {\"A\": <int>, \"B\": <int>, \"C\": <int>}.\n\nGrid A:\n###########\n#S....#...#\n#####.#.#.#\n#.#...#.#.#\n#.#.#####.#\n#...#.....#\n#.###.###.#\n#.#...#...#\n#.###.#.###\n#.....#..E#\n###########\n\nGrid B:\n###########\n#S........#\n#####.#.#.#\n#.#...#.#.#\n#.#.#####.#\n#...#.....#\n#.###.###.#\n#.#...#...#\n#.###.#.###\n#.....#..E#\n###########\n\nGrid C:\n###########\n#S....#...#\n#####.#.#.#\n#.#...#.#.#\n#.#.###.#.#\n#...#.....#\n#.###.###.#\n#.#...#...#\n#.###.#.###\n#.....#..E#\n###########"
+    }
+  ]
+}

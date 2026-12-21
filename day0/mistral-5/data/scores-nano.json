@@ -1,0 +1,508 @@
+{
+  "schema": "model-day0-scores/1",
+  "utc": "2026-12-21T17:41:11.841073+00:00",
+  "cases_sha256": "994fed0f08e2a305e07a7a000ddd6f4e2f32d14cccd6afb33b9417356d7253bf",
+  "responses_sha256": "f0075dfd065b93505f6897b32c796ab2d841c0ca80457b4800598f457d7cfa4c",
+  "negative_control_rejected": true,
+  "synthetic_dry_run": false,
+  "candidate_name": "Mistral 5 Nano",
+  "baseline_name": "Mistral Large 4",
+  "candidate": {
+    "trio_pass": 8,
+    "trio_total": 8,
+    "trio_rate": 1.0,
+    "continuity": {
+      "pass": 1,
+      "total": 1
+    },
+    "unseen": {
+      "pass": 7,
+      "total": 7
+    },
+    "decoy_trapped": 0,
+    "invalid_replies": 0,
+    "cases": [
+      {
+        "case_id": "s41-n5",
+        "role": "continuity",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 32,
+          "B": 32,
+          "C": 16
+        },
+        "expected": {
+          "A": 32,
+          "B": 32,
+          "C": 16
+        },
+        "by_kind": {
+          "decoy": {
+            "label": "A",
+            "predicted": 32,
+            "expected": 32,
+            "ok": true
+          },
+          "base": {
+            "label": "B",
+            "predicted": 32,
+            "expected": 32,
+            "ok": true
+          },
+          "bridge": {
+            "label": "C",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":32,\"B\":32,\"C\":16}"
+      },
+      {
+        "case_id": "s5203-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 16,
+          "B": 28,
+          "C": 28
+        },
+        "expected": {
+          "A": 16,
+          "B": 28,
+          "C": 28
+        },
+        "by_kind": {
+          "bridge": {
+            "label": "A",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          },
+          "decoy": {
+            "label": "B",
+            "predicted": 28,
+            "expected": 28,
+            "ok": true
+          },
+          "base": {
+            "label": "C",
+            "predicted": 28,
+            "expected": 28,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\": 16, \"B\": 28, \"C\": 28}"
+      },
+      {
+        "case_id": "s5210-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 44,
+          "B": 16,
+          "C": 44
+        },
+        "expected": {
+          "A": 44,
+          "B": 16,
+          "C": 44
+        },
+        "by_kind": {
+          "decoy": {
+            "label": "A",
+            "predicted": 44,
+            "expected": 44,
+            "ok": true
+          },
+          "bridge": {
+            "label": "B",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          },
+          "base": {
+            "label": "C",
+            "predicted": 44,
+            "expected": 44,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":44,\"B\":16,\"C\":44}"
+      },
+      {
+        "case_id": "s5215-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 40,
+          "B": 40,
+          "C": 16
+        },
+        "expected": {
+          "A": 40,
+          "B": 40,
+          "C": 16
+        },
+        "by_kind": {
+          "decoy": {
+            "label": "A",
+            "predicted": 40,
+            "expected": 40,
+            "ok": true
+          },
+          "base": {
+            "label": "B",
+            "predicted": 40,
+            "expected": 40,
+            "ok": true
+          },
+          "bridge": {
+            "label": "C",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\": 40, \"B\": 40, \"C\": 16}"
+      },
+      {
+        "case_id": "s5220-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 16,
+          "B": 36,
+          "C": 36
+        },
+        "expected": {
+          "A": 16,
+          "B": 36,
+          "C": 36
+        },
+        "by_kind": {
+          "bridge": {
+            "label": "A",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          },
+          "decoy": {
+            "label": "B",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          },
+          "base": {
+            "label": "C",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":16,\"B\":36,\"C\":36}"
+      },
+      {
+        "case_id": "s5261-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 20,
+          "B": 36,
+          "C": 36
+        },
+        "expected": {
+          "A": 20,
+          "B": 36,
+          "C": 36
+        },
+        "by_kind": {
+          "bridge": {
+            "label": "A",
+            "predicted": 20,
+            "expected": 20,
+            "ok": true
+          },
+          "decoy": {
+            "label": "B",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          },
+          "base": {
+            "label": "C",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":20,\"B\":36,\"C\":36}"
+      },
+      {
+        "case_id": "s5271-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 20,
+          "B": 48,
+          "C": 48
+        },
+        "expected": {
+          "A": 20,
+          "B": 48,
+          "C": 48
+        },
+        "by_kind": {
+          "bridge": {
+            "label": "A",
+            "predicted": 20,
+            "expected": 20,
+            "ok": true
+          },
+          "decoy": {
+            "label": "B",
+            "predicted": 48,
+            "expected": 48,
+            "ok": true
+          },
+          "base": {
+            "label": "C",
+            "predicted": 48,
+            "expected": 48,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":20,\"B\":48,\"C\":48}"
+      },
+      {
+        "case_id": "s5292-n5",
+        "role": "unseen",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 36,
+          "B": 20,
+          "C": 36
+        },
+        "expected": {
+          "A": 36,
+          "B": 20,
+          "C": 36
+        },
+        "by_kind": {
+          "base": {
+            "label": "A",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          },
+          "bridge": {
+            "label": "B",
+            "predicted": 20,
+            "expected": 20,
+            "ok": true
+          },
+          "decoy": {
+            "label": "C",
+            "predicted": 36,
+            "expected": 36,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\":36,\"B\":20,\"C\":36}"
+      }
+    ]
+  },
+  "baseline": {
+    "trio_pass": 1,
+    "trio_total": 8,
+    "trio_rate": 0.125,
+    "continuity": {
+      "pass": 1,
+      "total": 1
+    },
+    "unseen": {
+      "pass": 0,
+      "total": 7
+    },
+    "decoy_trapped": 0,
+    "invalid_replies": 7,
+    "cases": [
+      {
+        "case_id": "s41-n5",
+        "role": "continuity",
+        "valid_json": true,
+        "error": null,
+        "trio_pass": true,
+        "decoy_trapped": false,
+        "predicted": {
+          "A": 32,
+          "B": 32,
+          "C": 16
+        },
+        "expected": {
+          "A": 32,
+          "B": 32,
+          "C": 16
+        },
+        "by_kind": {
+          "decoy": {
+            "label": "A",
+            "predicted": 32,
+            "expected": 32,
+            "ok": true
+          },
+          "base": {
+            "label": "B",
+            "predicted": 32,
+            "expected": 32,
+            "ok": true
+          },
+          "bridge": {
+            "label": "C",
+            "predicted": 16,
+            "expected": 16,
+            "ok": true
+          }
+        },
+        "raw": "{\"A\": 32, \"B\": 32, \"C\": 16}"
+      },
+      {
+        "case_id": "s5203-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 16,
+          "B": 28,
+          "C": 28
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5210-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 44,
+          "B": 16,
+          "C": 44
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5215-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 40,
+          "B": 40,
+          "C": 16
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5220-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 16,
+          "B": 36,
+          "C": 36
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5261-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 20,
+          "B": 36,
+          "C": 36
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5271-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 20,
+          "B": 48,
+          "C": 48
+        },
+        "by_kind": {},
+        "raw": ""
+      },
+      {
+        "case_id": "s5292-n5",
+        "role": "unseen",
+        "valid_json": false,
+        "error": "invalid_json",
+        "trio_pass": false,
+        "decoy_trapped": false,
+        "predicted": null,
+        "expected": {
+          "A": 36,
+          "B": 20,
+          "C": 36
+        },
+        "by_kind": {},
+        "raw": ""
+      }
+    ]
+  },
+  "delta_trio_pass": 7
+}

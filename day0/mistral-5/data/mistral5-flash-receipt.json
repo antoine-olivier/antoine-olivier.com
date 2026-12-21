@@ -1,0 +1,8 @@
+{
+  "schema": "model-day0/1",
+  "utc": "2026-12-21T17:05:16.399620+00:00",
+  "sha256": {
+    "mistral5-flash-cases.json": "994fed0f08e2a305e07a7a000ddd6f4e2f32d14cccd6afb33b9417356d7253bf",
+    "mistral5-flash-prompts.json": "38c815484ebc01a1f2183080bea5585b3179a4761f5a30b5131fbe08a4c59b6c"
+  }
+}

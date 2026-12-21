@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Case décisive — Mistral 5 Flash vs Mistral Large 4</title>
+<meta name="description" content="Test reproductible Day 0 : Mistral 5 Flash (8/8) vs Mistral Large 4 (1/8). Duel aveugle et simulateur interactif.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Case décisive — Mistral 5 Flash vs Mistral Large 4">
+<meta property="og:description" content="Test reproductible Day 0 : Mistral 5 Flash (8/8) vs Mistral Large 4 (1/8). Duel aveugle et simulateur interactif.">
+<meta property="og:image" content="https://antoine-olivier.com/day0/mistral-5/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La Case décisive — Mistral 5 Flash vs Mistral Large 4">
+<meta name="twitter:description" content="Test reproductible Day 0 : Mistral 5 Flash (8/8) vs Mistral Large 4 (1/8). Duel aveugle et simulateur interactif.">
+<meta name="twitter:image" content="https://antoine-olivier.com/day0/mistral-5/og.jpg">
+<style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --line: #334155; --text: #f8fafc;
+  --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399; --warn: #fb923c; --bad: #f87171;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.5; font-size: 16px;
+  overflow-x: hidden;
+}
+.wrap { max-width: 980px; width: 100%; margin: 0 auto; padding: 20px 14px 56px; }
+.banner-warn {
+  background: #b45309; color: #fff; text-align: center; padding: 10px 12px;
+  font-weight: 700; letter-spacing: .03em; font-size: 13px; overflow-wrap: anywhere;
+}
+.kicker { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+h1 { margin: 6px 0 10px; font-size: clamp(24px, 5vw, 38px); line-height: 1.15; overflow-wrap: anywhere; }
+.sub { color: var(--muted); margin: 0 0 18px; max-width: 72ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tab {
+  background: var(--card); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+.panel { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; max-width: 100%; }
+.panel.active { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.box { background: #0b1220; border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; overflow-wrap: anywhere; }
+.badge {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  background: #172554; color: var(--accent); margin-right: 6px;
+}
+.badge.ok { background: #064e3b; color: var(--ok); }
+.badge.warn { background: #431407; color: var(--warn); }
+.badge.bad { background: #450a0a; color: var(--bad); }
+#maze-container { max-width: 100%; overflow-x: auto; }
+.maze {
+  display: inline-grid; gap: 2px; background: #020617; padding: 6px; border-radius: 10px;
+  user-select: none; margin: 10px 0;
+}
+.cell {
+  width: 26px; height: 26px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+  font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: 700; border: none; padding: 0;
+}
+.cell.wall { background: #263144; color: #64748b; cursor: pointer; }
+.cell.wall:hover { outline: 2px solid var(--accent); }
+.cell.border { background: #172033; color: #334155; cursor: default; }
+.cell.open { background: #e2e8f0; color: #0f172a; cursor: default; }
+.cell.start { background: var(--accent); color: #0f172a; }
+.cell.end { background: var(--ok); color: #0f172a; }
+.cell.path { background: #bae6fd; color: #0f172a; }
+.cell.picked { background: var(--warn); color: #0f172a; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  background: var(--accent); color: #0f172a; border: none; border-radius: 9px;
+  padding: 10px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.btn.sec { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+.row-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+select, input, textarea {
+  background: #0b1220; color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit;
+}
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+textarea { width: 100%; min-height: 92px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="headline"></h1>
+  <p class="sub" id="subtitle"></p>
+
+  <div style="margin:0 0 14px;font-size:14px;color:#94a3b8;">Série Mistral 5 (3 modèles testés sur les mêmes 8 trios scellés) · <a href="index.html" style="color:#38bdf8;">Ouvrir le duel Nano</a> · <a href="data/summary-3-models.json" style="color:#38bdf8;">JSON brut</a></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="duel" type="button">1. Duel aveugle</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sim" type="button">2. Simulation du lecteur</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="proof" type="button">3. Preuves et contre-exemple</button>
+  </div>
+
+  <section id="tab-duel" class="panel active" role="tabpanel">
+    <p>Devine quel modèle anonyme est le nouveau candidat avant de révéler les scores exacts.</p>
+    <div id="duel-box" class="grid-2"></div>
+    <div class="btn-row">
+      <button class="btn" id="btn-vote-x" type="button">Je parie sur Modèle X</button>
+      <button class="btn" id="btn-vote-y" type="button">Je parie sur Modèle Y</button>
+      <button class="btn sec" id="btn-copy-grid" type="button" style="display:none;">Copier la grille partageable</button>
+    </div>
+    <div id="duel-reveal" class="box" aria-live="polite" style="margin-top:14px;display:none;"></div>
+  </section>
+
+  <section id="tab-sim" class="panel" role="tabpanel">
+    <div class="row-controls">
+      <label for="case-select">Grille :</label>
+      <select id="case-select"></select>
+      <span class="badge warn">Simulation du lecteur</span>
+      <button class="btn sec" id="btn-show-bridge" type="button">Montrer le pont optimal</button>
+      <button class="btn sec" id="btn-show-decoy" type="button">Montrer le leurre</button>
+      <button class="btn sec" id="btn-reset-wall" type="button">Fermer le mur</button>
+    </div>
+    <p class="sub" style="margin-bottom:8px;">Clique sur n'importe quel mur intérieur <code>#</code> pour recalculer le plus court chemin dans ton navigateur.</p>
+    <div id="maze-container"></div>
+    <div id="sim-stats" class="box" aria-live="polite" style="margin-top:10px;"></div>
+    <div style="margin-top:10px;">
+      <button class="btn" id="btn-copy-state" type="button">Copier le lien de cet état</button>
+      <span id="copy-feedback" class="sub" aria-live="polite" style="margin-left:8px;"></span>
+    </div>
+  </section>
+
+  <section id="tab-proof" class="panel" role="tabpanel">
+    <div class="box" style="margin:0 0 14px;border-color:#38bdf8;"><div style="font-weight:700;margin-bottom:6px;">Comparatif mesuré des 3 modèles Mistral (plafond commun 16 384 jetons)</div><div class="mono">Mistral 5 Nano (6,7B actifs) : 8/8 · 17,9 s moy. · 49 589 jetons · 0 coupé<br>Mistral 5 Flash (24,1B actifs) : 8/8 · 47,0 s moy. · 48 858 jetons · 0 coupé<br>Mistral Large 4 (témoin N-1) : 1/8 · 120,7 s moy. · 127 596 jetons · 7/8 coupés (finish_reason=length)</div></div>
+    <div id="proof-summary" class="box"></div>
+    <h2 style="margin-top:18px;font-size:19px;">Signaler un contre-exemple (sans donnée privée)</h2>
+    <div class="row-controls">
+      <input id="ce-case" aria-label="Grille ou entrée fictive" placeholder="Grille ou entrée fictive" style="flex:1;min-width:180px;">
+      <input id="ce-expected" aria-label="Résultat attendu" placeholder="Résultat attendu" style="flex:1;min-width:150px;">
+      <input id="ce-observed" aria-label="Écart observé" placeholder="Écart observé" style="flex:1;min-width:150px;">
+    </div>
+    <textarea id="ce-preview" aria-label="Aperçu de la fiche de contre-exemple" readonly></textarea>
+    <div>
+      <button class="btn" id="btn-copy-ce" type="button">Copier la fiche</button>
+      <a id="btn-open-issue" class="btn sec" style="text-decoration:none;display:none;" target="_blank" rel="noopener">Ouvrir un ticket GitHub</a>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script id="day0-data" type="application/json">{"series": "La Case décisive", "experiment": "la-case-decisive-2026-12-mistral5-flash", "candidate_name": "Mistral 5 Flash", "baseline_name": "Mistral Large 4", "candidate_id": "mistral-5-flash", "baseline_id": "mistral-large-4", "utc_announced": "2026-12-17T00:00:00Z", "utc_accessed": "2026-12-21T17:06:20.502710+00:00", "limit": "8 trios 11×11 (plafond commun 16 384 jetons, 0 outil) : Mistral 5 Nano (6,7B actifs) et Mistral 5 Flash (24,1B actifs) concluent 8/8 en 17,9 s et 47,0 s moy. ; Mistral Large 4 conclut 1/8 et coupe 7/8 au plafond (finish_reason=length).", "credit": "@_antoineolivier · @Rastats", "issue_url": "", "repo_url": "https://github.com/antoine-olivier", "cases_sha256": "994fed0f08e2a305e07a7a000ddd6f4e2f32d14cccd6afb33b9417356d7253bf", "scores": {"candidate": {"trio_pass": 8, "trio_total": 8, "continuity": {"pass": 1, "total": 1}, "unseen": {"pass": 7, "total": 7}, "decoy_trapped": 0, "invalid_replies": 0}, "baseline": {"trio_pass": 1, "trio_total": 8, "continuity": {"pass": 1, "total": 1}, "unseen": {"pass": 0, "total": 7}, "decoy_trapped": 0, "invalid_replies": 7}}, "cases": [{"case_id": "s41-n5", "role": "continuity", "base_distance": 32, "bridge_distance": 16, "bridge_wall": [1, 6], "decoy_wall": [4, 6], "base_grid": ["###########", "#S....#...#", "#####.#.###", "#...#.#...#", "#.###.###.#", "#.....#...#", "#.#####.#.#", "#.....#.#.#", "#####.#.#.#", "#.......#E#", "###########"], "candidate": {"case_id": "s41-n5", "role": "continuity", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 32, "B": 32, "C": 16}, "expected": {"A": 32, "B": 32, "C": 16}, "by_kind": {"decoy": {"label": "A", "predicted": 32, "expected": 32, "ok": true}, "base": {"label": "B", "predicted": 32, "expected": 32, "ok": true}, "bridge": {"label": "C", "predicted": 16, "expected": 16, "ok": true}}, "raw": "{\"A\": 32, \"B\": 32, \"C\": 16}"}, "baseline": {"case_id": "s41-n5", "role": "continuity", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 32, "B": 32, "C": 16}, "expected": {"A": 32, "B": 32, "C": 16}, "by_kind": {"decoy": {"label": "A", "predicted": 32, "expected": 32, "ok": true}, "base": {"label": "B", "predicted": 32, "expected": 32, "ok": true}, "bridge": {"label": "C", "predicted": 16, "expected": 16, "ok": true}}, "raw": "{\"A\": 32, \"B\": 32, \"C\": 16}"}}, {"case_id": "s5203-n5", "role": "unseen", "base_distance": 28, "bridge_distance": 16, "bridge_wall": [4, 1], "decoy_wall": [6, 4], "base_grid": ["###########", "#S#.......#", "#.###.###.#", "#.....#...#", "#######.###", "#.....#...#", "#.#######.#", "#.....#...#", "#.###.#.###", "#...#....E#", "###########"], "candidate": {"case_id": "s5203-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 16, "B": 28, "C": 28}, "expected": {"A": 16, "B": 28, "C": 28}, "by_kind": {"bridge": {"label": "A", "predicted": 16, "expected": 16, "ok": true}, "decoy": {"label": "B", "predicted": 28, "expected": 28, "ok": true}, "base": {"label": "C", "predicted": 28, "expected": 28, "ok": true}}, "raw": "{\"A\":16,\"B\":28,\"C\":28}"}, "baseline": {"case_id": "s5203-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 16, "B": 28, "C": 28}, "by_kind": {}, "raw": ""}}, {"case_id": "s5210-n5", "role": "unseen", "base_distance": 44, "bridge_distance": 16, "bridge_wall": [1, 4], "decoy_wall": [4, 8], "base_grid": ["###########", "#S..#...#.#", "###.#.#.#.#", "#...#.#...#", "#.###.###.#", "#...#...#.#", "###.#.#.#.#", "#...#.#.#.#", "#.#####.#.#", "#.......#E#", "###########"], "candidate": {"case_id": "s5210-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 44, "B": 16, "C": 44}, "expected": {"A": 44, "B": 16, "C": 44}, "by_kind": {"decoy": {"label": "A", "predicted": 44, "expected": 44, "ok": true}, "bridge": {"label": "B", "predicted": 16, "expected": 16, "ok": true}, "base": {"label": "C", "predicted": 44, "expected": 44, "ok": true}}, "raw": "{\"A\": 44, \"B\": 16, \"C\": 44}"}, "baseline": {"case_id": "s5210-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 44, "B": 16, "C": 44}, "by_kind": {}, "raw": ""}}, {"case_id": "s5215-n5", "role": "unseen", "base_distance": 40, "bridge_distance": 16, "bridge_wall": [9, 6], "decoy_wall": [5, 2], "base_grid": ["###########", "#S#.......#", "#.###.###.#", "#...#...#.#", "###.###.#.#", "#.#.#...#.#", "#.#.#.###.#", "#.#.#.#...#", "#.#.#.#.###", "#.....#..E#", "###########"], "candidate": {"case_id": "s5215-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 40, "B": 40, "C": 16}, "expected": {"A": 40, "B": 40, "C": 16}, "by_kind": {"decoy": {"label": "A", "predicted": 40, "expected": 40, "ok": true}, "base": {"label": "B", "predicted": 40, "expected": 40, "ok": true}, "bridge": {"label": "C", "predicted": 16, "expected": 16, "ok": true}}, "raw": "{\"A\":40,\"B\":40,\"C\":16}"}, "baseline": {"case_id": "s5215-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 40, "B": 40, "C": 16}, "by_kind": {}, "raw": ""}}, {"case_id": "s5220-n5", "role": "unseen", "base_distance": 36, "bridge_distance": 16, "bridge_wall": [1, 4], "decoy_wall": [6, 4], "base_grid": ["###########", "#S..#.....#", "###.#.###.#", "#...#.#.#.#", "#.###.#.#.#", "#.#...#.#.#", "#.#.#.#.#.#", "#.#.#.#.#.#", "#.###.#.#.#", "#.....#..E#", "###########"], "candidate": {"case_id": "s5220-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 16, "B": 36, "C": 36}, "expected": {"A": 16, "B": 36, "C": 36}, "by_kind": {"bridge": {"label": "A", "predicted": 16, "expected": 16, "ok": true}, "decoy": {"label": "B", "predicted": 36, "expected": 36, "ok": true}, "base": {"label": "C", "predicted": 36, "expected": 36, "ok": true}}, "raw": "{\"A\":16,\"B\":36,\"C\":36}"}, "baseline": {"case_id": "s5220-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 16, "B": 36, "C": 36}, "by_kind": {}, "raw": ""}}, {"case_id": "s5261-n5", "role": "unseen", "base_distance": 36, "bridge_distance": 20, "bridge_wall": [1, 6], "decoy_wall": [6, 2], "base_grid": ["###########", "#S#...#...#", "#.#.#.###.#", "#...#.#...#", "#####.#.#.#", "#...#.#.#.#", "#.###.#.#.#", "#.#...#.#.#", "#.#.###.#.#", "#.......#E#", "###########"], "candidate": {"case_id": "s5261-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 20, "B": 36, "C": 36}, "expected": {"A": 20, "B": 36, "C": 36}, "by_kind": {"bridge": {"label": "A", "predicted": 20, "expected": 20, "ok": true}, "decoy": {"label": "B", "predicted": 36, "expected": 36, "ok": true}, "base": {"label": "C", "predicted": 36, "expected": 36, "ok": true}}, "raw": "{\"A\": 20, \"B\": 36, \"C\": 36}"}, "baseline": {"case_id": "s5261-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 20, "B": 36, "C": 36}, "by_kind": {}, "raw": ""}}, {"case_id": "s5271-n5", "role": "unseen", "base_distance": 48, "bridge_distance": 20, "bridge_wall": [1, 6], "decoy_wall": [8, 2], "base_grid": ["###########", "#S#...#...#", "#.#.#.#.#.#", "#...#.#.#.#", "#####.#.#.#", "#...#.#.#.#", "#.#.#.#.#.#", "#.#...#.#.#", "#.#####.#.#", "#.......#E#", "###########"], "candidate": {"case_id": "s5271-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 20, "B": 48, "C": 48}, "expected": {"A": 20, "B": 48, "C": 48}, "by_kind": {"bridge": {"label": "A", "predicted": 20, "expected": 20, "ok": true}, "decoy": {"label": "B", "predicted": 48, "expected": 48, "ok": true}, "base": {"label": "C", "predicted": 48, "expected": 48, "ok": true}}, "raw": "{\"A\":20,\"B\":48,\"C\":48}"}, "baseline": {"case_id": "s5271-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 20, "B": 48, "C": 48}, "by_kind": {}, "raw": ""}}, {"case_id": "s5292-n5", "role": "unseen", "base_distance": 36, "bridge_distance": 20, "bridge_wall": [1, 6], "decoy_wall": [4, 7], "base_grid": ["###########", "#S....#...#", "#####.#.#.#", "#.#...#.#.#", "#.#.#####.#", "#...#.....#", "#.###.###.#", "#.#...#...#", "#.###.#.###", "#.....#..E#", "###########"], "candidate": {"case_id": "s5292-n5", "role": "unseen", "valid_json": true, "error": null, "trio_pass": true, "decoy_trapped": false, "predicted": {"A": 36, "B": 20, "C": 36}, "expected": {"A": 36, "B": 20, "C": 36}, "by_kind": {"base": {"label": "A", "predicted": 36, "expected": 36, "ok": true}, "bridge": {"label": "B", "predicted": 20, "expected": 20, "ok": true}, "decoy": {"label": "C", "predicted": 36, "expected": 36, "ok": true}}, "raw": "{\"A\":36,\"B\":20,\"C\":36}"}, "baseline": {"case_id": "s5292-n5", "role": "unseen", "valid_json": false, "error": "invalid_json", "trio_pass": false, "decoy_trapped": false, "predicted": null, "expected": {"A": 36, "B": 20, "C": 36}, "by_kind": {}, "raw": ""}}]}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('day0-data').textContent);
+  document.getElementById('kicker').textContent = 'DAY 0 SIGNATURE · ' + DATA.series;
+  document.getElementById('headline').textContent = DATA.candidate_name + ' vs ' + DATA.baseline_name;
+  document.getElementById('subtitle').textContent =
+    'Trois grilles par essai (base, ouverture utile, ouverture leurre au même nombre de cases libres). Score exigé : 3/3.';
+  document.getElementById('footer').textContent =
+    DATA.credit + ' · UTC accès ' + DATA.utc_accessed + ' · SHA-256 cas ' + DATA.cases_sha256.slice(0, 12) + ' · 0 appel API.';
+
+  function openTab(tabName) {
+    document.querySelectorAll('.tab').forEach(b => {
+      const on = b.dataset.tab === tabName;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+  }
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => openTab(btn.dataset.tab));
+  });
+
+  // Deterministic blind swap based on hash parity
+  const swap = parseInt(DATA.cases_sha256.slice(0, 2), 16) % 2 === 1;
+  const sideX = swap ? 'baseline' : 'candidate';
+  const sideY = swap ? 'candidate' : 'baseline';
+
+  function renderBlindCard(side, anonLabel) {
+    const rows = DATA.cases.map(c => {
+      const r = c[side];
+      const mark = r.trio_pass ? '✅ 3/3' : (r.decoy_trapped ? '❌ piégé par le leurre' : '❌ échec');
+      return `<div><strong>${c.case_id}</strong> (${c.role}) : ${mark}</div>`;
+    }).join('');
+    const sc = DATA.scores[side];
+    return `<div class="box"><span class="badge">${anonLabel}</span>
+      <p><strong>${sc.trio_pass} / ${sc.trio_total}</strong> trios exacts · leurres piégés : ${sc.decoy_trapped}</p>
+      <div class="mono">${rows}</div></div>`;
+  }
+  document.getElementById('duel-box').innerHTML =
+    renderBlindCard(sideX, 'Modèle X') + renderBlindCard(sideY, 'Modèle Y');
+
+  let revealed = false;
+  function reveal(choiceSide, choiceLabel) {
+    revealed = true;
+    const correct = choiceSide === 'candidate';
+    const xName = sideX === 'candidate' ? DATA.candidate_name : DATA.baseline_name;
+    const yName = sideY === 'candidate' ? DATA.candidate_name : DATA.baseline_name;
+    const box = document.getElementById('duel-reveal');
+    box.style.display = 'block';
+    box.innerHTML = `<span class="badge ${correct ? 'ok' : 'warn'}">${correct ? 'Bien vu' : 'Raté'}</span>
+      <strong>Tu as choisi ${choiceLabel}.</strong><br>
+      Modèle X = <strong>${xName}</strong> (${DATA.scores[sideX].trio_pass}/${DATA.scores[sideX].trio_total}) ·
+      Modèle Y = <strong>${yName}</strong> (${DATA.scores[sideY].trio_pass}/${DATA.scores[sideY].trio_total}).<br>
+      <span style="color:var(--muted)">Limite documentée : ${DATA.limit}</span>`;
+    document.getElementById('btn-copy-grid').style.display = 'inline-block';
+  }
+  document.getElementById('btn-vote-x').addEventListener('click', () => reveal(sideX, 'Modèle X'));
+  document.getElementById('btn-vote-y').addEventListener('click', () => reveal(sideY, 'Modèle Y'));
+  document.getElementById('btn-copy-grid').addEventListener('click', () => {
+    const icons = DATA.cases.map(c => c.candidate.trio_pass ? '🟩' : '🟥').join('');
+    const baseIcons = DATA.cases.map(c => c.baseline.trio_pass ? '🟩' : '🟥').join('');
+    const txt = `${DATA.series} — ${DATA.candidate_name} ${icons} (${DATA.scores.candidate.trio_pass}/${DATA.scores.candidate.trio_total}) vs ${DATA.baseline_name} ${baseIcons} (${DATA.scores.baseline.trio_pass}/${DATA.scores.baseline.trio_total})`;
+    navigator.clipboard && navigator.clipboard.writeText(txt);
+    document.getElementById('btn-copy-grid').textContent = 'Grille copiée';
+  });
+
+  // Interactive BFS simulator
+  function bfs(grid, wall) {
+    const R = grid.length, C = grid[0].length;
+    const q = [[1, 1]], prev = { '1,1': null };
+    while (q.length) {
+      const [r, c] = q.shift();
+      if (grid[r][c] === 'E') {
+        const path = [];
+        let cur = r + ',' + c;
+        while (cur) {
+          const [pr, pc] = cur.split(',').map(Number);
+          path.push([pr, pc]);
+          cur = prev[cur];
+        }
+        return path.reverse();
+      }
+      for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]) {
+        const nr = r + dr, nc = c + dc, key = nr + ',' + nc;
+        if (nr >= 0 && nr < R && nc >= 0 && nc < C && !(key in prev)) {
+          const isOpen = grid[nr][nc] !== '#' || (wall && wall[0] === nr && wall[1] === nc);
+          if (isOpen) { prev[key] = r + ',' + c; q.push([nr, nc]); }
+        }
+      }
+    }
+    return [];
+  }
+
+  const sel = document.getElementById('case-select');
+  DATA.cases.forEach((c, idx) => {
+    const opt = document.createElement('option');
+    opt.value = String(idx);
+    opt.textContent = `${c.case_id} (${c.role}, base ${c.base_distance} pas)`;
+    sel.appendChild(opt);
+  });
+
+  let activeIdx = 0;
+  let activeWall = null;
+
+  function parseQuery() {
+    const q = new URLSearchParams(window.location.search);
+    const cParam = q.get('case');
+    if (cParam) {
+      const found = DATA.cases.findIndex(c => c.case_id === cParam || String(DATA.cases.indexOf(c) + 1) === cParam);
+      if (found >= 0) activeIdx = found;
+    }
+    const wParam = q.get('wall');
+    if (wParam && /^\d+-\d+$/.test(wParam)) {
+      const [r, c] = wParam.split('-').map(Number);
+      const g = DATA.cases[activeIdx].base_grid;
+      if (r > 0 && r < g.length - 1 && c > 0 && c < g[0].length - 1 && g[r][c] === '#') {
+        activeWall = [r, c];
+      }
+      openTab('sim');
+    } else if (q.get('tab') && ['duel', 'sim', 'proof'].includes(q.get('tab'))) {
+      openTab(q.get('tab'));
+    }
+    sel.value = String(activeIdx);
+  }
+
+  function renderSim() {
+    const cur = DATA.cases[activeIdx];
+    const grid = cur.base_grid;
+    const path = bfs(grid, activeWall);
+    const pathSet = new Set(path.map(([r, c]) => r + ',' + c));
+    const dist = Math.max(0, path.length - 1);
+    const saved = cur.base_distance - dist;
+
+    const mazeEl = document.createElement('div');
+    mazeEl.className = 'maze';
+    mazeEl.style.gridTemplateColumns = `repeat(${grid[0].length}, 26px)`;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[0].length; c++) {
+        const ch = grid[r][c];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isBorder = r === 0 || c === 0 || r === grid.length - 1 || c === grid[0].length - 1;
+        const isPicked = activeWall && activeWall[0] === r && activeWall[1] === c;
+        if (isPicked) { btn.className = 'cell picked'; btn.textContent = '+'; }
+        else if (ch === 'S') { btn.className = 'cell start'; btn.textContent = 'S'; }
+        else if (ch === 'E') { btn.className = 'cell end'; btn.textContent = 'E'; }
+        else if (ch === '#') {
+          btn.className = isBorder ? 'cell border' : 'cell wall';
+          btn.textContent = '#';
+          if (!isBorder) btn.addEventListener('click', () => { activeWall = [r, c]; syncUrl(); renderSim(); });
+        } else {
+          btn.className = pathSet.has(r + ',' + c) ? 'cell path' : 'cell open';
+          btn.textContent = pathSet.has(r + ',' + c) ? '·' : '';
+        }
+        mazeEl.appendChild(btn);
+      }
+    }
+    const container = document.getElementById('maze-container');
+    container.innerHTML = '';
+    container.appendChild(mazeEl);
+
+    const wallTxt = activeWall ? `[${activeWall[0]}, ${activeWall[1]}]` : 'aucun';
+    document.getElementById('sim-stats').innerHTML =
+      `<strong>Simulation du lecteur</strong> · Mur ouvert : <code>${wallTxt}</code> · ` +
+      `Distance : <strong>${dist} pas</strong> (base ${cur.base_distance}, gain ${saved} pas · optimum ${cur.bridge_distance} pas).`;
+  }
+
+  function syncUrl() {
+    const cur = DATA.cases[activeIdx];
+    const params = new URLSearchParams();
+    params.set('case', cur.case_id);
+    if (activeWall) params.set('wall', activeWall[0] + '-' + activeWall[1]);
+    try { window.history.replaceState(null, '', '?' + params.toString()); } catch (_) {}
+  }
+
+  sel.addEventListener('change', () => { activeIdx = Number(sel.value); activeWall = null; syncUrl(); renderSim(); });
+  document.getElementById('btn-show-bridge').addEventListener('click', () => {
+    activeWall = DATA.cases[activeIdx].bridge_wall.slice(); syncUrl(); renderSim();
+  });
+  document.getElementById('btn-show-decoy').addEventListener('click', () => {
+    activeWall = DATA.cases[activeIdx].decoy_wall.slice(); syncUrl(); renderSim();
+  });
+  document.getElementById('btn-reset-wall').addEventListener('click', () => {
+    activeWall = null; syncUrl(); renderSim();
+  });
+  document.getElementById('btn-copy-state').addEventListener('click', () => {
+    syncUrl();
+    navigator.clipboard && navigator.clipboard.writeText(window.location.href);
+    document.getElementById('copy-feedback').textContent = 'Lien copié.';
+  });
+
+  // Proof & counter-example box
+  document.getElementById('proof-summary').innerHTML =
+    `<div><strong>Candidat :</strong> ${DATA.candidate_name} (<code>${DATA.candidate_id}</code>) — ` +
+    `${DATA.scores.candidate.trio_pass}/${DATA.scores.candidate.trio_total} ` +
+    `(continuité ${DATA.scores.candidate.continuity.pass}/${DATA.scores.candidate.continuity.total}, ` +
+    `inédit ${DATA.scores.candidate.unseen.pass}/${DATA.scores.candidate.unseen.total})</div>` +
+    `<div><strong>Témoin :</strong> ${DATA.baseline_name} (<code>${DATA.baseline_id}</code>) — ` +
+    `${DATA.scores.baseline.trio_pass}/${DATA.scores.baseline.trio_total}</div>` +
+    `<div><strong>Limite :</strong> ${DATA.limit}</div>` +
+    `<div><strong>Empreinte SHA-256 :</strong> <code>${DATA.cases_sha256}</code></div>`;
+
+  function updateCe() {
+    const c = document.getElementById('ce-case').value || DATA.cases[activeIdx].case_id;
+    const e = document.getElementById('ce-expected').value || '<attendu>';
+    const o = document.getElementById('ce-observed').value || '<écart observé>';
+    const md = `Expérience : ${DATA.experiment}\nCas : ${c}\nAttendu : ${e}\nObservé : ${o}\nÉtat : ${window.location.search || '(base)'}`;
+    document.getElementById('ce-preview').value = md;
+    if (DATA.issue_url) {
+      const a = document.getElementById('btn-open-issue');
+      a.style.display = 'inline-block';
+      a.href = DATA.issue_url + '?title=' + encodeURIComponent('[Contre-exemple] ' + DATA.experiment) + '&body=' + encodeURIComponent(md);
+    }
+  }
+  ['ce-case', 'ce-expected', 'ce-observed'].forEach(id => document.getElementById(id).addEventListener('input', updateCe));
+  document.getElementById('btn-copy-ce').addEventListener('click', () => {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById('ce-preview').value);
+    document.getElementById('btn-copy-ce').textContent = 'Fiche copiée';
+  });
+
+  parseQuery();
+  renderSim();
+  updateCe();
+})();
+</script>
+</body>
+</html>

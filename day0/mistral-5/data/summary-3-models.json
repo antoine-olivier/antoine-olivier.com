@@ -1,0 +1,81 @@
+{
+  "schema": "day0-mistral5-summary/1",
+  "utc_sealed": "2026-12-21T17:05:16Z",
+  "utc_measured": "2026-12-21T17:06:00Z/2026-12-21T17:40:37Z",
+  "endpoint": "https://api.mistral.ai/v1/chat/completions",
+  "shared_max_tokens": 16384,
+  "cases_sha256": "994fed0f08e2a305e07a7a000ddd6f4e2f32d14cccd6afb33b9417356d7253bf",
+  "receipt_sha256": "8b45908ce0a905a58dc55f690dc5b534c8611facd8c1f511b16c7ab208bc4d73",
+  "negative_control_rejected": true,
+  "models": [
+    {
+      "name": "Mistral 5 Nano",
+      "served_model_id": "mistral-5-nano",
+      "active_params": "6.7B active / 95.2B total",
+      "trio_pass": 8,
+      "trio_total": 8,
+      "continuity": {
+        "pass": 1,
+        "total": 1
+      },
+      "unseen": {
+        "pass": 7,
+        "total": 7
+      },
+      "decoy_trapped": 0,
+      "invalid_replies": 0,
+      "finish_reason_length_count": 0,
+      "mean_latency_s": 17.92,
+      "min_latency_s": 14.85,
+      "max_latency_s": 25.63,
+      "total_completion_tokens": 49589,
+      "mean_completion_tokens": 6198.6
+    },
+    {
+      "name": "Mistral 5 Flash",
+      "served_model_id": "mistral-5-flash",
+      "active_params": "24.1B active / 422.1B total",
+      "trio_pass": 8,
+      "trio_total": 8,
+      "continuity": {
+        "pass": 1,
+        "total": 1
+      },
+      "unseen": {
+        "pass": 7,
+        "total": 7
+      },
+      "decoy_trapped": 0,
+      "invalid_replies": 0,
+      "finish_reason_length_count": 0,
+      "mean_latency_s": 46.95,
+      "min_latency_s": 30.92,
+      "max_latency_s": 62.0,
+      "total_completion_tokens": 48858,
+      "mean_completion_tokens": 6107.2
+    },
+    {
+      "name": "Mistral Large 4",
+      "served_model_id": "mistral-large-4",
+      "active_params": "previous flagship (witness)",
+      "trio_pass": 1,
+      "trio_total": 8,
+      "continuity": {
+        "pass": 1,
+        "total": 1
+      },
+      "unseen": {
+        "pass": 0,
+        "total": 7
+      },
+      "decoy_trapped": 0,
+      "invalid_replies": 7,
+      "finish_reason_length_count": 7,
+      "mean_latency_s": 120.65,
+      "min_latency_s": 107.45,
+      "max_latency_s": 136.06,
+      "total_completion_tokens": 127596,
+      "mean_completion_tokens": 15949.5
+    }
+  ]
+}
