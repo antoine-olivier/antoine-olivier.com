@@ -1,6 +1,7 @@
 {
   "schema": "model-day0-release-bundle/1",
-  "utc": "2026-12-21T17:49:51.293537+00:00",
+  "utc": "2026-12-21T17:56:12.007069+00:00",
+  "public_path": "/evals/mistral-5/",
   "files_count": 23,
   "public_hygiene_leaks": 0,
   "files": {
@@ -57,12 +58,12 @@
       "sha256": "4b7d06db5531c8853c4ea7a7ec91d6079ad18327d2034113e86b9b8dab251174"
     },
     "flash.html": {
-      "bytes": 30052,
-      "sha256": "5ee4d6eb38f439180752f456940bf2230473582a91f2c01feec82ed83678ebcd"
+      "bytes": 30054,
+      "sha256": "e7198a6086ff503ee0de3c8c4a7733f1adb18974dd1c4d20b0f585e51b5bc978"
     },
     "index.html": {
-      "bytes": 30039,
-      "sha256": "895d9dd1457ddd1b61a956f09841d2f4321170b45759430e9a65d3840355ce10"
+      "bytes": 30041,
+      "sha256": "8aede8adaf25267c2e183b6ec03b9e040507b71095291a9d21fd74e0c23c904c"
     },
     "LICENSE": {
       "bytes": 1072,
