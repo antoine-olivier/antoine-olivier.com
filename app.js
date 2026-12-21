@@ -31,6 +31,7 @@ const els = {
   fbNext: document.getElementById('fb-next'),
   fbCounter: document.getElementById('fb-counter'),
   roleText: document.getElementById('hdr-role'),
+  cvLink: document.getElementById('hdr-cv'),
   langToggle: document.getElementById('lang-toggle'),
   jarRail: document.getElementById('jar-rail'),
   l1JarName: document.getElementById('l1-jar-name'),
@@ -78,6 +79,10 @@ function renderStaticText() {
   document.documentElement.lang = lang;
   document.title = lang === 'fr' ? 'Antoine Olivier · Chercheur indépendant' : 'Antoine Olivier · Independent Researcher';
   els.roleText.textContent = lang === 'fr' ? 'Chercheur indépendant' : 'Independent Researcher';
+  if (els.cvLink) {
+    els.cvLink.setAttribute('href', lang === 'fr' ? 'antoine-olivier-cv-fr.pdf' : 'antoine-olivier-cv.pdf');
+    els.cvLink.setAttribute('hreflang', lang);
+  }
   const intro = document.getElementById('panel-intro');
   if (intro) intro.textContent = UI[lang].subtitle;
   const hint = document.getElementById('panel-hint');
