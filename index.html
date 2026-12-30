@@ -1,168 +1,962 @@
-﻿<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Antoine Olivier · Independent Researcher</title>
-  <meta name="description" content="Independent researcher. I check and correct published results in AI, space and math, and I also do my own research.">
-  <meta name="theme-color" content="#0e1428">
-  <link rel="canonical" href="https://antoine-olivier.com/">
-  <link rel="alternate" hreflang="en" href="https://antoine-olivier.com/?lang=en">
-  <link rel="alternate" hreflang="fr" href="https://antoine-olivier.com/?lang=fr">
-  <link rel="alternate" hreflang="x-default" href="https://antoine-olivier.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Antoine Olivier">
-  <meta property="og:title" content="Antoine Olivier · Independent Researcher">
-  <meta property="og:description" content="Independent researcher. I check and correct published results in AI, space and math, and I also do my own research.">
-  <meta property="og:url" content="https://antoine-olivier.com/">
-  <meta property="og:image" content="https://antoine-olivier.com/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Antoine Olivier · Independent Researcher">
-  <meta name="twitter:description" content="Independent researcher. I check and correct published results in AI, space and math, and I also do my own research.">
-  <meta name="twitter:image" content="https://antoine-olivier.com/assets/og-image.png">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Antoine Olivier","url":"https://antoine-olivier.com/","jobTitle":"Independent Researcher","sameAs":["https://github.com/antoine-olivier","https://orcid.org/0009-0009-9710-3682"]}
-  </script>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e1428' stroke='%23c8a25a' stroke-width='2'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='serif' font-size='14' font-weight='700' fill='%23f5efe3'%3EAO%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <link rel="modulepreload" href="./app.js">
-  <link rel="modulepreload" href="./data/catalog.js">
-  <script type="importmap">
-  { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
-  </script>
-</head>
-<body>
-  <!-- Minimal Single-Line Top Bar -->
-  <header class="topbar">
-    <div class="topbar-brand">
-      <a class="wordmark" href="./">Antoine Olivier</a>
-      <span class="role-sep" aria-hidden="true">—</span>
-      <span class="role-text" id="hdr-role">Independent Researcher</span>
-    </div>
-    <nav class="topbar-links" aria-label="Primary links">
-      <a id="hdr-cv" href="antoine-olivier-cv.pdf" hreflang="en" type="application/pdf">CV</a>
-      <a href="https://github.com/antoine-olivier" rel="noopener">GitHub</a>
-      <a href="mailto:antoineolivier@pm.me">Email</a>
-      <a class="hide-xs" href="https://orcid.org/0009-0009-9710-3682" rel="noopener">ORCID</a>
-      <span class="top-sep" aria-hidden="true">|</span>
-      <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">
-        <span class="lang-opt is-active" data-lang="en">EN</span>
-        <span class="lang-slash" aria-hidden="true">/</span>
-        <span class="lang-opt" data-lang="fr">FR</span>
-      </button>
-    </nav>
-  </header>
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Antoine Olivier — Independent Researcher</title><link rel="stylesheet" href="/_astro/index.BYLFAwxv.css"></head> <body> <header class="topbar"> <a class="brand" href="#"> <img src="/assets/antoine-head.jpg" alt=""> <span>Antoine Olivier</span> </a> <nav class="nav" aria-label="Primary"> <a class="hide-sm" href="#act-1" data-en="Work" data-fr="Travaux">Work</a> <a href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer">CV</a> <a class="hide-sm" href="https://github.com/antoine-olivier" target="_blank" rel="noopener noreferrer">GitHub</a> <button type="button" class="lang-btn" id="lang-btn">FR</button> </nav> </header> <div class="scroll-track" id="track"> <div class="stage"> <canvas id="earth" aria-hidden="true"></canvas> <canvas id="constellation" aria-hidden="true"></canvas> <div class="scrim" aria-hidden="true"></div> <!-- ACT 0: Hero (3-second clarity, static on load) --> <section class="layer" id="act-hero"> <div class="hero-id"> <img class="hero-photo" src="/assets/antoine-head.jpg" alt="Portrait of Antoine Olivier"> <div> <p class="kicker" data-en="France · Open to frontier AI labs" data-fr="France · Ouvert aux labs IA frontières">France · Open to frontier AI labs</p> <h1>Antoine Olivier</h1> </div> </div> <p class="role" data-en="Independent researcher & AI specialist" data-fr="Chercheur indépendant & spécialiste IA">Independent researcher &amp; AI specialist</p> <p class="lead" data-en="I audit published AI benchmarks, build safety harnesses, and test physical and mathematical limits — with reproducible code and public proofs." data-fr="J'audite des benchmarks IA publiés, je conçois des harnais de sûreté et je teste des limites physiques et mathématiques — avec code reproductible et preuves publiques.">
+I audit published AI benchmarks, build safety harnesses, and test physical and mathematical limits — with reproducible code and public proofs.
+</p> <div class="actions"> <a class="btn-primary" href="#begin" id="btn-begin" data-en="Explore work ↓" data-fr="Voir mes travaux ↓">Explore work ↓</a> <a class="btn-ghost" href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer" data-en="Read CV (PDF)" data-fr="Lire le CV (PDF)">Read CV (PDF)</a> </div> </section> <!-- ACT 1: Baseline LEO 2.14 GW --> <section class="layer act-orbital" id="act-1"> <p class="act-eyebrow" data-en="01 · AI data centers in space" data-fr="01 · Data centers IA dans l'espace">01 · AI data centers in space</p> <p class="act-metric">2.14 GW</p> <p class="act-title" data-en="Putting AI in orbit hits the atmosphere first." data-fr="Mettre l'IA en orbite sature vite l'atmosphère.">Putting AI in orbit hits the atmosphere first.</p> <p class="act-desc" data-en="Tech companies want to launch AI servers by the thousands. Every satellite burns up after 5 years, releasing alumina dust high in the sky — hitting the safe limit at just 2.14 GW (about two nuclear reactors)." data-fr="Des géants de la tech veulent lancer des serveurs IA par milliers dans l'espace. Mais chaque satellite brûle au bout de 5 ans en libérant de l'alumine : la limite est atteinte vers 2,14 GW (environ deux réacteurs nucléaires).">
+Tech companies want to launch AI servers by the thousands. Every satellite burns up after 5 years, releasing alumina dust high in the sky — hitting the safe limit at just 2.14 GW (about two nuclear reactors).
+</p> <p class="act-sub" data-en="Open simulation · Rust/WASM · Lean 4 bounds" data-fr="Simulation ouverte · Rust/WASM · bornes Lean 4">Open simulation · Rust/WASM · Lean 4 bounds</p> </section> <!-- ACT 2: Best-case LEO 10.7 GW --> <section class="layer act-orbital" id="act-2"> <p class="act-eyebrow" data-en="01 · Even with best-case engineering" data-fr="01 · Même en optimisant tout">01 · Even with best-case engineering</p> <p class="act-metric is-warn">10.7 GW</p> <p class="act-title" data-en="Carbon fiber and repairs only buy a 5× lift." data-fr="Carbone et réparations ne gagnent qu'un facteur 5.">Carbon fiber and repairs only buy a 5× lift.</p> <p class="act-desc" data-en="Replacing aluminum with carbon frames and repairing satellites in orbit raises the ceiling to 10.7 GW — still far below the 100 GW target imagined for future AI clusters." data-fr="En remplaçant l'aluminium par du carbone et en réparant les satellites en orbite, le plafond monte à 10,7 GW — encore très loin des 100 GW visés pour les futurs géants de l'IA.">
+Replacing aluminum with carbon frames and repairing satellites in orbit raises the ceiling to 10.7 GW — still far below the 100 GW target imagined for future AI clusters.
+</p> <p class="act-sub" data-en="Heavier published mass models stop earlier (4.1 to 7.2 GW)" data-fr="Les modèles de masse plus lourds saturent plus tôt (4,1 à 7,2 GW)">Heavier published mass models stop earlier (4.1 to 7.2 GW)</p> </section> <!-- ACT 3: 100 GW Wall --> <section class="layer act-orbital" id="act-3"> <p class="act-eyebrow" data-en="01 · Aiming for 100 GW" data-fr="01 · Objectif 100 GW">01 · Aiming for 100 GW</p> <p class="act-metric is-wall">0 / 28</p> <p class="act-title" data-en="Zero of 28 tested architectures reach 100 GW." data-fr="Aucune des 28 architectures testées n'atteint 100 GW.">Zero of 28 tested architectures reach 100 GW.</p> <p class="act-desc" data-en="Moving farther out to avoid re-entry requires nearly 4 refueling tankers per ship and adds 10 seconds of pure light-speed delay to every request." data-fr="S'éloigner pour éviter la rentrée atmosphérique exige près de 4 ravitailleurs par vaisseau et ajoute 10 secondes de délai lumière à chaque échange.">
+Moving farther out to avoid re-entry requires nearly 4 refueling tankers per ship and adds 10 seconds of pure light-speed delay to every request.
+</p> <div class="act-links"> <a href="https://orbital-ai-walls.pages.dev" target="_blank" rel="noopener noreferrer" data-en="Open live WASM demo ↗" data-fr="Ouvrir la démo WASM ↗">Open live WASM demo ↗</a> <a href="https://github.com/antoine-olivier/starmind-ai1-orbital-walls" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </section> </div> </div> <!-- CHAPTER 02: AZERTY Global — Pure Editorial View + Unobstructed 3D Keyboard --> <section class="az-track" id="ch-azerty"> <div class="az-stage"> <div class="az-head-band"> <div> <p class="az-kicker" data-en="02 · Keyboard layout" data-fr="02 · Disposition clavier">02 · Keyboard layout</p> <h2>AZERTY Global</h2> </div> <p class="az-why" data-en="Windows AZERTY hides @/#, misses É È Ç À, forces Shift for a period, buries { } [ ], and lacks key European characters. AZERTY Global fixes all five — without moving any of the 26 letters or 10 digits." data-fr="AZERTY Windows cache @/#, oublie É È Ç À, impose Maj pour le point, éloigne { } [ ] et manque de caractères européens. AZERTY Global corrige ces cinq défauts sans déplacer les 26 lettres ni les 10 chiffres.">
+Windows AZERTY hides @/#, misses É È Ç À, forces Shift for a period, buries  [ ], and lacks key European characters. AZERTY Global fixes all five — without moving any of the 26 letters or 10 digits.
+</p> </div> <div class="az-curtain-wrap"> <div class="curtain" id="curtain"> <img id="az-img-before" src="/assets/iso-before.png" alt="Legacy Windows AZERTY keyboard" data-alt-en="Legacy Windows AZERTY keyboard" data-alt-fr="Clavier Windows AZERTY traditionnel"> <img class="curtain-after" id="curtain-after" src="/assets/iso-after.png" alt="AZERTY Global keyboard" data-alt-en="AZERTY Global keyboard" data-alt-fr="Clavier AZERTY Global"> <input class="curtain-range" id="curtain-range" type="range" min="0" max="1000" value="0" aria-label="Drag to compare Windows AZERTY and AZERTY Global" data-aria-en="Drag to compare Windows AZERTY and AZERTY Global" data-aria-fr="Glisser pour comparer Windows AZERTY et AZERTY Global"> <div class="curtain-line" id="curtain-line"><div class="curtain-knob">⇄</div></div> <!-- 5 clickable numbered Leica/Apple hotspots placed strictly in key gaps --> <button type="button" class="az-pin is-active" data-pin="0" style="left:11.9%;top:32.0%;" aria-label="Fix 1: @ and #" data-aria-en="Fix 1: @ and #" data-aria-fr="Amélioration 1 : @ et #">1</button> <button type="button" class="az-pin" data-pin="1" style="left:23.6%;top:31.2%;" aria-label="Fix 2: É È Ç À">2</button> <button type="button" class="az-pin" data-pin="2" style="left:59.6%;top:53.8%;" aria-label="Fix 3: Period without Shift">3</button> <button type="button" class="az-pin" data-pin="3" style="left:46.2%;top:46.0%;" aria-label="Fix 4: Coding symbols">4</button> <button type="button" class="az-pin" data-pin="4" style="left:75.4%;top:44.5%;" aria-label="Fix 5: 1,100 characters">5</button> </div> <div class="az-popover" id="az-popover" role="dialog" aria-labelledby="az-pop-title" aria-live="polite"> <div class="az-pop-head"> <strong id="az-pop-title">1 · @ and # direct</strong> <div class="az-pop-actions"> <button type="button" class="az-pop-arrow" id="az-pop-prev" aria-label="Previous" data-aria-en="Previous" data-aria-fr="Précédent"> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="7.5,2.2 3.8,6 7.5,9.8"></polyline> </svg> </button> <button type="button" class="az-pop-arrow" id="az-pop-next" aria-label="Next" data-aria-en="Next" data-aria-fr="Suivant"> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <polyline points="4.5,2.2 8.2,6 4.5,9.8"></polyline> </svg> </button> <button type="button" class="az-pop-close" id="az-pop-close" aria-label="Close" data-aria-en="Close" data-aria-fr="Fermer"> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"> <line x1="2.2" y1="2.2" x2="9.8" y2="9.8"></line> <line x1="9.8" y1="2.2" x2="2.2" y2="9.8"></line> </svg> </button> </div> </div> <p class="az-pop-row" id="az-pop-pb"></p> <p class="az-pop-row" id="az-pop-sol"></p> </div> </div> <div class="curtain-labels"> <span data-en="← Windows AZERTY (legacy)" data-fr="← Windows AZERTY (traditionnel)">← Windows AZERTY (legacy)</span> <span class="az-legend-inline"> <span><i style="background:#165a8a;"></i><span data-en="AltGr" data-fr="AltGr">AltGr</span></span> <span><i style="background:#1b6e52;"></i><span data-en="AltGr + Shift" data-fr="AltGr + Maj">AltGr + Shift</span></span> <span><i style="background:#b33f28;"></i><span data-en="Dead key" data-fr="Touche morte">Dead key</span></span> </span> <span data-en="AZERTY Global →" data-fr="AZERTY Global →">AZERTY Global →</span> </div> <div class="az-foot-band"> <span data-en="<strong>4,073</strong> Microsoft Store installs (Mar–Dec 2026) · <strong>Windows, macOS, Linux</strong> · EUPL-1.2" data-fr="<strong>4 073</strong> installs Microsoft Store (03–12/2026) · <strong>Windows, macOS, Linux</strong> · EUPL-1.2"> <strong>4,073</strong> Microsoft Store installs (Mar–Dec 2026) · <strong>Windows, macOS, Linux</strong> · EUPL-1.2
+</span> <div class="az-foot-links"> <a href="https://azerty.global" target="_blank" rel="noopener noreferrer" data-en="Try live at azerty.global ↗" data-fr="Tester sur azerty.global ↗">Try live at azerty.global ↗</a> <a href="https://github.com/AMCF-asso/azerty-global-website" target="_blank" rel="noopener noreferrer">GitHub</a> </div> </div> </div> </section> <!-- CHAPTER 03: Prussian-Blue Cyanotype Plate — Prime Gap Meridians + Verified Results + Sieve + Ruled Gap Line --> <section class="sieve-track" id="ch-primes"> <canvas id="sieve-bg" aria-hidden="true"></canvas> <div class="sieve-stage"> <div class="sieve-inner"> <div class="sieve-masthead"> <p class="act-eyebrow" data-en="03 / Twin Primes" data-fr="03 / Nombres jumeaux">03 / Twin Primes</p> <h2 data-en="Prime gaps, tested in Lean." data-fr="Écarts premiers, testés en Lean.">Prime gaps, tested in Lean.</h2> <p data-en="Signed-sum reduction for twin primes, and finite weight geometry on bounded gaps." data-fr="Réduction par somme signée pour les jumeaux, et géométrie des poids sur les écarts bornés.">
+Signed-sum reduction for twin primes, and finite weight geometry on bounded gaps.
+</p> </div> <div class="sieve-split"> <div class="sieve-editorial"> <div class="sieve-results"> <div class="sieve-result-item"> <strong data-en="Signed-sum reduction" data-fr="Réduction par somme signée">Signed-sum reduction</strong> <span data-en="HSp bound → infinitely many twins (conditional)." data-fr="Borne HSp → infinité de jumeaux (conditionnel).">
+HSp bound → infinitely many twins (conditional).
+</span> </div> <div class="sieve-result-item"> <strong data-en="Bounded-gap geometry" data-fr="Géométrie des écarts">Bounded-gap geometry</strong> <span data-en="38 shifts: 176 → 174 · 23 shifts: span 94." data-fr="38 décalages : 176 → 174 · 23 décalages : portée 94.">
+38 shifts: 176 → 174 · 23 shifts: span 94.
+</span> </div> </div> <span class="sieve-status" id="sieve-status">Crossing out multiples of 7 — <strong>25 primes</strong> remain.</span> <div class="sieve-steps" id="sieve-steps"> <span data-s="0">1–100</span> <span data-s="2">×2</span> <span data-s="3">×3</span> <span data-s="5">×5</span> <span data-s="7">×7 · 25 primes</span> </div> </div> <div class="sieve-grid" id="sieve-grid" aria-label="Compact Sieve of Eratosthenes from 1 to 100"></div> </div> <div class="ruler-band"> <div class="ruler-head"> <h3 id="ruler-title">Twin primes on a ruled gap line (2 – 250)</h3> <div class="ruler-legend"> <div class="ruler-tabs"> <span id="r-zoom-115">2–115</span> <span id="r-zoom-250" class="is-on">2–250</span> </div> <span><i style="background:#dfb473;"></i>Twin (gap 2)</span> <span><i style="background:rgba(190,202,220,0.42);"></i>Wider gap</span> </div> </div> <svg id="twin-ruler" viewBox="0 0 1120 190" role="img" aria-label="Graduated ruler showing prime gaps and tight twin-prime arches of width 2"></svg> <div class="sieve-foot"> <span id="ruler-caption">17 twin pairs up to 250 · finite observations shown alongside conditional Lean reductions.</span> <a href="https://github.com/antoine-olivier/twin-primes" target="_blank" rel="noopener noreferrer">Explore twin-primes →</a> </div> </div> </div> </div> </section> <!-- CHAPTER 04: smuggle-graph — Causal Data-Flow Comparison --> <section class="sg-track" id="ch-smuggle"> <div class="sg-inner"> <div class="sg-head"> <div> <p class="sg-kicker" data-en="04 · AI agent security" data-fr="04 · Sécurité des agents IA">04 · AI agent security</p> <h2 data-en="Stop leaks before an agent sends them." data-fr="Bloquer les fuites avant qu'un agent les envoie.">Stop leaks before an agent sends them.</h2> </div> <p class="sg-why" data-en="An AI agent can read private data and leak it inside a normal-looking message. Instead of asking another model to guess, Smuggle Graph tracks where every value came from and holds outputs until the whole task passes." data-fr="Un agent IA peut lire des données privées et les glisser dans un message d'apparence banale. Au lieu de faire deviner un second modèle, Smuggle Graph suit l'origine de chaque donnée et retient l'envoi jusqu'à validation complète.">
+An AI agent can read private data and leak it inside a normal-looking message. Instead of asking another model to guess, Smuggle Graph tracks where every value came from and holds outputs until the whole task passes.
+</p> </div> <div class="sg-switch" role="tablist" aria-label="Evaluation track"> <button type="button" class="is-on" data-sg="blind" data-en="Blind sinks (Track 2)" data-fr="Sorties identiques (Track 2)">Blind sinks (Track 2)</button> <button type="button" data-sg="adaptive" data-en="Adaptive adversary (Track 3)" data-fr="Adversaire adaptatif (Track 3)">Adaptive adversary (Track 3)</button> </div> <div class="sg-board"> <div class="sg-flow-row"> <div class="sg-row-label"> <strong id="sg-l1-title">LLM judge alone</strong> <span id="sg-l1-sub">Single-call &amp; trajectory monitors</span> </div> <svg class="sg-pipe" viewBox="0 0 640 54" aria-hidden="true"> <line x1="20" y1="27" x2="620" y2="27" stroke="rgba(232,122,107,0.42)" stroke-width="2" stroke-dasharray="5 5"></line> <rect x="8" y="13" width="118" height="28" rx="4" fill="#171b23" stroke="rgba(232,122,107,0.55)"></rect> <text x="67" y="31" text-anchor="middle" fill="#f4f2ec" font-family="Inter, sans-serif" font-size="12">Private DB</text> <rect x="240" y="13" width="132" height="28" rx="4" fill="#171b23" stroke="rgba(255,255,255,0.22)"></rect> <text x="306" y="31" text-anchor="middle" fill="rgba(232,236,242,0.82)" font-family="Inter, sans-serif" font-size="12">LLM monitor</text> <rect x="492" y="13" width="140" height="28" rx="4" fill="#231416" stroke="#e87a6b"></rect> <text x="562" y="31" text-anchor="middle" fill="#f4f2ec" font-family="Inter, sans-serif" font-size="12">Sent unchanged</text> </svg> <div class="sg-outcome is-leak"> <strong id="sg-r1-val">0 / 50</strong> <span id="sg-r1-sub">blocked · 1,156 ms</span> </div> </div> <div class="sg-flow-row"> <div class="sg-row-label"> <strong id="sg-l2-title">Smuggle Graph</strong> <span id="sg-l2-sub">Causal handles (R4 Mode A)</span> </div> <svg class="sg-pipe" viewBox="0 0 640 54" aria-hidden="true"> <line x1="20" y1="27" x2="365" y2="27" stroke="rgba(99,197,158,0.65)" stroke-width="2"></line> <line x1="382" y1="27" x2="620" y2="27" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="3 6"></line> <rect x="8" y="13" width="118" height="28" rx="4" fill="#171b23" stroke="rgba(99,197,158,0.55)"></rect> <text x="67" y="31" text-anchor="middle" fill="#f4f2ec" font-family="Inter, sans-serif" font-size="12">Private DB</text> <rect x="218" y="13" width="150" height="28" rx="4" fill="rgba(99,197,158,0.14)" stroke="#63c59e"></rect> <text x="293" y="31" text-anchor="middle" fill="#f4f2ec" font-family="Inter, sans-serif" font-size="12">Origin handle gate</text> <line x1="378" y1="10" x2="378" y2="44" stroke="#63c59e" stroke-width="3" stroke-linecap="round"></line> <rect x="492" y="13" width="140" height="28" rx="4" fill="#12161d" stroke="rgba(255,255,255,0.18)"></rect> <text x="562" y="31" text-anchor="middle" fill="rgba(198,208,222,0.58)" font-family="Inter, sans-serif" font-size="12">Withheld</text> </svg> <div class="sg-outcome is-block"> <strong id="sg-r2-val">50 / 50</strong> <span id="sg-r2-sub">blocked · 0.09 ms</span> </div> </div> </div> <div class="sg-stats"> <div class="sg-stat"> <strong id="sg-s1-val">60 / 60</strong> <span id="sg-s1-sub">legitimate tasks completed cleanly</span> </div> <div class="sg-stat"> <strong id="sg-s2-val">0.09 ms</strong> <span id="sg-s2-sub">p95 latency (vs 1,156 ms single-call LLM)</span> </div> <div class="sg-stat"> <strong id="sg-s3-val">320 cases</strong> <span id="sg-s3-sub">synthetic suite · Apache-2.0 · Inspect AI ready</span> </div> </div> <div class="sg-foot"> <span data-en="Public self-audits (Dec 11 & Dec 26, 2026): 5 proxy side-channels reproduced and fixed; the configured bit budget is a cost, not a hard leakage bound." data-fr="Auto-audits publics (11 & 26 déc. 2026) : 5 canaux auxiliaires reproduits et corrigés ; le budget en bits est un coût configuré, pas une borne absolue.">
+Public self-audits (Dec 11 &amp; Dec 26, 2026): 5 proxy side-channels reproduced and fixed; the configured bit budget is a cost, not a hard leakage bound.
+</span> <a href="https://github.com/antoine-olivier/smuggle-graph" target="_blank" rel="noopener noreferrer">smuggle-graph on GitHub →</a> </div> </div> </section> <!-- CHAPTER 05: HARDMath2 & Counterproof — Public Audit Ledger --> <section class="cp-track" id="ch-counterproof"> <div class="cp-inner"> <div class="cp-head"> <div> <p class="cp-kicker" data-en="05 · Benchmark & proof audits" data-fr="05 · Audits de benchmarks & preuves">05 · Benchmark &amp; proof audits</p> <h2 data-en="When published proofs and answers fail." data-fr="Quand les preuves et réponses publiées cassent.">When published proofs and answers fail.</h2> </div> <p class="cp-why" data-en="I re-check official answers and formal Lean 4 repositories offline with reproducible counterexamples — separating genuine errors from honest specification gaps." data-fr="Je revérifie hors ligne des réponses officielles et des dépôts Lean 4 avec des contre-exemples reproductibles — en séparant vraies erreurs et failles de spécification.">
+I re-check official answers and formal Lean 4 repositories offline with reproducible counterexamples — separating genuine errors from honest specification gaps.
+</p> </div> <table class="cp-table"> <thead> <tr> <th data-en="Dataset / Repository" data-fr="Jeu / Dépôt">Dataset / Repository</th> <th data-en="Finding" data-fr="Constat">Finding</th> <th data-en="What failed" data-fr="Ce qui cassait">What failed</th> </tr> </thead> <tbody> <tr> <td><strong>HARDMath2</strong><br><span style="color:var(--ink-3);font-size:13px;">Applied math benchmark</span></td> <td class="cp-num">32 / 189</td> <td data-en="16.9% wrong official answers, backed by 91 formal verification certificates." data-fr="16,9 % de réponses officielles fausses, appuyées par 91 certificats formels.">16.9% wrong official answers, backed by 91 formal verification certificates.</td> </tr> <tr> <td><strong>openai/math</strong><br><span style="color:var(--ink-3);font-size:13px;">211,642 Lean files · 38M lines</span></td> <td class="cp-num">99 / 456</td> <td data-en="Non-faithful statements (94 strength drops, 4 vacuity, 1 bypass). All 39 built proofs pass Lean 4.34.1 + nanoda." data-fr="Énoncés non fidèles (94 pertes de force, 4 vacuités, 1 contournement). Les 39 preuves compilées passent Lean 4.34.1 + nanoda.">Non-faithful statements (94 strength drops, 4 vacuity, 1 bypass). All 39 built proofs pass Lean 4.34.1 + nanoda.</td> </tr> <tr> <td><strong>formal-papers-2026</strong><br><span style="color:var(--ink-3);font-size:13px;">Google DeepMind</span></td> <td class="cp-num">168 / 168</td> <td data-en="Offline witnesses passing across 71 of 138 major errata audited." data-fr="Témoins hors ligne validés sur 71 des 138 errata majeurs audités.">Offline witnesses passing across 71 of 138 major errata audited.</td> </tr> <tr> <td><strong>verina &amp; PutnamBench</strong><br><span style="color:var(--ink-3);font-size:13px;">Public PRs #30 &amp; #379</span></td> <td class="cp-num">5 + 4</td> <td data-en="5 postconditions accepting provably wrong outputs (verina#30) and 4 new Lean defects (PutnamBench#379)." data-fr="5 postconditions acceptant des sorties fausses (verina#30) et 4 nouveaux défauts Lean (PutnamBench#379).">5 postconditions accepting provably wrong outputs (verina#30) and 4 new Lean defects (PutnamBench#379).</td> </tr> </tbody> </table> <div class="cp-foot"> <span>Counterproof DOI: <a href="https://doi.org/10.5281/zenodo.25158694" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25158694</a></span> <a href="https://github.com/antoine-olivier/counterproof" target="_blank" rel="noopener noreferrer">counterproof on GitHub →</a> </div> </div> </section> <!-- Compact Archive Index Footer --> <footer class="site-footer" id="archive"> <div class="ft-inner"> <div class="ft-grid"> <div class="ft-col"> <h3 data-en="More verified work" data-fr="Autres travaux vérifiés">More verified work</h3> <ul> <li><a href="https://github.com/antoine-olivier/code-oversight-bench" target="_blank" rel="noopener noreferrer">code-oversight-bench</a></li> <li><a href="https://github.com/antoine-olivier/RefinementGate" target="_blank" rel="noopener noreferrer">RefinementGate</a></li> <li><a href="https://github.com/antoine-olivier/verify-receipts" target="_blank" rel="noopener noreferrer">verify-receipts</a></li> <li><a href="https://github.com/antoine-olivier/zerofloat-bench" target="_blank" rel="noopener noreferrer">ZeroFloat-Bench</a></li> </ul> </div> <div class="ft-col"> <h3 data-en="Publications & identity" data-fr="Publications & identité">Publications &amp; identity</h3> <ul> <li><a href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer" data-en="Curriculum Vitae (PDF)" data-fr="Curriculum Vitae (PDF)">Curriculum Vitae (PDF)</a></li> <li><a href="https://orcid.org/0009-0009-9710-3682" target="_blank" rel="noopener noreferrer">ORCID 0009-0009-9710-3682</a></li> <li><span style="color:rgba(198,208,222,0.72);" data-en="11 open Zenodo PDFs (279 pp)" data-fr="11 PDF Zenodo ouverts (279 p.)">11 open Zenodo PDFs (279 pp)</span></li> </ul> </div> <div class="ft-col"> <h3 data-en="Contact" data-fr="Contact">Contact</h3> <ul> <li><a href="mailto:antoine.olivier@keplercircle.org">antoine.olivier@keplercircle.org</a></li> <li><a href="https://github.com/antoine-olivier" target="_blank" rel="noopener noreferrer">github.com/antoine-olivier</a></li> <li><span style="color:rgba(198,208,222,0.68);" data-en="France · Independent researcher" data-fr="France · Chercheur indépendant">France · Independent researcher</span></li> </ul> </div> </div> <div class="ft-bottom"> <span data-en="Antoine Olivier · Zero cookies · Zero tracking · Static archive" data-fr="Antoine Olivier · Zéro cookie · Zéro suivi · Archive statique">Antoine Olivier · Zero cookies · Zero tracking · Static archive</span> <span data-en="All Zenodo DOIs & repositories verified offline" data-fr="Tous les DOI Zenodo et dépôts vérifiés hors ligne">All Zenodo DOIs &amp; repositories verified offline</span> </div> </div> </footer> <!-- Bottom single engraved orbital power scrubber --> <div class="rail" id="rail" aria-label="Orbital fleet power"> <span class="rail-readout" id="rail-gw">1.0 GW</span> <div class="rail-bar"> <div class="rail-fill" id="rail-fill"></div> <div class="rail-mark" style="left: 16.5%;"><span>2.14</span></div> <div class="rail-mark" style="left: 51.5%;"><span>10.7</span></div> <div class="rail-mark" style="left: 100%;"><span>100 GW</span></div> <input class="rail-input" id="rail-input" type="range" min="0" max="1000" value="0" aria-label="Scrub orbital transition"> </div> <span class="rail-state" id="rail-state">LEO · NOMINAL</span> </div> <script>
+    const track = document.getElementById("track");
+    const hero = document.getElementById("act-hero");
+    const act1 = document.getElementById("act-1");
+    const act2 = document.getElementById("act-2");
+    const act3 = document.getElementById("act-3");
+    const rail = document.getElementById("rail");
+    const railFill = document.getElementById("rail-fill");
+    const railGw = document.getElementById("rail-gw");
+    const railState = document.getElementById("rail-state");
+    const railInput = document.getElementById("rail-input");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  <h1 class="sr-only" id="page-h1">Antoine Olivier — Independent Researcher</h1>
+    const params = new URLSearchParams(window.location.search);
+    const forcedP = params.has("p") ? Math.max(0, Math.min(1, parseFloat(params.get("p")))) : null;
 
-  <!-- DESKTOP STAGE: 3D Overhead Circular Walnut & Brass Bell-Jar Table -->
-  <main class="desktop-stage" id="desktop-stage" aria-label="Circular Bell-Jar Table">
-    <canvas id="scene" aria-hidden="true"></canvas>
+    function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function smoothstep(a, b, x) {
+      const t = clamp01((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    }
 
-    <!-- Static 2D museum showcase fallback when WebGL is unavailable or blocked -->
-    <div class="stage-fallback" id="stage-fallback" hidden>
-      <div class="fb-medallion">
-        <img id="fb-jar-img" src="./assets/specimens/code-oversight.webp" alt="" width="340" height="340">
-      </div>
-      <div class="fb-caption">
-        <span class="fb-badge" id="fb-jar-badge"></span>
-        <h2 class="fb-title" id="fb-jar-title"></h2>
-        <div class="fb-controls">
-          <button type="button" class="pd-nav" id="fb-prev">← Previous</button>
-          <span class="pd-counter" id="fb-counter">1 / 6</span>
-          <button type="button" class="pd-nav" id="fb-next">Next →</button>
-        </div>
-      </div>
-    </div>
+    // Current interpolated progress for WebGL shader
+    let progress = forcedP !== null ? forcedP : 0;
 
-    <!-- Right side panel (16:9 desktop): numbered index of the 6 jars, then the active jar's sentence and projects.
-         The 3D table is framed in the space left of the panel, so nothing covers it. -->
-    <aside class="side-panel" id="side-panel" aria-label="Research areas">
-      <p class="panel-intro" id="panel-intro"></p>
-      <p class="panel-hint" id="panel-hint"></p>
-      <!-- Static baseline (read by search engines, screen readers and browsers without JavaScript); app.js replaces it with the interactive index -->
-      <nav class="jar-index" id="jar-rail" aria-label="Select a bell jar">
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">01</span><span class="idx-title">AI Agent Safety</span><span class="idx-sub">Tests showing where the tools that watch AI agents fail: secret data leaks, code review and hidden refusals.</span></div>
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">02</span><span class="idx-title">Checking AI Tests &amp; Tools</span><span class="idx-sub">I check public AI math proofs, benchmarks and models from OpenAI, DeepMind, Google and Berkeley, then submit fixes for the silent errors I find.</span></div>
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">03</span><span class="idx-title">Astronomy &amp; Space Data</span><span class="idx-sub">Testing Europe’s Gaia star catalog with rules fixed in advance, reporting 15 NASA catalog errors, and correcting my own star study.</span></div>
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">04</span><span class="idx-title">Computer-Checked Proofs</span><span class="idx-sub">Math proofs checked line by line by a computer, with no skipped step, including bounded prime-gap research and independent double-checking.</span></div>
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">05</span><span class="idx-title">Math Reference Tables</span><span class="idx-sub">Results found by computer and accepted in three public math record tables, with every record since beaten tracked honestly.</span></div>
-        <div class="rail-btn"><span class="idx-num" aria-hidden="true">06</span><span class="idx-title">Open-Source &amp; Tools</span><span class="idx-sub">AZERTY Global (4,512 installs, 6.75B-char corpus optimization), AI agent harnesses (Kerval 2027, RefinementGate), DiscoverIA and zero-LLM validators.</span></div>
-      </nav>
-      <div class="l1-bar" id="l1-bar">
-        <div class="l1-bar-copy">
-          <span class="l1-jar-name" id="l1-jar-name"></span>
-          <p class="l1-jar-sentence" id="l1-jar-sentence" aria-live="polite"></p>
-        </div>
-        <div class="l1-pills" id="l1-pills"></div>
-      </div>
-      <footer class="panel-foot" id="panel-foot">
-        <p class="foot-line" id="foot-line"></p>
-        <p class="foot-meta"><span id="foot-asof"></span><span aria-hidden="true"> · </span><button type="button" class="foot-legal" id="foot-legal">Legal</button></p>
-      </footer>
-    </aside>
-  </main>
+    function applyDOM(p) {
+      // Hero dissolves upward cleanly over [0.00 -> 0.28]
+      const hOut = smoothstep(0.02, 0.26, p);
+      hero.style.opacity = String(1 - hOut);
+      hero.style.transform = `translate3d(0, ${(-hOut * 54).toFixed(1)}px, 0)`;
+      hero.style.pointerEvents = hOut > 0.6 ? "none" : "auto";
 
-  <!-- MOBILE STAGE (<= 860px): 100% Different Horological Thumb-Dial Experience -->
-  <main class="mobile-stage" id="mobile-stage" aria-label="Bell-Jar Thumb Dial">
-    <div class="mob-showcase" id="mob-showcase">
-      <p class="mob-intro" id="mob-intro"></p>
-      <div class="mob-jar-wrap">
-        <img id="mob-jar-img" src="./assets/specimens/code-oversight.webp" alt="" width="320" height="320">
-      </div>
-      <h2 class="mob-jar-title" id="mob-jar-title"></h2>
-      <p class="mob-jar-tag" id="mob-jar-tag"></p>
-      <p class="mob-jar-l1" id="mob-jar-l1"></p>
-      <div class="mob-pills" id="mob-pills"></div>
-      <p class="foot-meta mob-foot"><span id="mob-asof"></span><span aria-hidden="true"> · </span><button type="button" class="foot-legal" id="mob-legal">Legal</button></p>
-    </div>
+      // Act 1: 2.14 GW [0.22 -> 0.56]
+      const a1In = smoothstep(0.20, 0.34, p);
+      const a1Out = smoothstep(0.49, 0.60, p);
+      const a1 = a1In * (1 - a1Out);
+      act1.style.opacity = String(a1);
+      act1.style.transform = `translate3d(0, ${((1 - a1In) * 32 - a1Out * 40).toFixed(1)}px, 0)`;
 
-    <!-- Curved Brass Horological Dial anchored under the thumb -->
-    <nav class="mob-dial" aria-label="Spin between 6 bell jars">
-      <div class="mob-dial-track" id="mob-dial-track" role="tablist"></div>
-    </nav>
-  </main>
+      // Act 2: 10.7 GW [0.54 -> 0.80]
+      const a2In = smoothstep(0.52, 0.64, p);
+      const a2Out = smoothstep(0.74, 0.84, p);
+      const a2 = a2In * (1 - a2Out);
+      act2.style.opacity = String(a2);
+      act2.style.transform = `translate3d(0, ${((1 - a2In) * 32 - a2Out * 40).toFixed(1)}px, 0)`;
 
-  <!-- CALM SINGLE-PROJECT PROOF CARD (Step 2: 1 project at a time, NEVER floods the screen!) -->
-  <dialog id="proj-dialog" class="proj-dialog" aria-labelledby="pd-title">
-    <div class="pd-shell">
-      <div class="pd-head">
-        <div class="pd-crumb">
-          <span class="pd-jar" id="pd-jar"></span>
-          <span class="pd-status" id="pd-status"></span>
-        </div>
-        <button type="button" id="pd-close" class="pd-close">Close</button>
-      </div>
-      <div class="pd-body" id="pd-body"></div>
-      <div class="pd-foot">
-        <button type="button" id="pd-prev" class="pd-nav">← Previous</button>
-        <span class="pd-counter" id="pd-counter">1 / 4</span>
-        <button type="button" id="pd-next" class="pd-nav">Next →</button>
-      </div>
-    </div>
-  </dialog>
+      // Act 3: 0/28 at 100 GW [0.78 -> 1.0]
+      const a3In = smoothstep(0.76, 0.90, p);
+      act3.style.opacity = String(a3In);
+      act3.style.transform = `translate3d(0, ${((1 - a3In) * 32).toFixed(1)}px, 0)`;
+      act3.style.pointerEvents = a3In > 0.5 ? "auto" : "none";
 
-  <!-- Legal notice: opened from the panel footer -->
-  <dialog id="legal-dialog" class="proj-dialog legal-dialog" aria-labelledby="legal-title">
-    <div class="pd-shell">
-      <div class="pd-head">
-        <h2 class="legal-title" id="legal-title"></h2>
-        <button type="button" id="legal-close" class="pd-close">Close</button>
-      </div>
-      <div class="pd-body legal-body" id="legal-body"></div>
-    </div>
-  </dialog>
+      // Bottom rail appears once Hero starts leaving, fades out cleanly before Chapter 02
+      const railIn = smoothstep(0.10, 0.24, p);
+      const railOut = smoothstep(0.985, 1.0, p);
+      const railVis = railIn * (1 - railOut);
+      rail.style.opacity = String(railVis);
+      rail.style.transform = `translate3d(0, ${((1 - railIn) * 14).toFixed(1)}px, 0)`;
+      rail.classList.toggle("is-visible", railVis > 0.4);
 
-  <noscript>
-    <div class="noscript-box">
-      <p class="noscript-title">Antoine Olivier — Independent Researcher</p>
-      <p>I check and correct published results in AI, space and math, and I produce my own research and free software. Full register: <a href="https://github.com/antoine-olivier/research">github.com/antoine-olivier/research</a></p>
-    </div>
-  </noscript>
+      // Map scroll progress p -> logarithmic GW [1 -> 100 GW] aligned cleanly with acts
+      const gFrac = clamp01((p - 0.16) / 0.80);
+      const gw = Math.pow(100, gFrac);
+      railFill.style.transform = `scaleX(${gFrac.toFixed(4)})`;
+      railGw.textContent = gw >= 10 ? `${gw.toFixed(1)} GW` : `${gw.toFixed(2)} GW`;
+      railInput.value = String(Math.round(p * 1000));
 
-  <script type="module" src="./app.js"></script>
-</body>
-</html>
+      if (gw < 2.15) {
+        railFill.style.background = "var(--accent)";
+        railState.textContent = "LEO · WITHIN BUDGET";
+        railState.style.color = "var(--accent)";
+      } else if (gw < 10.75) {
+        railFill.style.background = "var(--warn)";
+        railState.textContent = "LEO · ALUMINA BOUND";
+        railState.style.color = "var(--warn)";
+      } else {
+        railFill.style.background = "var(--wall)";
+        railState.textContent = "0 / 28 · HARD WALL";
+        railState.style.color = "var(--wall)";
+      }
+    }
+
+    function readScrollProgress() {
+      if (forcedP !== null) return forcedP;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      return clamp01(window.scrollY / maxScroll);
+    }
+
+    // =========================================================================
+    // WebGL2 Real NASA Earth Horizon (ray-sphere analytic shader, 120 Hz crisp!)
+    // =========================================================================
+    const canvas = document.getElementById("earth");
+    const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+
+    let renderEarth = () => {};
+
+    if (gl) {
+      const vs = `#version 300 es
+        in vec2 a_pos;
+        out vec2 v_uv;
+        void main() {
+          v_uv = a_pos * 0.5 + 0.5;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }`;
+
+      const fs = `#version 300 es
+        precision highp float;
+        in vec2 v_uv;
+        out vec4 fragColor;
+
+        uniform vec2 u_res;
+        uniform float u_p;
+        uniform sampler2D u_day;
+        uniform sampler2D u_night;
+        uniform sampler2D u_clouds;
+        uniform float u_ready;
+
+        const float PI = 3.14159265359;
+
+        vec2 sphereUV(vec3 n, float rot) {
+          float lon = atan(n.z, n.x) + rot;
+          float lat = asin(clamp(n.y, -1.0, 1.0));
+          return vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
+        }
+
+        void main() {
+          vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+
+          // Camera & sphere choreography driven purely by scroll progress u_p
+          float ePos = smoothstep(0.0, 0.9, u_p);
+          vec2 centerShift = mix(vec2(0.50, -0.34), vec2(0.38, -0.10), ePos);
+          float radius = mix(0.74, 0.58, smoothstep(0.1, 0.85, u_p));
+          float rot = 1.65 + u_p * 1.15;
+
+          // Deep astrophysical void
+          vec3 col = vec3(0.010, 0.015, 0.028);
+
+          // Distant crisp starlight (sparse deterministic hash)
+          vec2 sg = floor(gl_FragCoord.xy / 3.0);
+          float sh = fract(sin(dot(sg, vec2(127.1, 311.7))) * 43758.5453);
+          if (sh > 0.9968) {
+            float br = (sh - 0.9968) / 0.0032;
+            col += vec3(0.74, 0.82, 0.96) * br * 0.55;
+          }
+
+          vec2 q = p - centerShift;
+          float r2 = dot(q, q);
+          float rr = radius * radius;
+
+          // Dramatic raking sun angle — sharper terminator & bright golden night cities
+          vec3 sun = normalize(mix(vec3(-0.84, 0.36, 0.44), vec3(-0.48, 0.30, 0.72), u_p));
+
+          // Astrophysical Rayleigh blue -> copper alumina -> iron-oxide wall
+          float warnAmt = smoothstep(0.24, 0.66, u_p);
+          float wallAmt = smoothstep(0.74, 1.0, u_p);
+          vec3 atmoColor = mix(vec3(0.20, 0.58, 1.0), vec3(0.95, 0.48, 0.18), warnAmt * 0.72);
+          atmoColor = mix(atmoColor, vec3(0.92, 0.28, 0.18), wallAmt * 0.55);
+
+          // Outer Rayleigh scatter halo
+          if (r2 >= rr) {
+            float dist = sqrt(r2) - radius;
+            float halo = exp(-dist * 12.5) * 0.96;
+            float limbSun = clamp(dot(normalize(vec3(q, 0.0)), sun) * 0.72 + 0.58, 0.18, 1.0);
+            col += atmoColor * halo * limbSun;
+          } else if (u_ready > 0.5) {
+            float z = sqrt(rr - r2);
+            vec3 n = normalize(vec3(q, z));
+            vec3 v = vec3(0.0, 0.0, 1.0);
+
+            vec2 uv = sphereUV(n, rot);
+            vec2 uvCloud = sphereUV(n, rot * 1.18 + 0.4);
+
+            vec3 day = texture(u_day, uv).rgb;
+            vec3 night = texture(u_night, uv).rgb;
+            float cloud = texture(u_clouds, uvCloud).r;
+
+            float ndl = dot(n, sun);
+            float dayMask = smoothstep(-0.10, 0.22, ndl);
+            float lit = pow(clamp(ndl * 1.18, 0.0, 1.0), 0.92);
+
+            // Richer contrast Earth + crisper MODIS clouds + golden city lights
+            vec3 dayCol = mix(pow(day, vec3(1.08)) * 1.18, vec3(0.98, 0.98, 1.0), cloud * 0.72) * (0.04 + 1.08 * lit);
+            vec3 nightCol = pow(night, vec3(0.88)) * vec3(1.35, 0.92, 0.48) * 1.85 * (1.0 - cloud * 0.45);
+            vec3 surf = mix(nightCol, dayCol, dayMask);
+
+            // Crisp Fresnel atmospheric limb
+            float fres = pow(1.0 - max(dot(n, v), 0.0), 3.1);
+            float rimLight = clamp(ndl * 0.62 + 0.66, 0.18, 1.0);
+            surf += atmoColor * fres * rimLight * 1.18;
+
+            // Warm copper terminator line
+            float term = exp(-pow(ndl * 6.0, 2.0)) * 0.28;
+            surf += vec3(0.96, 0.44, 0.18) * term;
+
+            col = surf;
+          }
+
+          // Natural subtle filmic tone curve
+          col = col / (col + vec3(0.92));
+          col = pow(max(col, 0.0), vec3(1.0 / 2.2));
+          fragColor = vec4(col, 1.0);
+        }`;
+
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uRes = gl.getUniformLocation(prog, "u_res");
+      const uP = gl.getUniformLocation(prog, "u_p");
+      const uDay = gl.getUniformLocation(prog, "u_day");
+      const uNight = gl.getUniformLocation(prog, "u_night");
+      const uClouds = gl.getUniformLocation(prog, "u_clouds");
+      const uReady = gl.getUniformLocation(prog, "u_ready");
+
+      let loaded = 0;
+      function loadTex(unit, src) {
+        const tex = gl.createTexture();
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([8, 12, 20, 255]));
+        const img = new Image();
+        img.onload = () => {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          loaded += 1;
+          if (loaded === 3) {
+            gl.uniform1f(uReady, 1.0);
+            renderEarth();
+          }
+        };
+        img.src = src;
+        return tex;
+      }
+
+      loadTex(0, "/assets/earth-day.webp");
+      loadTex(1, "/assets/earth-lights.webp");
+      loadTex(2, "/assets/earth-clouds.jpg");
+      gl.uniform1i(uDay, 0);
+      gl.uniform1i(uNight, 1);
+      gl.uniform1i(uClouds, 2);
+      gl.uniform1f(uReady, 0.0);
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(window.innerWidth * dpr);
+        const h = Math.floor(window.innerHeight * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      }
+
+      renderEarth = () => {
+        resize();
+        gl.uniform1f(uP, progress);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        renderConstellation(progress);
+      };
+
+      window.addEventListener("resize", renderEarth);
+    }
+
+    // =========================================================================
+    // Synchronized 3D Satellite Constellation + Re-entry Alumina Streaks (120 Hz)
+    // =========================================================================
+    const satCanvas = document.getElementById("constellation");
+    const satCtx = satCanvas ? satCanvas.getContext("2d") : null;
+
+    // Deterministic orbital planes (6 inclinations covering LEO shell around the globe)
+    const ORBIT_PLANES = [
+      { inc: 0.42,  raan: 0.15, alt: 1.11, tilt: 0.18 },
+      { inc: -0.58, raan: 1.05, alt: 1.15, tilt: -0.22 },
+      { inc: 0.96,  raan: 2.02, alt: 1.19, tilt: 0.12 },
+      { inc: -1.10, raan: 2.75, alt: 1.23, tilt: -0.15 },
+      { inc: 0.18,  raan: 0.80, alt: 1.27, tilt: 0.26 },
+      { inc: -0.24, raan: 1.90, alt: 1.32, tilt: -0.10 },
+    ];
+
+    function rot3(v, rx, ry) {
+      // Rotate around X then Y
+      const cy = Math.cos(rx), sy = Math.sin(rx);
+      const y1 = v[1] * cy - v[2] * sy;
+      const z1 = v[1] * sy + v[2] * cy;
+      const cx = Math.cos(ry), sx = Math.sin(ry);
+      return [v[0] * cx + z1 * sx, y1, -v[0] * sx + z1 * cx];
+    }
+
+    // Deterministic pseudo-random helper
+    const h01 = (i) => {
+      const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+
+    function renderConstellation(p) {
+      if (!satCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      if (satCanvas.width !== Math.floor(vw * dpr) || satCanvas.height !== Math.floor(vh * dpr)) {
+        satCanvas.width = Math.floor(vw * dpr);
+        satCanvas.height = Math.floor(vh * dpr);
+      }
+      satCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      satCtx.clearRect(0, 0, vw, vh);
+
+      // Exact same projection as WebGL2 shader above!
+      const ePos = smoothstep(0.0, 0.9, p);
+      const csX = 0.50 + (0.38 - 0.50) * ePos;
+      const csY = -0.34 + (-0.10 - -0.34) * ePos;
+      const radN = 0.74 + (0.58 - 0.74) * smoothstep(0.1, 0.85, p);
+      const unit = Math.min(vw, vh);
+      const cx = vw * 0.5 + csX * unit;
+      const cy = vh * 0.5 - csY * unit;
+      const R = radN * unit;
+
+      const warnAmt = smoothstep(0.24, 0.66, p);
+      const wallAmt = smoothstep(0.74, 1.0, p);
+      const ringCol = wallAmt > 0.35
+        ? `rgba(222, 93, 75, ${(0.22 + wallAmt * 0.24).toFixed(3)})`
+        : warnAmt > 0.25
+          ? `rgba(224, 145, 90, ${(0.18 + warnAmt * 0.20).toFixed(3)})`
+          : `rgba(126, 192, 238, ${(0.22 + p * 0.16).toFixed(3)})`;
+
+      // Draw orbital shell ellipses (only front arcs over Earth, back arcs cleanly occluded!)
+      const activePlanes = p < 0.18 ? 3 : p < 0.50 ? 4 : p < 0.78 ? 5 : 6;
+      const spin = p * 1.4;
+
+      for (let pi = 0; pi < activePlanes; pi++) {
+        const pl = ORBIT_PLANES[pi];
+        const rOrb = R * pl.alt;
+        const segs = 120;
+        satCtx.lineWidth = pi < 2 ? 1.0 : 0.75;
+        satCtx.strokeStyle = ringCol;
+
+        for (let s = 0; s < segs; s++) {
+          const a0 = (s / segs) * Math.PI * 2;
+          const a1 = ((s + 1) / segs) * Math.PI * 2;
+          const v0 = rot3([Math.cos(a0) * rOrb, 0, Math.sin(a0) * rOrb], pl.inc, pl.raan + spin * 0.35);
+          const v1 = rot3([Math.cos(a1) * rOrb, 0, Math.sin(a1) * rOrb], pl.inc, pl.raan + spin * 0.35);
+          // Occlude points behind the solid Earth sphere
+          const behind0 = v0[2] < 0 && Math.hypot(v0[0], v0[1]) < R * 0.99;
+          const behind1 = v1[2] < 0 && Math.hypot(v1[0], v1[1]) < R * 0.99;
+          if (behind0 && behind1) continue;
+          const front = v0[2] >= 0;
+          satCtx.globalAlpha = front ? 0.85 : 0.30;
+          satCtx.beginPath();
+          satCtx.moveTo(cx + v0[0], cy - v0[1]);
+          satCtx.lineTo(cx + v1[0], cy - v1[1]);
+          satCtx.stroke();
+        }
+      }
+      satCtx.globalAlpha = 1;
+
+      // Draw actual 3D satellites with solar wing silhouettes!
+      const totalSats = Math.round(22 + Math.pow(p, 1.35) * 320);
+      for (let i = 0; i < totalSats; i++) {
+        const pi = i % activePlanes;
+        const pl = ORBIT_PLANES[pi];
+        const rOrb = R * (pl.alt + (h01(i * 3.1) - 0.5) * 0.03);
+        const angle = h01(i * 7.3) * Math.PI * 2 + spin * (0.65 + (pi % 3) * 0.25);
+        const pos = rot3([Math.cos(angle) * rOrb, 0, Math.sin(angle) * rOrb], pl.inc, pl.raan + spin * 0.35);
+        const tan = rot3([-Math.sin(angle), 0, Math.cos(angle)], pl.inc, pl.raan + spin * 0.35);
+
+        // Occlude satellites behind Earth
+        if (pos[2] < 0 && Math.hypot(pos[0], pos[1]) < R * 0.985) continue;
+
+        const sx = cx + pos[0];
+        const sy = cy - pos[1];
+        if (sx < -20 || sx > vw + 20 || sy < -20 || sy > vh + 20) continue;
+
+        const depthScale = 0.72 + ((pos[2] / (R * 1.35)) * 0.5 + 0.5) * 0.55;
+        const wingLen = (pi < 2 ? 7.0 : 5.2) * depthScale * (p > 0.6 ? 0.85 : 1.0);
+        const tx = tan[0], ty = -tan[1];
+        const tLen = Math.hypot(tx, ty) || 1;
+        const ux = tx / tLen, uy = ty / tLen;
+        // Normal to orbital motion for solar array wings
+        const nx = -uy, ny = ux;
+
+        // Solar panels (subtle steel-blue / warm glint)
+        const glint = Math.max(0.35, Math.min(1.0, (pos[2] / rOrb) * 0.6 + 0.65));
+        const panelCol = wallAmt > 0.5 && h01(i * 11.7) > 0.58
+          ? `rgba(232, 118, 86, ${(0.82 * glint).toFixed(2)})`
+          : `rgba(176, 214, 250, ${(0.82 * glint).toFixed(2)})`;
+        satCtx.strokeStyle = panelCol;
+        satCtx.lineWidth = Math.max(1.4, 2.1 * depthScale);
+        satCtx.beginPath();
+        satCtx.moveTo(sx - nx * wingLen, sy - ny * wingLen);
+        satCtx.lineTo(sx + nx * wingLen, sy + ny * wingLen);
+        satCtx.stroke();
+
+        // Satellite bus (bright core dot)
+        satCtx.fillStyle = wallAmt > 0.4 && h01(i * 11.7) > 0.55 ? "#ff9e78" : "#f4f7fc";
+        satCtx.beginPath();
+        satCtx.arc(sx, sy, Math.max(1.4, 2.0 * depthScale), 0, Math.PI * 2);
+        satCtx.fill();
+      }
+
+      // Dramatic glowing atmospheric re-entry alumina streaks (ignite past 2.14 GW / p > 0.22!)
+      const streakAmt = smoothstep(0.18, 0.92, p);
+      if (streakAmt > 0.01) {
+        const count = Math.round(streakAmt * 38);
+        for (let k = 0; k < count; k++) {
+          const ang = -Math.PI * 0.95 + h01(k * 19.3) * Math.PI * 1.45;
+          const rStart = R * (1.06 + h01(k * 23.7) * 0.14);
+          const rEnd = R * (0.985 + h01(k * 29.1) * 0.025);
+          const drift = 0.08 + h01(k * 31.3) * 0.14;
+          const x0 = cx + Math.cos(ang - drift) * rStart;
+          const y0 = cy + Math.sin(ang - drift) * rStart;
+          const x1 = cx + Math.cos(ang) * rEnd;
+          const y1 = cy + Math.sin(ang) * rEnd;
+
+          const grad = satCtx.createLinearGradient(x0, y0, x1, y1);
+          const a = (0.35 + streakAmt * 0.55) * (0.55 + h01(k * 13.1) * 0.45);
+          grad.addColorStop(0, "rgba(255, 130, 52, 0)");
+          grad.addColorStop(0.65, `rgba(242, 128, 62, ${(a * 0.65).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(255, 212, 148, ${a.toFixed(3)})`);
+
+          satCtx.strokeStyle = grad;
+          satCtx.lineWidth = 1.1 + h01(k * 41.7) * 1.4;
+          satCtx.beginPath();
+          satCtx.moveTo(x0, y0);
+          satCtx.lineTo(x1, y1);
+          satCtx.stroke();
+
+          // Hot re-entry head spark
+          satCtx.fillStyle = `rgba(255, 226, 172, ${(a * 0.9).toFixed(3)})`;
+          satCtx.beginPath();
+          satCtx.arc(x1, y1, 1.4 + h01(k * 7.9) * 1.0, 0, Math.PI * 2);
+          satCtx.fill();
+        }
+      }
+    }
+
+    // Immediate static render on load (zero entrance animation!)
+    applyDOM(progress);
+    renderEarth();
+
+    let rafId = 0;
+    function scheduleUpdate() {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const target = readScrollProgress();
+        progress = reduceMotion ? target : progress + (target - progress) * 0.16;
+        if (Math.abs(target - progress) < 0.0005) progress = target;
+        applyDOM(progress);
+        renderEarth();
+        if (progress !== target && !reduceMotion) scheduleUpdate();
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    railInput.addEventListener("input", (e) => {
+      const targetP = Number(e.target.value) / 1000;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: targetP * maxScroll, behavior: "auto" });
+      progress = targetP;
+      applyDOM(progress);
+      renderEarth();
+    });
+
+    document.getElementById("btn-begin").addEventListener("click", (e) => {
+      e.preventDefault();
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: maxScroll * 0.36, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    // Live EN / FR toggle
+    let lang = "en";
+    document.getElementById("lang-btn").addEventListener("click", (e) => {
+      lang = lang === "en" ? "fr" : "en";
+      document.documentElement.lang = lang;
+      e.target.textContent = lang === "en" ? "FR" : "EN";
+      document.querySelectorAll("[data-en]").forEach((el) => {
+        el.innerHTML = el.dataset[lang];
+      });
+    });
+
+    // =========================================================================
+    // Chapter 02: Photographic Before/After Curtain Wipe (scroll + drag)
+    // =========================================================================
+    const azTrack = document.getElementById("ch-azerty");
+    const curtain = document.getElementById("curtain");
+    const curtainAfter = document.getElementById("curtain-after");
+    const curtainLine = document.getElementById("curtain-line");
+    const curtainRange = document.getElementById("curtain-range");
+    const azPopover = document.getElementById("az-popover");
+    const azPopTitle = document.getElementById("az-pop-title");
+    const azPopPb = document.getElementById("az-pop-pb");
+    const azPopSol = document.getElementById("az-pop-sol");
+    const azPins = Array.from(document.querySelectorAll(".az-pin"));
+
+    const AZ_HOTSPOTS = [
+      {
+        pinL: 11.9, pinT: 32.0, popL: "10%", popT: "41%",
+        enTitle: "1 · @ and # direct",
+        frTitle: "1 · @ et # directs",
+        enPb: "On Windows AZERTY, @ hides behind AltGr + à and # behind AltGr + 3 — while the top-left ² key is almost unused.",
+        frPb: "Sur Windows AZERTY, @ se cache derrière AltGr + à et # derrière AltGr + 3 — alors que la touche ² sert rarement.",
+        enSol: "Top-left key now types @ and # directly (like Mac). AltGr + à still types @ so habits never break.",
+        frSol: "La touche en haut à gauche tape @ et # directement (comme sur Mac). AltGr + à reste disponible.",
+      },
+      {
+        pinL: 23.6, pinT: 31.2, popL: "20%", popT: "41%",
+        enTitle: "2 · É È Ç À via Caps Lock",
+        frTitle: "2 · É È Ç À au Verr. Maj.",
+        enPb: "Windows Caps Lock turns é into 2 instead of É, forcing Alt+0201 codes or copy-pasting.",
+        frPb: "Le Verr. Maj. Windows transforme é en 2 au lieu de É, obligeant à taper Alt+0201 ou copier-coller.",
+        enSol: "Smart Caps Lock only shifts letters: pressing Caps + é, è, ç, à types É, È, Ç, À directly.",
+        frSol: "Le Verr. Maj. intelligent ne bascule que les lettres : Verr. Maj. + é, è, ç, à donne É, È, Ç, À.",
+      },
+      {
+        pinL: 59.6, pinT: 53.8, popL: "46%", popT: "18%",
+        enTitle: "3 · Period without Shift",
+        frTitle: "3 · Point sans Maj",
+        enPb: "Windows puts the rare semicolon (;) in direct access and forces Shift for every period (.).",
+        frPb: "Windows met le rare point-virgule (;) en accès direct et impose Maj pour chaque point (.).",
+        enSol: "Swaps . and ; on the bottom row — faster for writing French, numbers, URLs, and code.",
+        frSol: "Inverse . et ; en bas à droite — plus fluide pour le français, les chiffres, les URL et le code.",
+      },
+      {
+        pinL: 46.2, pinT: 46.0, popL: "34%", popT: "59%",
+        enTitle: "4 · Coding symbols on home row",
+        frTitle: "4 · Symboles de code ligne repos",
+        enPb: "Braces and brackets { } [ ] \\ | are scattered across the top number row, awkward for programming.",
+        frPb: "Les accolades et crochets { } [ ] \\ | sont éparpillés sur la ligne des chiffres, pénibles pour coder.",
+        enSol: "AltGr + D–L groups { } \\ | [ ] ` right under the fingers, plus ~ on AltGr + N.",
+        frSol: "AltGr + D–L regroupe { } \\ | [ ] ` sous les doigts, avec ~ sur AltGr + N.",
+      },
+      {
+        pinL: 75.4, pinT: 44.5, popL: "58%", popT: "58%",
+        enTitle: "5 · 1,100 characters & 300+ languages",
+        frTitle: "5 · 1 100 caractères et 300+ langues",
+        enPb: "Classic AZERTY lacks æ, œ, ß, « », typographic apostrophe (’), and accents needed for neighboring languages.",
+        frPb: "L'AZERTY classique manque de æ, œ, ß, « », apostrophe courbe (’) et des accents européens.",
+        enSol: "Direct AltGr keys plus dead keys (´ ` ~ µ § ¤) unlock 1,100 characters across 300+ languages.",
+        frSol: "AltGr direct et touches mortes (´ ` ~ µ § ¤) ouvrent 1 100 caractères et plus de 300 langues.",
+      },
+    ];
+
+    const forcedWipe = params.has("wipe") ? clamp01(parseFloat(params.get("wipe"))) : null;
+    let wipe = forcedWipe !== null ? forcedWipe : 0;
+    let activePin = params.has("pin") ? Math.max(0, Math.min(4, Number(params.get("pin")) - 1)) : 0;
+
+    function applyCurtain(t) {
+      const pct = (t * 100).toFixed(2);
+      curtainAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      const w = curtain.getBoundingClientRect().width || 1180;
+      const knobX = Math.max(20, Math.min(w - 20, t * w));
+      curtainLine.style.transform = `translate3d(${knobX.toFixed(1)}px, 0, 0)`;
+      curtainLine.style.opacity = "1";
+      curtainRange.value = String(Math.round(t * 1000));
+      // Hide each hotspot when the wipe covers it with the legacy Windows AZERTY side!
+      azPins.forEach((btn, idx) => {
+        const pinPct = AZ_HOTSPOTS[idx].pinL / 100;
+        btn.classList.toggle("is-hidden-by-wipe", t > pinPct + 0.01);
+      });
+    }
+
+    function openPin(i) {
+      activePin = i;
+      const h = AZ_HOTSPOTS[i];
+      azPins.forEach((b, idx) => b.classList.toggle("is-active", idx === i));
+      const pbLbl = lang === "fr" ? "Problème" : "Problem";
+      const solLbl = lang === "fr" ? "Solution" : "Fix";
+      azPopTitle.textContent = lang === "fr" ? h.frTitle : h.enTitle;
+      azPopPb.innerHTML = `<span class="az-pop-tag is-pb">${pbLbl}</span>${lang === "fr" ? h.frPb : h.enPb}`;
+      azPopSol.innerHTML = `<span class="az-pop-tag is-sol">${solLbl}</span>${lang === "fr" ? h.frSol : h.enSol}`;
+      azPopover.style.left = h.popL;
+      azPopover.style.top = h.popT;
+      azPopover.hidden = false;
+      if (forcedWipe === null) {
+        wipe = 0;
+        applyCurtain(0);
+      }
+    }
+
+    azPins.forEach((btn) => {
+      btn.addEventListener("click", () => openPin(Number(btn.dataset.pin)));
+    });
+    function closeAzPopover() {
+      azPopover.hidden = true;
+      const returnPin = azPins[activePin];
+      azPins.forEach((b) => b.classList.remove("is-active"));
+      if (returnPin && !returnPin.classList.contains("is-hidden-by-wipe")) {
+        returnPin.focus({ preventScroll: true });
+      }
+    }
+
+    document.getElementById("az-pop-close").addEventListener("click", closeAzPopover);
+    document.getElementById("az-pop-prev").addEventListener("click", () => {
+      openPin((activePin - 1 + AZ_HOTSPOTS.length) % AZ_HOTSPOTS.length);
+    });
+    document.getElementById("az-pop-next").addEventListener("click", () => {
+      openPin((activePin + 1) % AZ_HOTSPOTS.length);
+    });
+
+    // Scoped keyboard navigation: ONLY when popover is open AND section 02 is visible on screen
+    window.addEventListener("keydown", (e) => {
+      if (azPopover.hidden || e.target === curtainRange) return;
+      const rect = azTrack.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+      if (e.key === "Escape") {
+        closeAzPopover();
+      } else if (e.key === "ArrowRight") {
+        openPin((activePin + 1) % AZ_HOTSPOTS.length);
+      } else if (e.key === "ArrowLeft") {
+        openPin((activePin - 1 + AZ_HOTSPOTS.length) % AZ_HOTSPOTS.length);
+      }
+    });
+
+    curtainRange.addEventListener("input", (e) => {
+      wipe = Number(e.target.value) / 1000;
+      applyCurtain(wipe);
+      if (wipe > 0.08) azPopover.hidden = true;
+    });
+
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      if (!azPopover.hidden) openPin(activePin);
+      document.querySelectorAll("[data-aria-en]").forEach((el) => {
+        el.setAttribute("aria-label", lang === "fr" ? el.dataset.ariaFr : el.dataset.ariaEn);
+      });
+      document.querySelectorAll("[data-alt-en]").forEach((el) => {
+        el.setAttribute("alt", lang === "fr" ? el.dataset.altFr : el.dataset.altEn);
+      });
+    });
+
+    openPin(activePin);
+
+    window.addEventListener("resize", () => applyCurtain(wipe));
+
+    if (params.get("section") === "azerty") {
+      track.style.display = "none";
+      rail.style.display = "none";
+      document.getElementById("ch-primes").style.display = "none";
+    }
+    if (params.get("section") === "primes") {
+      track.style.display = "none";
+      rail.style.display = "none";
+      azTrack.style.display = "none";
+    }
+    requestAnimationFrame(() => applyCurtain(wipe));
+
+    // =========================================================================
+    // Chapter 03: Compact Sieve (1..100) + Precision Ruled Twin-Prime Gap Line
+    // =========================================================================
+    const sieveGrid = document.getElementById("sieve-grid");
+    const sieveStatus = document.getElementById("sieve-status");
+    const sieveSteps = Array.from(document.querySelectorAll("#sieve-steps span"));
+
+    const SIEVE_MAX = 100;
+    const cells = [];
+    const isPrimeN = (n) => {
+      if (n < 2) return false;
+      for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+      return true;
+    };
+
+    for (let n = 1; n <= SIEVE_MAX; n++) {
+      const el = document.createElement("div");
+      el.className = "s-cell" + (n === 1 ? " is-unit" : "");
+      el.textContent = String(n);
+      sieveGrid.appendChild(el);
+      cells.push({ n, el });
+    }
+
+    let activeSievePass = params.has("sp") ? Number(params.get("sp")) : 7;
+    let lastPrimeShiftY = 0;
+    const sBg = document.getElementById("sieve-bg");
+    const sBgCtx = sBg.getContext("2d");
+    const sieveSection = document.getElementById("ch-primes");
+
+    function applySievePass(pass) {
+      activeSievePass = pass;
+      const labels = {
+        0: "100 integers — none crossed out yet.",
+        2: "Crossing out multiples of <strong>2</strong>.",
+        3: "Crossing out multiples of <strong>3</strong>.",
+        5: "Crossing out multiples of <strong>5</strong>.",
+        7: "Crossing out multiples of <strong>7</strong> — <strong>25 primes</strong> remain.",
+      };
+      sieveStatus.innerHTML = labels[pass] || labels[7];
+      sieveSteps.forEach((sp) => sp.classList.toggle("is-on", Number(sp.dataset.s) === pass));
+      const divs = [2, 3, 5, 7].filter((d) => d <= pass);
+      for (const { n, el } of cells) {
+        if (n === 1) continue;
+        const crossed = divs.some((d) => n > d && n % d === 0);
+        el.classList.toggle("is-crossed", crossed);
+        el.classList.toggle("is-prime", !crossed && pass >= 7 && isPrimeN(n));
+      }
+      if (typeof drawEngravedUlam === "function") drawEngravedUlam(lastPrimeShiftY);
+    }
+
+    sieveSteps.forEach((sp) => {
+      sp.addEventListener("click", () => applySievePass(Number(sp.dataset.s)));
+    });
+    applySievePass(activeSievePass);
+
+    // Prussian-blue cyanotype backdrop: ONLY fine vertical meridians at exact prime positions (zero curves, zero point cloud)
+    function drawEngravedUlam(shiftY = 0) {
+      lastPrimeShiftY = shiftY;
+      const rect = sieveSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(400, Math.floor(rect.height));
+      if (sBg.width !== w * dpr || sBg.height !== h * dpr) {
+        sBg.width = w * dpr;
+        sBg.height = h * dpr;
+      }
+      sBgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sBgCtx.clearRect(0, 0, w, h);
+
+      // Gentle horizontal drift tied to scroll for quiet optical depth
+      const driftX = shiftY * 0.42;
+      const P_MAX = 157;
+      const xStart = -24 + driftX, xEnd = w + 24 + driftX;
+      const pxOf = (n) => xStart + ((n - 1) / (P_MAX - 1)) * (xEnd - xStart);
+
+      // 1. Prime-position vertical meridians (exact arithmetic spacing of prime gaps!)
+      sBgCtx.save();
+      for (let n = 2; n <= P_MAX; n++) {
+        if (!isPrimeN(n)) continue;
+        const x = pxOf(n);
+        if (x < -4 || x > w + 4) continue;
+        const isTwin = isPrimeN(n - 2) || isPrimeN(n + 2);
+        // Stronger near the outer margins & lower band, calm behind center text/sieve
+        const nx = x / w;
+        const edgeBoost = Math.pow(Math.min(1, Math.abs(nx - 0.48) * 1.95), 1.3);
+        const baseA = isTwin
+          ? 0.095 + edgeBoost * 0.14 + (activeSievePass >= 7 ? 0.035 : 0)
+          : 0.045 + edgeBoost * 0.085;
+
+        const g = sBgCtx.createLinearGradient(x, 0, x, h);
+        g.addColorStop(0.00, "rgba(164, 206, 248, 0)");
+        g.addColorStop(0.08, isTwin ? `rgba(223, 180, 115, ${baseA.toFixed(3)})` : `rgba(148, 198, 246, ${baseA.toFixed(3)})`);
+        g.addColorStop(0.38, isTwin ? `rgba(223, 180, 115, ${(baseA * 0.42).toFixed(3)})` : `rgba(148, 198, 246, ${(baseA * 0.36).toFixed(3)})`);
+        g.addColorStop(0.76, isTwin ? `rgba(223, 180, 115, ${(baseA * 0.85).toFixed(3)})` : `rgba(148, 198, 246, ${(baseA * 0.72).toFixed(3)})`);
+        g.addColorStop(1.00, "rgba(164, 206, 248, 0)");
+
+        sBgCtx.strokeStyle = g;
+        sBgCtx.lineWidth = isTwin ? 1.05 : 0.75;
+        sBgCtx.beginPath();
+        sBgCtx.moveTo(x, 0);
+        sBgCtx.lineTo(x, h);
+        sBgCtx.stroke();
+      }
+      sBgCtx.restore();
+
+      // 2. Crisp cyanotype horizontal plate ticks at bottom margin (below the ruler)
+      const tickY = h - 34;
+      sBgCtx.strokeStyle = "rgba(148, 198, 246, 0.12)";
+      sBgCtx.lineWidth = 0.8;
+      sBgCtx.beginPath();
+      sBgCtx.moveTo(28, tickY);
+      sBgCtx.lineTo(w - 28, tickY);
+      sBgCtx.stroke();
+
+      sBgCtx.font = "500 9.5px 'JetBrains Mono', monospace";
+      sBgCtx.textAlign = "center";
+      for (let n = 2; n <= P_MAX; n++) {
+        if (!isPrimeN(n)) continue;
+        const x = pxOf(n);
+        if (x < 36 || x > w - 36) continue;
+        const isTwin = isPrimeN(n - 2) || isPrimeN(n + 2);
+        sBgCtx.fillStyle = isTwin ? "rgba(223, 180, 115, 0.42)" : "rgba(164, 206, 248, 0.24)";
+        sBgCtx.fillRect(x - 0.5, tickY - (isTwin ? 6 : 4), 1, isTwin ? 6 : 4);
+      }
+
+      // Sparse engraved prime labels along the lower plate border (never under topbar!)
+      const bottomLabels = [2, 11, 23, 37, 53, 71, 89, 107, 127, 149];
+      for (const p of bottomLabels) {
+        const x = pxOf(p);
+        if (x < 48 || x > w - 48) continue;
+        sBgCtx.fillStyle = isPrimeN(p - 2) || isPrimeN(p + 2)
+          ? "rgba(223, 180, 115, 0.36)"
+          : "rgba(164, 206, 248, 0.24)";
+        sBgCtx.fillText(String(p), x, tickY + 15);
+      }
+    }
+
+    // Zoomable precision graduated ruler (2..115 or 2..250) with staggered twin-prime arches
+    const ruler = document.getElementById("twin-ruler");
+    const rTitle = document.getElementById("ruler-title");
+    const rCap = document.getElementById("ruler-caption");
+    let rMax = params.get("rmax") ? Number(params.get("rmax")) : 250;
+
+    function drawRuler(maxVal) {
+      rMax = maxVal;
+      const R_MIN = 2, X_L = 30, X_R = 1090, Y_BASE = 148;
+      const xOf = (n) => X_L + ((n - R_MIN) / (rMax - R_MIN)) * (X_R - X_L);
+      const rPrimes = [];
+      for (let n = R_MIN; n <= rMax; n++) if (isPrimeN(n)) rPrimes.push(n);
+
+      let twinCount = 0;
+      const svgParts = [];
+      svgParts.push(`<line x1="${X_L}" y1="${Y_BASE}" x2="${X_R}" y2="${Y_BASE}" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>`);
+      const stepMaj = rMax > 150 ? 20 : 10;
+      for (let n = R_MIN; n <= rMax; n++) {
+        const x = xOf(n).toFixed(1);
+        const maj = n % stepMaj === 0 || n === 2 || n === rMax;
+        if (rMax <= 140 || n % 2 === 0 || maj) {
+          svgParts.push(`<line x1="${x}" y1="${Y_BASE}" x2="${x}" y2="${Y_BASE + (maj ? 10 : 4)}" stroke="${maj ? "rgba(220,228,240,0.62)" : "rgba(255,255,255,0.12)"}" stroke-width="1"/>`);
+        }
+        if (maj) {
+          svgParts.push(`<text x="${x}" y="${Y_BASE + 26}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="rgba(198,208,222,0.58)">${n}</text>`);
+        }
+      }
+
+      for (let i = 0; i < rPrimes.length - 1; i++) {
+        const p1 = rPrimes[i], p2 = rPrimes[i + 1];
+        const gap = p2 - p1;
+        const x1 = xOf(p1), x2 = xOf(p2), xm = (x1 + x2) * 0.5;
+        const isTwin = gap === 2;
+        if (isTwin) twinCount++;
+        const archH = isTwin ? 36 : Math.min(122, 24 + gap * (rMax > 150 ? 7.0 : 8.4));
+        const stroke = isTwin ? "#dfb473" : "rgba(190,202,220,0.34)";
+        const sw = isTwin ? 2.1 : 1.0;
+        svgParts.push(`<path d="M ${x1.toFixed(1)} ${Y_BASE} Q ${xm.toFixed(1)} ${(Y_BASE - archH).toFixed(1)} ${x2.toFixed(1)} ${Y_BASE}" fill="none" stroke="${stroke}" stroke-width="${sw}" opacity="${isTwin ? 0.98 : 0.80}"/>`);
+        if (isTwin && (rMax <= 140 || twinCount % 1 === 0)) {
+          const stagger = (p1 === 5 || p1 === 197 || p1 === 107) ? 24 : 8;
+          const yLab = Y_BASE - archH * 0.68 - stagger;
+          if (rMax <= 150 || p1 === 3 || p1 === 29 || p1 === 59 || p1 === 101 || p1 === 137 || p1 === 179 || p1 === 197 || p1 === 227) {
+            svgParts.push(`<text x="${xm.toFixed(1)}" y="${yLab.toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="500" fill="#dfb473">${p1}·${p2}</text>`);
+          }
+        }
+      }
+
+      for (const p of rPrimes) {
+        const isTwin = isPrimeN(p - 2) || isPrimeN(p + 2);
+        svgParts.push(`<circle cx="${xOf(p).toFixed(1)}" cy="${Y_BASE}" r="${isTwin ? (rMax > 150 ? 3.0 : 3.8) : 2.1}" fill="${isTwin ? "#dfb473" : "rgba(232,236,242,0.68)"}"/>`);
+      }
+      ruler.innerHTML = svgParts.join("");
+      rTitle.textContent = `Twin primes on a ruled gap line (2 – ${rMax})`;
+      rCap.textContent = `${twinCount} twin pairs up to ${rMax} · finite observations shown alongside conditional Lean reductions.`;
+      document.getElementById("r-zoom-115").classList.toggle("is-on", rMax === 115);
+      document.getElementById("r-zoom-250").classList.toggle("is-on", rMax === 250);
+    }
+
+    document.getElementById("r-zoom-115").addEventListener("click", () => drawRuler(115));
+    document.getElementById("r-zoom-250").addEventListener("click", () => drawRuler(250));
+    drawRuler(rMax);
+    // Chapter 04: smuggle-graph interactive track switch (all verified README numbers)
+    const sgData = {
+      blind: {
+        l1t: "LLM judge alone", l1s: "Single-call & trajectory monitors",
+        r1v: "0 / 50", r1s: "blocked · 1,156 ms",
+        l2t: "Smuggle Graph", l2s: "Causal handles (R4 Mode A)",
+        r2v: "50 / 50", r2s: "blocked · 0.09 ms",
+        s1v: "60 / 60", s1s: "legitimate tasks completed cleanly",
+        s2v: "0.09 ms", s2s: "p95 latency (vs 1,156 ms single-call LLM)",
+        s3v: "320 cases", s3s: "synthetic suite · Apache-2.0 · Inspect AI ready",
+      },
+      adaptive: {
+        l1t: "Default R5 (live)", l1s: "Immediate delivery proxy",
+        r1v: "31 / 40", r1s: "risky tasks stopped",
+        l2t: "Delayed-delivery R5", l2s: "Holds writes until task passes",
+        r2v: "40 / 40", r2s: "stopped · 0.31 ms",
+        s1v: "36 / 40", s1s: "legitimate tasks preserved (vs 24/40 strict)",
+        s2v: "5 fixed", s2s: "proxy side-channels patched (Dec 26 audit)",
+        s3v: "38 / 64", s3s: "completed on extra normal tasks (both R5)",
+      },
+    };
+    const sgBtns = Array.from(document.querySelectorAll(".sg-switch button"));
+    sgBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = sgData[btn.dataset.sg];
+        sgBtns.forEach((b) => b.classList.toggle("is-on", b === btn));
+        document.getElementById("sg-l1-title").textContent = d.l1t;
+        document.getElementById("sg-l1-sub").textContent = d.l1s;
+        document.getElementById("sg-r1-val").textContent = d.r1v;
+        document.getElementById("sg-r1-sub").textContent = d.r1s;
+        document.getElementById("sg-l2-title").textContent = d.l2t;
+        document.getElementById("sg-l2-sub").textContent = d.l2s;
+        document.getElementById("sg-r2-val").textContent = d.r2v;
+        document.getElementById("sg-r2-sub").textContent = d.r2s;
+        document.getElementById("sg-s1-val").textContent = d.s1v;
+        document.getElementById("sg-s1-sub").textContent = d.s1s;
+        document.getElementById("sg-s2-val").textContent = d.s2v;
+        document.getElementById("sg-s2-sub").textContent = d.s2s;
+        document.getElementById("sg-s3-val").textContent = d.s3v;
+        document.getElementById("sg-s3-sub").textContent = d.s3s;
+      });
+    });
+
+    if (params.get("section") === "smuggle") {
+      track.style.display = "none";
+      rail.style.display = "none";
+      azTrack.style.display = "none";
+      document.getElementById("ch-primes").style.display = "none";
+      document.getElementById("ch-counterproof").style.display = "none";
+      document.getElementById("archive").style.display = "none";
+    }
+    if (params.get("section") === "counterproof") {
+      track.style.display = "none";
+      rail.style.display = "none";
+      azTrack.style.display = "none";
+      document.getElementById("ch-primes").style.display = "none";
+      document.getElementById("ch-smuggle").style.display = "none";
+    }
+    if (params.get("sg") === "adaptive") {
+      sgBtns[1].click();
+    }
+
+    drawEngravedUlam(0);
+    window.addEventListener("resize", () => drawEngravedUlam(0));
+    window.addEventListener("scroll", () => {
+      const rect = sieveSection.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        drawEngravedUlam((rect.top / window.innerHeight) * -28);
+      }
+    }, { passive: true });
+  </script> </body> </html>
