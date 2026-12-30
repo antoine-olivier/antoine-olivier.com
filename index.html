@@ -13,7 +13,7 @@
         "https://azerty.global"
       ]
     }
-  </script><link rel="stylesheet" href="/_astro/index.NXmkGfMV.css"></head> <body> <header class="topbar"> <a class="brand" href="#"> <img src="/assets/antoine-head.jpg" alt=""> <span>Antoine Olivier</span> </a> <nav class="nav" aria-label="Primary"> <a class="hide-sm" href="#act-1" id="nav-work" data-en="Work" data-fr="Travaux">Work</a> <a href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer">CV</a> <a class="hide-sm" href="https://github.com/antoine-olivier" target="_blank" rel="noopener noreferrer">GitHub</a> <button type="button" class="lang-btn" id="lang-btn">FR</button> </nav> </header> <div class="scroll-track" id="track"> <div class="stage"> <canvas id="earth" aria-hidden="true"></canvas> <canvas id="constellation" aria-hidden="true"></canvas> <div class="scrim" aria-hidden="true"></div> <!-- ACT 0: Hero (3-second clarity, static on load) --> <section class="layer" id="act-hero"> <div class="hero-id"> <img class="hero-photo" src="/assets/antoine-head.jpg" alt="Portrait of Antoine Olivier"> <div> <p class="kicker" data-en="France · Open to frontier AI labs" data-fr="France · Ouvert aux labs IA frontières">France · Open to frontier AI labs</p> <h1>Antoine Olivier</h1> </div> </div> <p class="role" data-en="Independent researcher & AI specialist" data-fr="Chercheur indépendant & spécialiste IA">Independent researcher &amp; AI specialist</p> <p class="lead" data-en="I audit published AI benchmarks, build safety harnesses, and test physical and mathematical limits — with reproducible code and public proofs." data-fr="J'audite des benchmarks IA publiés, je conçois des harnais de sûreté et je teste des limites physiques et mathématiques — avec code reproductible et preuves publiques.">
+  </script><link rel="stylesheet" href="/_astro/index.CpVrnmpq.css"></head> <body> <header class="topbar"> <a class="brand" href="#"> <img src="/assets/antoine-head.jpg" alt=""> <span>Antoine Olivier</span> </a> <nav class="nav" aria-label="Primary"> <a class="hide-sm" href="#act-1" id="nav-work" data-en="Work" data-fr="Travaux">Work</a> <a href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer">CV</a> <a class="hide-sm" href="https://github.com/antoine-olivier" target="_blank" rel="noopener noreferrer">GitHub</a> <button type="button" class="lang-btn" id="lang-btn">FR</button> </nav> </header> <div class="scroll-track" id="track"> <div class="stage"> <canvas id="earth" aria-hidden="true"></canvas> <canvas id="constellation" aria-hidden="true"></canvas> <div class="scrim" aria-hidden="true"></div> <!-- ACT 0: Hero (3-second clarity, static on load) --> <section class="layer" id="act-hero"> <div class="hero-id"> <img class="hero-photo" src="/assets/antoine-head.jpg" alt="Portrait of Antoine Olivier"> <div> <p class="kicker" data-en="France · Open to frontier AI labs" data-fr="France · Ouvert aux labs IA frontières">France · Open to frontier AI labs</p> <h1>Antoine Olivier</h1> </div> </div> <p class="role" data-en="Independent researcher & AI specialist" data-fr="Chercheur indépendant & spécialiste IA">Independent researcher &amp; AI specialist</p> <p class="lead" data-en="I audit published AI benchmarks, build safety harnesses, and test physical and mathematical limits — with reproducible code and public proofs." data-fr="J'audite des benchmarks IA publiés, je conçois des harnais de sûreté et je teste des limites physiques et mathématiques — avec code reproductible et preuves publiques.">
 I audit published AI benchmarks, build safety harnesses, and test physical and mathematical limits — with reproducible code and public proofs.
 </p> <div class="actions"> <a class="btn-primary" href="#begin" id="btn-begin" data-en="Explore work ↓" data-fr="Voir mes travaux ↓">Explore work ↓</a> <a class="btn-ghost" href="https://antoine-olivier.com/antoine-olivier-cv.pdf" target="_blank" rel="noopener noreferrer" data-en="Read CV (PDF)" data-fr="Lire le CV (PDF)">Read CV (PDF)</a> </div> </section> <!-- ACT 1: Baseline LEO 2.14 GW --> <section class="layer act-orbital" id="act-1"> <p class="act-eyebrow" data-en="01 · AI data centers in space" data-fr="01 · Data centers IA dans l'espace">01 · AI data centers in space</p> <p class="act-metric">2.14 GW</p> <p class="act-title" data-en="Putting AI in orbit hits the atmosphere first." data-fr="Mettre l'IA en orbite sature vite l'atmosphère.">Putting AI in orbit hits the atmosphere first.</p> <p class="act-desc" data-en="Tech companies want to launch AI servers by the thousands. Every satellite burns up after 5 years, releasing alumina dust high in the sky — hitting the assumed 10,000 t/yr alumina budget at 2.14 GW (about two nuclear reactors)." data-fr="Des géants de la tech veulent lancer des serveurs IA par milliers dans l'espace. Mais chaque satellite brûle au bout de 5 ans en libérant de l'alumine : le budget supposé de 10 000 t/an est atteint vers 2,14 GW (environ deux réacteurs nucléaires).">
 Tech companies want to launch AI servers by the thousands. Every satellite burns up after 5 years, releasing alumina dust high in the sky — hitting the assumed 10,000 t/yr alumina budget at 2.14 GW (about two nuclear reactors).
@@ -62,31 +62,31 @@ I re-check official answers and formal Lean 4 repositories offline with reproduc
     let progress = forcedP !== null ? forcedP : 0;
 
     function applyDOM(p) {
-      // Hero dissolves upward cleanly over [0.00 -> 0.28]
-      const hOut = smoothstep(0.02, 0.26, p);
+      // Hero dissolves upward cleanly over [0.02 -> 0.22]
+      const hOut = smoothstep(0.02, 0.22, p);
       hero.style.opacity = String(1 - hOut);
       hero.style.transform = `translate3d(0, ${(-hOut * 54).toFixed(1)}px, 0)`;
       hero.style.pointerEvents = hOut > 0.6 ? "none" : "auto";
       hero.inert = (1 - hOut) < 0.1;
 
-      // Act 1: 2.14 GW [0.22 -> 0.56]
-      const a1In = smoothstep(0.20, 0.34, p);
-      const a1Out = smoothstep(0.49, 0.60, p);
+      // Act 1: 2.14 GW [0.22 -> 0.54] (zero text overlap with adjacent acts)
+      const a1In = smoothstep(0.22, 0.34, p);
+      const a1Out = smoothstep(0.46, 0.54, p);
       const a1 = a1In * (1 - a1Out);
       act1.style.opacity = String(a1);
       act1.style.transform = `translate3d(0, ${((1 - a1In) * 32 - a1Out * 40).toFixed(1)}px, 0)`;
       act1.inert = a1 < 0.1;
 
-      // Act 2: 10.7 GW [0.54 -> 0.80]
-      const a2In = smoothstep(0.52, 0.64, p);
-      const a2Out = smoothstep(0.74, 0.84, p);
+      // Act 2: 10.7 GW [0.54 -> 0.82]
+      const a2In = smoothstep(0.54, 0.64, p);
+      const a2Out = smoothstep(0.74, 0.82, p);
       const a2 = a2In * (1 - a2Out);
       act2.style.opacity = String(a2);
       act2.style.transform = `translate3d(0, ${((1 - a2In) * 32 - a2Out * 40).toFixed(1)}px, 0)`;
       act2.inert = a2 < 0.1;
 
-      // Act 3: 0/28 at 100 GW [0.78 -> 1.0]
-      const a3In = smoothstep(0.76, 0.90, p);
+      // Act 3: 0/28 at 100 GW [0.82 -> 1.0]
+      const a3In = smoothstep(0.82, 0.92, p);
       act3.style.opacity = String(a3In);
       act3.style.transform = `translate3d(0, ${((1 - a3In) * 32).toFixed(1)}px, 0)`;
       act3.style.pointerEvents = a3In > 0.5 ? "auto" : "none";
